@@ -142,6 +142,7 @@
   }
 
   function renderGuest(options) {
+    if (root.PortalTerms) root.PortalTerms.resetAccount();
     options = options || {};
     var slot = getSlot();
     if (slot) {
@@ -182,6 +183,7 @@
   }
 
   function renderSignedIn(profile, options) {
+    if (root.PortalTerms && root.PortalTerms.routeAccount(profile)) return null;
     options = options || {};
     // Hide mandatory login gate and unlock portal
     hideLoginGate();
@@ -303,7 +305,6 @@
       if (root.SupabaseBridge && typeof root.SupabaseBridge.getCurrentUser === 'function') {
         var user = await root.SupabaseBridge.getCurrentUser();
         if (user) {
-          if (root.PortalTerms && root.PortalTerms.returnAfterOAuth()) return;
           renderSignedIn(user);
         } else {
           renderGuest();
@@ -318,7 +319,6 @@
     if (root.SupabaseBridge && typeof root.SupabaseBridge.onAuthStateChange === 'function') {
       root.SupabaseBridge.onAuthStateChange(function(event, session) {
         if (session && session.user) {
-          if (root.PortalTerms && root.PortalTerms.returnAfterOAuth()) return;
           renderSignedIn(session.user);
         } else {
           renderGuest();

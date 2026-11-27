@@ -64,7 +64,7 @@ if (require.main === module) {
     const page = expandedPages.get(`${term.route}index.html`);
     assert(page.includes(`data-portal-term="${termKey}"`));
     assert(page.includes(`data-resource-id="${subject.id}"`));
-    assert(page.includes('src="../../js/portal-terms.js"'));
+    assert(/src="\.\.\/\.\.\/js\/portal-terms\.js(?:\?v=\d+)?"/.test(page));
     assert(!expandedPages.get('index.html').includes(subject.id));
     assert.equal(expanded.resources[subject.id].termKey, termKey);
     assert(seed.courses.some(course => course.slug === expanded.resources[subject.id].courseSlug && course.term_key === termKey));

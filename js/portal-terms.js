@@ -6,7 +6,12 @@
   const current = registry.getTerm(settings.portalTerm) || registry.getTerm(registry.metadata.defaultTermKey);
   const base = new URL(settings.portalBase || './', root.location.href);
   const returnKey = 'portal.oauth-term-return';
+  const preferenceKey = 'portal_preferred_term';
   let picker;
+  let accountId;
+  let required = false;
+  let saveOperation;
+  let navigating = false;
 
   function element(tag, content, className) {
     const node = document.createElement(tag);
@@ -34,6 +39,14 @@
     form.append(close);
     heading.append(title, form);
     dialog.append(heading);
+    const status = element('p', '', 'material-notice-status');
+    status.setAttribute('role', 'status');
+    dialog.append(status);
+    for (const target of [dialog, form]) {
+      target.addEventListener(target === dialog ? 'cancel' : 'submit', event => {
+        if (required || saveOperation) event.preventDefault();
+      });
+    }
 
     const terms = registry.getTerms();
     for (const level of registry.getLevels()) {
@@ -47,6 +60,10 @@
         const item = element('li');
         const anchor = element('a', '', 'term-picker-link');
         anchor.href = pathUrl(term.route);
+        anchor.addEventListener('click', event => {
+          event.preventDefault();
+          saveTerm(term, status);
+        });
         anchor.append(element('span', term.name));
         if (term.status === 'planned') anchor.append(element('small', 'قريبًا', 'term-soon'));
         if (term.key === current.key) anchor.setAttribute('aria-current', 'page');
@@ -72,7 +89,7 @@
     arrow.setAttribute('aria-hidden', 'true');
     button.append(element('span', `${level.shortName || level.name} · ${current.name}`, 'auth-term-label'), arrow);
     if (!picker) picker = buildPicker();
-    button.addEventListener('click', () => { if (!picker.open) picker.showModal(); });
+    button.addEventListener('click', () => showPicker(false));
     return button;
   }
 
@@ -99,5 +116,65 @@
     }
   }
 
-  root.PortalTerms = { current, pathUrl, createControl, rememberOAuthTerm, returnAfterOAuth };
+  function showPicker(mandatory) {
+    if (!picker) picker = buildPicker();
+    required = mandatory;
+    picker.querySelector('button[type="submit"]').hidden = mandatory;
+    if (!picker.open) {
+      picker.querySelector('[role="status"]').textContent = '';
+      picker.showModal();
+    }
+  }
+
+  async function saveTerm(term, status) {
+    if (saveOperation || !accountId) return;
+    const operation = {};
+    saveOperation = operation;
+    status.textContent = 'جاري حفظ الاختيار…';
+    try {
+      const client = root.SupabaseBridge.getClient();
+      const result = await client.auth.updateUser({ data: { [preferenceKey]: term.key } });
+      if (result.error) throw result.error;
+      if (saveOperation !== operation) return;
+      required = false;
+      if (term.key === current.key) picker.close();
+      else {
+        navigating = true;
+        root.location.assign(pathUrl(term.route));
+      }
+    } catch (_) {
+      if (saveOperation === operation) status.textContent = 'تعذّر حفظ الاختيار. اضغط على الترم مرة تانية للمحاولة.';
+    } finally {
+      if (saveOperation === operation) saveOperation = null;
+    }
+  }
+
+  function routeAccount(user) {
+    if (accountId && accountId !== user.id) resetAccount();
+    accountId = user.id;
+    if (saveOperation || navigating) return true;
+    if (returnAfterOAuth()) {
+      navigating = true;
+      return true;
+    }
+    const key = user.user_metadata?.[preferenceKey];
+    const term = typeof key === 'string' ? registry.getTerm(key) : null;
+    if (term && !current.route && term.route) {
+      navigating = true;
+      root.location.replace(pathUrl(term.route));
+      return true;
+    }
+    if (!term) showPicker(true);
+    return false;
+  }
+
+  function resetAccount() {
+    accountId = null;
+    saveOperation = null;
+    navigating = false;
+    required = false;
+    if (picker?.open) picker.close();
+  }
+
+  root.PortalTerms = { current, pathUrl, createControl, rememberOAuthTerm, routeAccount, resetAccount };
 })(window);

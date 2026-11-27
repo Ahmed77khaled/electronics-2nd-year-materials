@@ -61,7 +61,7 @@ const checks = [
   }],
   ['new product brand is applied to public/admin/privacy pages', () => {
     assert(index.includes('<title>Electronics 2nd Year Resources</title>'));
-    assert(index.includes('<h2 class="login-gate-title">Electronics 2nd Year Resources</h2>'));
+    assert(index.includes('<h2 class="login-gate-title">منصة مواد هندسة الإلكترونيات</h2>'));
     assert(admin.includes('Admin Dashboard — Electronics 2nd Year Resources'));
     assert(admin.includes('<small>Electronics 2nd Year Resources</small>'));
     assert(privacy.includes('Privacy Policy — Electronics 2nd Year Resources'));

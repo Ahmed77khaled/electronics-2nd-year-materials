@@ -652,6 +652,7 @@ a.branch-name:hover { border-bottom-color: var(--cyan); }
     border: 1px solid var(--navy);
     border-radius: 16px;
     background: #fff;
+    padding-block-end: 6px;
   }
 
   .branch-card { border-block-end: 1px solid var(--card-border); }
@@ -664,29 +665,7 @@ a.branch-name:hover { border-bottom-color: var(--cyan); }
   .chip-desc { font-size: 13px; line-height: 1.5; }
 }
 
-/* The desktop catalog groups subjects into rows and marks each resource action. */
-@media screen and (min-width: 769px) and (any-hover: hover) and (any-pointer: fine) {
-  .branches {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-    gap: 40px 20px;
-  }
-
-  .branch {
-    min-width: 0;
-    border-block-start: 0;
-    margin-block-end: 0;
-  }
-
-  .branch-card {
-    gap: 14px;
-    min-height: 96px;
-    border: 2px solid var(--navy);
-    border-radius: 20px;
-    background: #fff;
-  }
-
+@media screen {
   .stack > .card {
     border: 1px solid var(--card-border);
     border-radius: 16px;
@@ -730,6 +709,30 @@ a.branch-name:hover { border-bottom-color: var(--cyan); }
   }
 
   .card-head > a.folder:hover::after { border-color: var(--cyan); }
+}
+
+/* The desktop catalog groups subjects into rows. */
+@media screen and (min-width: 769px) and (any-hover: hover) and (any-pointer: fine) {
+  .branches {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 40px 20px;
+  }
+
+  .branch {
+    min-width: 0;
+    border-block-start: 0;
+    margin-block-end: 0;
+  }
+
+  .branch-card {
+    gap: 14px;
+    min-height: 96px;
+    border: 2px solid var(--navy);
+    border-radius: 20px;
+    background: #fff;
+  }
 
   .items.folder-list > li {
     display: flex;
