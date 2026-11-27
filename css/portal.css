@@ -564,22 +564,22 @@ a.branch-name:hover { border-bottom-color: var(--cyan); }
   }
 
   .credit-lane {
-    display: grid;
+    display: flex;
     flex: 0 0 100%;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    justify-content: space-around;
   }
 
   .credit-lane .credit-copy { white-space: nowrap; }
 
   .credit-pulse {
     position: relative;
-    display: inline-block;
+    flex: none;
     width: 10px;
     height: 8px;
-    margin-inline: 15px 7px;
+    margin-inline: 6px;
     border: 2px solid var(--cyan-bright);
     border-bottom: 0;
-    vertical-align: middle;
   }
 
   .credit-pulse::before, .credit-pulse::after {

@@ -21,8 +21,7 @@
     const pulse = document.createElement('span');
     copy.classList.remove('credit-static');
     pulse.className = 'credit-pulse';
-    copy.append(pulse);
-    lane.append(copy);
+    lane.append(copy, pulse);
   }
   // The extra lane keeps the track continuous as the loop wraps.
   lanes.append(lane, lane.cloneNode(true));
