@@ -607,6 +607,9 @@ a.branch-name:hover { border-bottom-color: var(--cyan); }
 
 @media screen and (max-width: 768px), screen and (hover: none) {
   html { overscroll-behavior-y: none; }
+}
+
+@media screen and (max-width: 768px) {
   @supports (overflow: clip) {
     html, body { overflow-x: clip; }
   }
