@@ -1,0 +1,80 @@
+.material-view-toggle {
+  margin-block-start: 8px;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 5px 10px;
+  min-height: 44px;
+  background: white;
+  color: var(--navy);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.material-view-toggle[aria-pressed="true"] { background: var(--badge); }
+.material-view-toggle:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.material-view-toggle[hidden] { display: none; }
+
+/* A single text-first column keeps the same resource links and search results. */
+html[data-material-view="plain"] { scroll-behavior: auto; }
+[data-material-view="plain"] .tree { padding-top: 16px !important; }
+[data-material-view="plain"] .branches,
+[data-material-view="plain"] .branch:not(.hidden),
+[data-material-view="plain"] .stack,
+[data-material-view="plain"] .card-head,
+[data-material-view="plain"] .items.folder-list,
+[data-material-view="plain"] .items.folder-list > li,
+[data-material-view="plain"] .published-files {
+  display: block !important;
+}
+
+[data-material-view="plain"] :is(.tree, .branches, .branch, .branch-card, .card, .items li)::before,
+[data-material-view="plain"] .card::after,
+[data-material-view="plain"] .tree :is(svg, .ico, .sub-drive-pill),
+[data-material-view="plain"] .credit-track {
+  display: none !important;
+}
+
+[data-material-view="plain"] .tree :is(.branch-card, .card, .sub, .folder-list > li) {
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  position: static;
+  transform: none !important;
+  transition: none !important;
+}
+
+[data-material-view="plain"] .branch {
+  border-block-start: 1px solid var(--card-border);
+  margin-block-end: 16px;
+  transition: none;
+}
+[data-material-view="plain"] .branch-card { gap: 8px; justify-content: flex-start; min-height: 0; }
+[data-material-view="plain"] .stack { padding-inline-start: 0; }
+[data-material-view="plain"] .tree :is(.folder, .folder-chip, .playlist, .published-file-link) {
+  display: inline-block;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: var(--navy) !important;
+  padding: 3px 0;
+  min-height: 32px;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  transform: none !important;
+  transition: none;
+}
+[data-material-view="plain"] .published-files { background: transparent; }
+[data-material-view="plain"] .search-filters { flex-wrap: wrap !important; overflow: visible !important; }
+[data-material-view="plain"] .credit-window { mask-image: none; }
+[data-material-view="plain"] .credit-banner-ready .credit-static {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 8px 10px;
+  clip-path: none;
+  white-space: normal;
+}
