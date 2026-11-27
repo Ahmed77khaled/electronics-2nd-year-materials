@@ -30,7 +30,7 @@
             {
               "id": "SUB_01_EMF_MAT",
               "name": "Material",
-              "desc": "ملخص المحاضرات والسكاشن + أسئلة صح وغلط",
+              "desc": "مذكرات المحاضرات والسكاشن، وملخصات القوانين، وأسئلة للمراجعة.",
               "url": "https://drive.google.com/drive/folders/11uJnVqIpCF3Wy2VzAVCDoJ6vnZ9dacFW",
               "driveId": "11uJnVqIpCF3Wy2VzAVCDoJ6vnZ9dacFW",
               "category": "lectures",
@@ -54,14 +54,14 @@
               "display": {
                 "label": "Material",
                 "icon": "book",
-                "description": "ملخص المحاضرات والسكاشن + أسئلة صح وغلط",
+                "description": "مذكرات المحاضرات والسكاشن، وملخصات القوانين، وأسئلة للمراجعة.",
                 "pill": "فتح الفولدر"
               }
             },
             {
               "id": "SUB_01_EMF_SHEETS",
               "name": "Sheets",
-              "desc": "شيتات 1 إلى 5 كاملة بالحلول",
+              "desc": "شيتات من 1 إلى 5 بالحلول.",
               "url": "https://drive.google.com/drive/folders/1mXY9NP1Sq3pKexiRKuO17ZIRJ8_qFqmO",
               "driveId": "1mXY9NP1Sq3pKexiRKuO17ZIRJ8_qFqmO",
               "category": "sheets",
@@ -80,14 +80,14 @@
               "display": {
                 "label": "Sheets",
                 "icon": "clipboard",
-                "description": "شيتات 1 إلى 5 كاملة بالحلول",
+                "description": "شيتات من 1 إلى 5 بالحلول.",
                 "pill": "فتح الفولدر"
               }
             },
             {
               "id": "SUB_01_EMF_EXAMS",
               "name": "Exams",
-              "desc": "حلول الميدترم + كويز 1 و 2",
+              "desc": "نماذج محلولة للميدترم والكويزات.",
               "url": "https://drive.google.com/drive/folders/18rInBwg3HI83y5wf_RTmvjb3Qtp9UrDk",
               "driveId": "18rInBwg3HI83y5wf_RTmvjb3Qtp9UrDk",
               "category": "exams",
@@ -106,7 +106,7 @@
               "display": {
                 "label": "Exams",
                 "icon": "examcheck",
-                "description": "حلول الميدترم + كويز 1 و 2",
+                "description": "نماذج محلولة للميدترم والكويزات.",
                 "pill": "فتح الفولدر"
               },
               "chips": [
@@ -116,7 +116,8 @@
                   "url": "https://drive.google.com/drive/folders/1Ei1k0MLENiy2R3xJN__BTVe6eimb2Nr-",
                   "driveId": "1Ei1k0MLENiy2R3xJN__BTVe6eimb2Nr-",
                   "category": "exams",
-                  "type": "chip"
+                  "type": "chip",
+                  "desc": "حل نموذج امتحان الميدترم في المجالات الكهرومغناطيسية."
                 },
                 {
                   "id": "SUB_01_EMF_QUIZZES_FOLDER",
@@ -124,7 +125,8 @@
                   "url": "https://drive.google.com/drive/folders/1nU7hNmvqFeLpB3TDHfaJFPR9b13sIBqp",
                   "driveId": "1nU7hNmvqFeLpB3TDHfaJFPR9b13sIBqp",
                   "category": "exams",
-                  "type": "chip"
+                  "type": "chip",
+                  "desc": "كويز 1 وكويز 2 بالحلول."
                 }
               ]
             }
@@ -166,7 +168,7 @@
             {
               "id": "SUB_02_LOGIC_EXAMS",
               "name": "Exams",
-              "desc": "مجلد امتحانات الدوائر المنطقية (ميدترمات، فاينل، كويزات)",
+              "desc": "نماذج وحلول الميدترم والفاينل والكويزات.",
               "url": "https://drive.google.com/drive/folders/1w329Ks7o8KRjkj9a-9eaRz8x60uqHE87",
               "driveId": "1w329Ks7o8KRjkj9a-9eaRz8x60uqHE87",
               "category": "exams",
@@ -174,44 +176,44 @@
                 {
                   "id": "SUB_02_LOGIC_EXAMS_MIDTERMS",
                   "name": "Midterms",
-                  "desc": "ميدترمات 2022 حتى 2026 كاملة بالحلول",
+                  "desc": "نماذج ميدترم من 2022 إلى 2026 بالحلول.",
                   "url": "https://drive.google.com/drive/folders/1PbWJOLufGkGppWVXomKt8XYq9lLW9Qjh",
                   "driveId": "1PbWJOLufGkGppWVXomKt8XYq9lLW9Qjh",
                   "type": "chip",
                   "display": {
                     "label": "Midterms",
-                    "description": "ميدترمات 2022 حتى 2026 كاملة بالحلول"
+                    "description": "نماذج ميدترم من 2022 إلى 2026 بالحلول."
                   }
                 },
                 {
                   "id": "SUB_02_LOGIC_EXAMS_FINALS",
                   "name": "Finals",
-                  "desc": "فاينل 2023-2024 و 2024-2025 بالحل",
+                  "desc": "نماذج فاينل 2023–2024 و2024–2025 بالحلول.",
                   "url": "https://drive.google.com/drive/folders/1BEPvTfDLsw4Rcu7YsvzFdDtTvPGJuSYy",
                   "driveId": "1BEPvTfDLsw4Rcu7YsvzFdDtTvPGJuSYy",
                   "type": "chip",
                   "display": {
                     "label": "Finals",
-                    "description": "فاينل 2023-2024 و 2024-2025 بالحل"
+                    "description": "نماذج فاينل 2023–2024 و2024–2025 بالحلول."
                   }
                 },
                 {
                   "id": "SUB_02_LOGIC_EXAMS_QUIZZES",
                   "name": "Quizzes",
-                  "desc": "كويز 1 وكويز 2 لعام 2025-2026 بالحل",
+                  "desc": "كويز 1 وكويز 2 لعام 2025–2026 بالحلول.",
                   "url": "https://drive.google.com/drive/folders/19SgktUiKQjzX7RjyLgb0-io_hEY1voFf",
                   "driveId": "19SgktUiKQjzX7RjyLgb0-io_hEY1voFf",
                   "type": "chip",
                   "display": {
                     "label": "Quizzes",
-                    "description": "كويز 1 وكويز 2 لعام 2025-2026 بالحل"
+                    "description": "كويز 1 وكويز 2 لعام 2025–2026 بالحلول."
                   }
                 }
               ],
               "display": {
                 "label": "Exams",
                 "icon": "examcheck",
-                "description": "",
+                "description": "نماذج وحلول الميدترم والفاينل والكويزات.",
                 "pill": "فتح فولدر الامتحانات"
               }
             },
@@ -315,7 +317,7 @@
             {
               "id": "SUB_03_OOP_JAVA_MAT",
               "name": "material H.I.E",
-              "desc": "الماتريال كاملة: محاضرات 1-6 + سكاشن + لابات + شيتات",
+              "desc": "محاضرات وسكاشن ولابات وشيتات، مع المرجع والامتحانات.",
               "url": "https://drive.google.com/drive/folders/13bO7QHasyGPt26V1WB4fJf_3-gRRZL8b",
               "driveId": "13bO7QHasyGPt26V1WB4fJf_3-gRRZL8b",
               "category": "lectures",
@@ -384,7 +386,7 @@
               "display": {
                 "label": "material H.I.E",
                 "icon": "folder",
-                "description": "الماتريال كاملة: محاضرات 1-6 + سكاشن + لابات + شيتات",
+                "description": "محاضرات وسكاشن ولابات وشيتات، مع المرجع والامتحانات.",
                 "pill": "فتح الفولدر"
               },
               "subfolders": [
@@ -394,7 +396,8 @@
                   "url": "https://drive.google.com/drive/folders/1_I7m_6gy8trRPpjWO4b0Nig8hGdd-ZK1",
                   "driveId": "1_I7m_6gy8trRPpjWO4b0Nig8hGdd-ZK1",
                   "display": {
-                    "label": "Exams"
+                    "label": "Exams",
+                    "description": "امتحانات H.I.E. مرتبة حسب النوع."
                   },
                   "category": "exams",
                   "chips": [
@@ -404,7 +407,8 @@
                       "url": "https://drive.google.com/drive/folders/1SSntFtxalSp8V3DlgPHqvP0hoGvmQWn2",
                       "driveId": "1SSntFtxalSp8V3DlgPHqvP0hoGvmQWn2",
                       "category": "exams",
-                      "type": "chip"
+                      "type": "chip",
+                      "desc": "امتحان ميدترم 2025–2026 ونموذج الإجابة."
                     },
                     {
                       "id": "SUB_03_OOP_JAVA_MAT_EXAMS_FINALS",
@@ -412,7 +416,8 @@
                       "url": "https://drive.google.com/drive/folders/1QYiqx0voSb0Vx1jXI5AyWMEsyFqk4jk2",
                       "driveId": "1QYiqx0voSb0Vx1jXI5AyWMEsyFqk4jk2",
                       "category": "exams",
-                      "type": "chip"
+                      "type": "chip",
+                      "desc": "امتحان فاينل البرمجة الشيئية للترم الأول 2025–2026."
                     },
                     {
                       "id": "SUB_03_OOP_JAVA_MAT_EXAMS_QUIZZES",
@@ -420,23 +425,25 @@
                       "url": "https://drive.google.com/drive/folders/15iUorWXbxZNrlJGVfKKwN-buaysAZUE0",
                       "driveId": "15iUorWXbxZNrlJGVfKKwN-buaysAZUE0",
                       "category": "exams",
-                      "type": "chip"
+                      "type": "chip",
+                      "desc": "حلول كويز 1 وكويز 2."
                     }
-                  ]
+                  ],
+                  "desc": "امتحانات H.I.E. مرتبة حسب النوع."
                 }
               ]
             },
             {
               "id": "SUB_03_OOP_JAVA_OTHER_MAT",
               "name": "other Material",
-              "desc": "بنك الامتحانات: فاينل وميدترم وكويزات — معهد دمياط",
+              "desc": "نماذج الامتحانات والحلول من معهد دمياط الجديدة.",
               "url": "https://drive.google.com/drive/folders/1KtZs0T-kmfao_7h9MXSNIVPAUZ7F3pWE",
               "driveId": "1KtZs0T-kmfao_7h9MXSNIVPAUZ7F3pWE",
               "category": "exams",
               "display": {
                 "label": "other Material",
                 "icon": "examcheck",
-                "description": "بنك الامتحانات: فاينل وميدترم وكويزات — معهد دمياط",
+                "description": "نماذج الامتحانات والحلول من معهد دمياط الجديدة.",
                 "pill": "فتح الفولدر"
               },
               "subfolders": [
@@ -483,7 +490,8 @@
                         "description": "كويزات 1 حتى 4 بنماذج الحل"
                       }
                     }
-                  ]
+                  ],
+                  "desc": "الميدترم والفاينل والكويزات الخاصة بمصدر معهد دمياط."
                 }
               ]
             },
@@ -615,7 +623,7 @@
             {
               "id": "SUB_04_CIRCUITS_EXAMS",
               "name": "Exams",
-              "desc": "امتحانات الفاينل والميدترم السابقة لمادة الدوائر",
+              "desc": "نماذج وحلول للميدترم والفاينل.",
               "url": "https://drive.google.com/drive/folders/1LIXvVHZ5F0_QFWftcqRgaBaNtAsFXm23",
               "driveId": "1LIXvVHZ5F0_QFWftcqRgaBaNtAsFXm23",
               "category": "exams",
@@ -648,7 +656,7 @@
               "display": {
                 "label": "Exams",
                 "icon": "examcheck",
-                "description": "",
+                "description": "نماذج وحلول للميدترم والفاينل.",
                 "pill": "فتح فولدر الامتحانات"
               }
             },
@@ -677,10 +685,11 @@
           "display": {
             "label": "Electric Circle Design (د. رمضان عبد العال)",
             "icon": "folder",
-            "description": "مرجع EC + حل امتحان الفاينل السابق + مسائل Laplace هامة",
+            "description": "مراجع ومراجعات في تصميم الدوائر، وشيتات ونماذج امتحانات بالحلول.",
             "pill": "فتح المجلد",
             "keywords": "الماتريال كاملة electric circle design د. رمضان عبد العال مرجع كشكول مسائل laplace فاينل finals ميدترم midterms شيتات youtube"
-          }
+          },
+          "desc": "مراجع ومراجعات في تصميم الدوائر، وشيتات ونماذج امتحانات بالحلول."
         }
       ],
       "courseSlug": "electric-circuits",
@@ -705,7 +714,7 @@
         {
           "id": "SUB_05_MATH5_MAIN",
           "title": "Math 5 (د. حموده ابو الدهب)",
-          "desc": "مذكرة Math 5 الشاملة + حلول امتحانات الفاينل السابقة",
+          "desc": "مذكرة المنهج، وحلول الامتحانات في قسم Exams.",
           "url": "https://drive.google.com/drive/folders/12Pq4iel8ZXYSNp_5lTGY9YOoKPx-QMM6",
           "driveId": "12Pq4iel8ZXYSNp_5lTGY9YOoKPx-QMM6",
           "category": "lectures",
@@ -719,7 +728,7 @@
           "display": {
             "label": "Math 5 (د. حموده ابو الدهب)",
             "icon": "folder",
-            "description": "مذكرة Math 5 الشاملة + حلول امتحانات الفاينل السابقة",
+            "description": "مذكرة المنهج، وحلول الامتحانات في قسم Exams.",
             "pill": "فتح المجلد",
             "keywords": "math 5 الماتريال كاملة د. حموده ابو الدهب مذكرة فاينل مسائل محلولة"
           },
@@ -752,7 +761,8 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "desc": "حلول أسئلة امتحانات سابقة، مع مجلد مستقل للفاينل."
             }
           ]
         }
@@ -785,7 +795,7 @@
             {
               "id": "SUB_06_HUMANITIES_SUMMARIES",
               "name": "Lectures & Summaries",
-              "desc": "حل باب الأسئلة بالكتاب + ملخص المادة ومنظومة الأمم المتحدة",
+              "desc": "ملخصات للمادة ومنظومة الأمم المتحدة، مع حل أسئلة الكتاب.",
               "url": "https://drive.google.com/drive/folders/1ibtJaw3ysgbKqMvH9fDC6PxSIEZLPlSF",
               "driveId": "1ibtJaw3ysgbKqMvH9fDC6PxSIEZLPlSF",
               "category": "summaries",
@@ -809,14 +819,14 @@
               "display": {
                 "label": "Lectures & Summaries",
                 "icon": "book",
-                "description": "حل باب الأسئلة بالكتاب + ملخص المادة ومنظومة الأمم المتحدة",
+                "description": "ملخصات للمادة ومنظومة الأمم المتحدة، مع حل أسئلة الكتاب.",
                 "pill": "فتح الفولدر"
               }
             },
             {
               "id": "SUB_06_HUMANITIES_QUESTION_BANK",
               "name": "Question Bank",
-              "desc": "بنك أسئلة حقوق الإنسان بالحلول + أسئلة البريزنتيشن",
+              "desc": "نماذج أسئلة حقوق الإنسان وأسئلة العروض ومناقشات المحاضرات.",
               "url": "https://drive.google.com/drive/folders/1ONn0eTxbqQI-qSR9qO0crfua2HadVdfK",
               "driveId": "1ONn0eTxbqQI-qSR9qO0crfua2HadVdfK",
               "category": "exams",
@@ -840,14 +850,14 @@
               "display": {
                 "label": "Question Bank",
                 "icon": "examcheck",
-                "description": "بنك أسئلة حقوق الإنسان بالحلول + أسئلة البريزنتيشن",
+                "description": "نماذج أسئلة حقوق الإنسان وأسئلة العروض ومناقشات المحاضرات.",
                 "pill": "فتح الفولدر"
               }
             },
             {
               "id": "SUB_06_HUMANITIES_PRESENTATIONS",
               "name": "Presentations",
-              "desc": "عروض البريزنتيشن الـ 9 كاملة بصيغة PDF",
+              "desc": "تسعة عروض للمادة بصيغة PDF.",
               "url": "https://drive.google.com/drive/folders/1-6L4lJpB2-s4Sde2RhIPjnZCE59uAfiG",
               "driveId": "1-6L4lJpB2-s4Sde2RhIPjnZCE59uAfiG",
               "category": "summaries",
@@ -871,7 +881,7 @@
               "display": {
                 "label": "Presentations",
                 "icon": "lecture",
-                "description": "عروض البريزنتيشن الـ 9 كاملة بصيغة PDF",
+                "description": "تسعة عروض للمادة بصيغة PDF.",
                 "pill": "فتح الفولدر"
               }
             }
@@ -934,7 +944,7 @@
       "id": "SUB_01_EMF_MAT",
       "type": "subfolder",
       "name": "Material",
-      "desc": "ملخص المحاضرات والسكاشن + أسئلة صح وغلط",
+      "desc": "مذكرات المحاضرات والسكاشن، وملخصات القوانين، وأسئلة للمراجعة.",
       "url": "https://drive.google.com/drive/folders/11uJnVqIpCF3Wy2VzAVCDoJ6vnZ9dacFW",
       "driveId": "11uJnVqIpCF3Wy2VzAVCDoJ6vnZ9dacFW",
       "category": "lectures",
@@ -977,7 +987,7 @@
       "id": "SUB_01_EMF_SHEETS",
       "type": "subfolder",
       "name": "Sheets",
-      "desc": "شيتات 1 إلى 5 كاملة بالحلول",
+      "desc": "شيتات من 1 إلى 5 بالحلول.",
       "url": "https://drive.google.com/drive/folders/1mXY9NP1Sq3pKexiRKuO17ZIRJ8_qFqmO",
       "driveId": "1mXY9NP1Sq3pKexiRKuO17ZIRJ8_qFqmO",
       "category": "sheets",
@@ -1010,7 +1020,7 @@
       "id": "SUB_01_EMF_EXAMS",
       "type": "subfolder",
       "name": "Exams",
-      "desc": "حلول الميدترم + كويز 1 و 2",
+      "desc": "نماذج محلولة للميدترم والكويزات.",
       "url": "https://drive.google.com/drive/folders/18rInBwg3HI83y5wf_RTmvjb3Qtp9UrDk",
       "driveId": "18rInBwg3HI83y5wf_RTmvjb3Qtp9UrDk",
       "category": "exams",
@@ -1043,6 +1053,7 @@
       "id": "SUB_01_EMF_MIDTERMS_FOLDER",
       "type": "chip",
       "name": "Midterms",
+      "desc": "حل نموذج امتحان الميدترم في المجالات الكهرومغناطيسية.",
       "url": "https://drive.google.com/drive/folders/1Ei1k0MLENiy2R3xJN__BTVe6eimb2Nr-",
       "driveId": "1Ei1k0MLENiy2R3xJN__BTVe6eimb2Nr-",
       "category": "exams",
@@ -1056,6 +1067,7 @@
       "id": "SUB_01_EMF_QUIZZES_FOLDER",
       "type": "chip",
       "name": "Quizzes",
+      "desc": "كويز 1 وكويز 2 بالحلول.",
       "url": "https://drive.google.com/drive/folders/1nU7hNmvqFeLpB3TDHfaJFPR9b13sIBqp",
       "driveId": "1nU7hNmvqFeLpB3TDHfaJFPR9b13sIBqp",
       "category": "exams",
@@ -1092,7 +1104,7 @@
       "id": "SUB_02_LOGIC_EXAMS",
       "type": "subfolder",
       "name": "Exams",
-      "desc": "مجلد امتحانات الدوائر المنطقية (ميدترمات، فاينل، كويزات)",
+      "desc": "نماذج وحلول الميدترم والفاينل والكويزات.",
       "url": "https://drive.google.com/drive/folders/1w329Ks7o8KRjkj9a-9eaRz8x60uqHE87",
       "driveId": "1w329Ks7o8KRjkj9a-9eaRz8x60uqHE87",
       "category": "exams",
@@ -1105,7 +1117,7 @@
       "id": "SUB_02_LOGIC_EXAMS_MIDTERMS",
       "type": "chip",
       "name": "Midterms",
-      "desc": "ميدترمات 2022 حتى 2026 كاملة بالحلول",
+      "desc": "نماذج ميدترم من 2022 إلى 2026 بالحلول.",
       "url": "https://drive.google.com/drive/folders/1PbWJOLufGkGppWVXomKt8XYq9lLW9Qjh",
       "driveId": "1PbWJOLufGkGppWVXomKt8XYq9lLW9Qjh",
       "subject": "SUB_02_LOGIC",
@@ -1118,7 +1130,7 @@
       "id": "SUB_02_LOGIC_EXAMS_FINALS",
       "type": "chip",
       "name": "Finals",
-      "desc": "فاينل 2023-2024 و 2024-2025 بالحل",
+      "desc": "نماذج فاينل 2023–2024 و2024–2025 بالحلول.",
       "url": "https://drive.google.com/drive/folders/1BEPvTfDLsw4Rcu7YsvzFdDtTvPGJuSYy",
       "driveId": "1BEPvTfDLsw4Rcu7YsvzFdDtTvPGJuSYy",
       "subject": "SUB_02_LOGIC",
@@ -1131,7 +1143,7 @@
       "id": "SUB_02_LOGIC_EXAMS_QUIZZES",
       "type": "chip",
       "name": "Quizzes",
-      "desc": "كويز 1 وكويز 2 لعام 2025-2026 بالحل",
+      "desc": "كويز 1 وكويز 2 لعام 2025–2026 بالحلول.",
       "url": "https://drive.google.com/drive/folders/19SgktUiKQjzX7RjyLgb0-io_hEY1voFf",
       "driveId": "19SgktUiKQjzX7RjyLgb0-io_hEY1voFf",
       "subject": "SUB_02_LOGIC",
@@ -1253,7 +1265,7 @@
       "id": "SUB_03_OOP_JAVA_MAT",
       "type": "subfolder",
       "name": "material H.I.E",
-      "desc": "الماتريال كاملة: محاضرات 1-6 + سكاشن + لابات + شيتات",
+      "desc": "محاضرات وسكاشن ولابات وشيتات، مع المرجع والامتحانات.",
       "url": "https://drive.google.com/drive/folders/13bO7QHasyGPt26V1WB4fJf_3-gRRZL8b",
       "driveId": "13bO7QHasyGPt26V1WB4fJf_3-gRRZL8b",
       "category": "lectures",
@@ -1331,6 +1343,7 @@
       "id": "SUB_03_OOP_JAVA_MAT_EXAMS",
       "type": "subfolder",
       "name": "Exams",
+      "desc": "امتحانات H.I.E. مرتبة حسب النوع.",
       "url": "https://drive.google.com/drive/folders/1_I7m_6gy8trRPpjWO4b0Nig8hGdd-ZK1",
       "driveId": "1_I7m_6gy8trRPpjWO4b0Nig8hGdd-ZK1",
       "category": "exams",
@@ -1343,6 +1356,7 @@
       "id": "SUB_03_OOP_JAVA_MAT_EXAMS_MIDTERMS",
       "type": "chip",
       "name": "Midterms",
+      "desc": "امتحان ميدترم 2025–2026 ونموذج الإجابة.",
       "url": "https://drive.google.com/drive/folders/1SSntFtxalSp8V3DlgPHqvP0hoGvmQWn2",
       "driveId": "1SSntFtxalSp8V3DlgPHqvP0hoGvmQWn2",
       "category": "exams",
@@ -1356,6 +1370,7 @@
       "id": "SUB_03_OOP_JAVA_MAT_EXAMS_FINALS",
       "type": "chip",
       "name": "Finals",
+      "desc": "امتحان فاينل البرمجة الشيئية للترم الأول 2025–2026.",
       "url": "https://drive.google.com/drive/folders/1QYiqx0voSb0Vx1jXI5AyWMEsyFqk4jk2",
       "driveId": "1QYiqx0voSb0Vx1jXI5AyWMEsyFqk4jk2",
       "category": "exams",
@@ -1369,6 +1384,7 @@
       "id": "SUB_03_OOP_JAVA_MAT_EXAMS_QUIZZES",
       "type": "chip",
       "name": "Quizzes",
+      "desc": "حلول كويز 1 وكويز 2.",
       "url": "https://drive.google.com/drive/folders/15iUorWXbxZNrlJGVfKKwN-buaysAZUE0",
       "driveId": "15iUorWXbxZNrlJGVfKKwN-buaysAZUE0",
       "category": "exams",
@@ -1382,7 +1398,7 @@
       "id": "SUB_03_OOP_JAVA_OTHER_MAT",
       "type": "subfolder",
       "name": "other Material",
-      "desc": "بنك الامتحانات: فاينل وميدترم وكويزات — معهد دمياط",
+      "desc": "نماذج الامتحانات والحلول من معهد دمياط الجديدة.",
       "url": "https://drive.google.com/drive/folders/1KtZs0T-kmfao_7h9MXSNIVPAUZ7F3pWE",
       "driveId": "1KtZs0T-kmfao_7h9MXSNIVPAUZ7F3pWE",
       "category": "exams",
@@ -1395,6 +1411,7 @@
       "id": "SUB_03_OOP_JAVA_OTHER_EXAMS",
       "type": "subfolder",
       "name": "Exams",
+      "desc": "الميدترم والفاينل والكويزات الخاصة بمصدر معهد دمياط.",
       "url": "https://drive.google.com/drive/folders/1mpU5zYpKCoC8Im0JR-mLN_ZBE1Z6hUKr",
       "driveId": "1mpU5zYpKCoC8Im0JR-mLN_ZBE1Z6hUKr",
       "category": "exams",
@@ -1497,6 +1514,7 @@
       "id": "SUB_04_CIRCUITS_MAIN",
       "type": "card",
       "title": "Electric Circle Design (د. رمضان عبد العال)",
+      "desc": "مراجع ومراجعات في تصميم الدوائر، وشيتات ونماذج امتحانات بالحلول.",
       "url": "https://drive.google.com/drive/folders/1s6QOcuNwfFiKIfHYpT2-llvKvNsEdSRz",
       "driveId": "1s6QOcuNwfFiKIfHYpT2-llvKvNsEdSRz",
       "subject": "SUB_04_CIRCUITS",
@@ -1574,7 +1592,7 @@
       "id": "SUB_04_CIRCUITS_EXAMS",
       "type": "subfolder",
       "name": "Exams",
-      "desc": "امتحانات الفاينل والميدترم السابقة لمادة الدوائر",
+      "desc": "نماذج وحلول للميدترم والفاينل.",
       "url": "https://drive.google.com/drive/folders/1LIXvVHZ5F0_QFWftcqRgaBaNtAsFXm23",
       "driveId": "1LIXvVHZ5F0_QFWftcqRgaBaNtAsFXm23",
       "category": "exams",
@@ -1648,7 +1666,7 @@
       "id": "SUB_05_MATH5_MAIN",
       "type": "card",
       "title": "Math 5 (د. حموده ابو الدهب)",
-      "desc": "مذكرة Math 5 الشاملة + حلول امتحانات الفاينل السابقة",
+      "desc": "مذكرة المنهج، وحلول الامتحانات في قسم Exams.",
       "url": "https://drive.google.com/drive/folders/12Pq4iel8ZXYSNp_5lTGY9YOoKPx-QMM6",
       "driveId": "12Pq4iel8ZXYSNp_5lTGY9YOoKPx-QMM6",
       "category": "lectures",
@@ -1671,6 +1689,7 @@
       "id": "SUB_05_MATH5_EXAMS",
       "type": "subfolder",
       "name": "Exams",
+      "desc": "حلول أسئلة امتحانات سابقة، مع مجلد مستقل للفاينل.",
       "url": "https://drive.google.com/drive/folders/1yGkqsLHetSx_YFgCHGO51tzZFaYtFm1m",
       "driveId": "1yGkqsLHetSx_YFgCHGO51tzZFaYtFm1m",
       "category": "exams",
@@ -1738,7 +1757,7 @@
       "id": "SUB_06_HUMANITIES_SUMMARIES",
       "type": "subfolder",
       "name": "Lectures & Summaries",
-      "desc": "حل باب الأسئلة بالكتاب + ملخص المادة ومنظومة الأمم المتحدة",
+      "desc": "ملخصات للمادة ومنظومة الأمم المتحدة، مع حل أسئلة الكتاب.",
       "url": "https://drive.google.com/drive/folders/1ibtJaw3ysgbKqMvH9fDC6PxSIEZLPlSF",
       "driveId": "1ibtJaw3ysgbKqMvH9fDC6PxSIEZLPlSF",
       "category": "summaries",
@@ -1781,7 +1800,7 @@
       "id": "SUB_06_HUMANITIES_QUESTION_BANK",
       "type": "subfolder",
       "name": "Question Bank",
-      "desc": "بنك أسئلة حقوق الإنسان بالحلول + أسئلة البريزنتيشن",
+      "desc": "نماذج أسئلة حقوق الإنسان وأسئلة العروض ومناقشات المحاضرات.",
       "url": "https://drive.google.com/drive/folders/1ONn0eTxbqQI-qSR9qO0crfua2HadVdfK",
       "driveId": "1ONn0eTxbqQI-qSR9qO0crfua2HadVdfK",
       "category": "exams",
@@ -1824,7 +1843,7 @@
       "id": "SUB_06_HUMANITIES_PRESENTATIONS",
       "type": "subfolder",
       "name": "Presentations",
-      "desc": "عروض البريزنتيشن الـ 9 كاملة بصيغة PDF",
+      "desc": "تسعة عروض للمادة بصيغة PDF.",
       "url": "https://drive.google.com/drive/folders/1-6L4lJpB2-s4Sde2RhIPjnZCE59uAfiG",
       "driveId": "1-6L4lJpB2-s4Sde2RhIPjnZCE59uAfiG",
       "category": "summaries",
