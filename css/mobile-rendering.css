@@ -40,6 +40,10 @@ html { overscroll-behavior-y: none; }
   backdrop-filter: none;
 }
 
+/* Clip the animated credit strip without a separate mask surface. */
+.credit-banner-ready .credit-window { mask-image: none; }
+.credit-banner-offscreen .credit-track { animation-name: none; }
+
 /* Keep tap feedback in place instead of transforming a link during a scroll. */
 .sub-drive-pill:active,
 .folder-chip:active,

@@ -42,6 +42,7 @@
 html {
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -406,6 +407,7 @@ body {
 .branch {
   position: relative;
   padding: 0 6px;
+  transition: opacity 0.2s;
 }
 
 .branch::before {
@@ -433,7 +435,9 @@ body {
   border: 2px solid var(--navy);
   border-radius: 20px;
   padding: 14px 18px;
+  box-shadow: 0 6px 18px rgba(30, 58, 138, 0.10);
   min-height: 96px;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
 }
 
 .branch-card::before {
@@ -449,6 +453,8 @@ body {
 
 .branch-card:hover {
   border-color: var(--cyan);
+  box-shadow: 0 8px 22px rgba(8, 145, 178, 0.18);
+  transform: translateY(-2px);
 }
 
 .num {
@@ -526,11 +532,10 @@ body {
 
 .stack {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
   padding-inline-start: 28px;
-}
-
-.stack > .card:not(:last-child) {
-  margin-block-end: 14px;
 }
 
 .stack > .card::before {
@@ -574,10 +579,14 @@ body {
   border: 1px solid var(--card-border);
   border-radius: 16px;
   padding: 13px 16px 14px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .card.linked:hover {
   border-color: var(--cyan-bright);
+  box-shadow: 0 6px 18px rgba(8, 145, 178, 0.16);
+  transform: translateY(-1px);
 }
 
 .card-head {
@@ -806,7 +815,6 @@ body {
   flex: 1;
   min-width: 0;
   overflow: hidden;
-  overflow: clip;
   direction: ltr;
 }
 
@@ -830,7 +838,6 @@ body {
 }
 
 .credit-track {
-  position: relative;
   display: flex;
   width: max(200%, 132rem);
   animation: scroll-credit 32s linear infinite;
@@ -855,12 +862,14 @@ body {
   clip-path: polygon(0 64%, 26% 64%, 26% 18%, 70% 18%, 70% 64%, 100% 64%, 100% 82%, 61% 82%, 61% 36%, 35% 36%, 35% 82%, 0 82%);
 }
 
-/* Move half of the track inside the clipped banner without a transform layer. */
-@keyframes scroll-credit {
-  from { left: 0; }
-  to { left: min(-100%, -66rem); }
+.credit-banner-ready .credit-window {
+  mask-image: linear-gradient(to right, transparent, #000 18px, #000 calc(100% - 18px), transparent);
 }
-.credit-banner-offscreen .credit-track { animation-name: none; }
+
+@keyframes scroll-credit {
+  from { translate: 0; }
+  to { translate: -50%; }
+}
 .credit-banner-paused .credit-track,
 .credit-banner:focus-visible .credit-track { animation-play-state: paused; }
 .credit-banner:focus-visible { outline: 2px solid var(--cyan-bright); outline-offset: 2px; }
@@ -869,6 +878,7 @@ body {
 @media (prefers-reduced-motion: reduce) { .credit-track { animation-duration: 64s; } }
 @media print {
   .credit-banner .credit-track { display: none; }
+  .credit-banner-ready .credit-window { mask-image: none; }
   .credit-banner-ready .credit-static {
     position: static;
     width: auto;
@@ -942,15 +952,24 @@ body {
     text-align: center !important;
   }
 
-  /* Let the filters wrap within the page's scroll area. */
+  /* Swipeable Filter Tags on Mobile */
   .search-meta {
     flex-direction: column !important;
     align-items: stretch !important;
     gap: 10px !important;
   }
   .search-filters {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
     padding: 4px 2px 8px !important;
     margin-top: 10px !important;
+    gap: 8px !important;
+  }
+  .search-filters::-webkit-scrollbar {
+    display: none !important;
   }
   .filter-label {
     flex-shrink: 0 !important;
@@ -964,16 +983,21 @@ body {
     font-size: 12.5px !important;
   }
 
-  /* Stack the subject cards on narrow screens. */
+  /* Rock-Solid Pure Flex Vertical Flow (No Grid Overlaps on Mobile) */
   .tree {
     padding-top: 10px !important;
     width: 100% !important;
   }
   .branches {
-    display: block;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important;
+    width: 100% !important;
   }
-  .branch:not(:last-child) {
-    margin-block-end: 20px;
+  .branch {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
   }
   .branch-card {
     padding: 10px 12px !important;
@@ -1007,10 +1031,11 @@ body {
     width: 100% !important;
   }
   .stack {
+    display: flex !important;
+    flex-direction: column !important;
     padding-inline-start: 0 !important;
-  }
-  .stack > .card:not(:last-child) {
-    margin-block-end: 12px;
+    gap: 12px !important;
+    width: 100% !important;
   }
   .stack > .card::before,
   .stack > .card::after {
@@ -1025,6 +1050,9 @@ body {
     box-sizing: border-box !important;
     padding: 12px 12px 14px !important;
     border-radius: 14px !important;
+    transform: none !important;
+    transition: none !important;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06) !important;
   }
   .card-head {
     display: flex !important;
@@ -1062,7 +1090,12 @@ body {
 /* Subfolder Stacked Cards on Mobile Screens */
 @media screen and (max-width: 600px) {
   .items.folder-list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
     margin-top: 8px !important;
+    list-style: none !important;
+    padding: 0 !important;
   }
   .items.folder-list > li {
     display: flex !important;
@@ -1280,10 +1313,9 @@ body, button, input, select, textarea {
   list-style: none;
   margin: 10px 0 0;
   padding: 0;
-}
-
-.items.folder-list > li + li {
-  margin-block-start: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .items.folder-list > li {
