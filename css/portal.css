@@ -509,6 +509,77 @@ a.branch-name:hover { border-bottom-color: var(--cyan); }
 .credit-banner strong { color: #fff; font-weight: 800; }
 .credit-year { color: #a5e9f9; white-space: nowrap; }
 
+.credit-track { display: none; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .credit-banner-ready .credit-window {
+    position: relative;
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  .credit-banner-ready .credit-static {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .credit-banner-ready .credit-track {
+    display: block;
+    width: max(100%, 80em);
+  }
+
+  .credit-lanes {
+    position: relative;
+    display: flex;
+    left: 0;
+  }
+
+  .credit-lane {
+    display: grid;
+    flex: 0 0 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .credit-lane .credit-copy { white-space: nowrap; }
+
+  .credit-pulse {
+    position: relative;
+    display: inline-block;
+    width: 10px;
+    height: 8px;
+    margin-inline: 15px 7px;
+    border: 2px solid var(--cyan-bright);
+    border-bottom: 0;
+    vertical-align: middle;
+  }
+
+  .credit-pulse::before, .credit-pulse::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    width: 7px;
+    height: 2px;
+    background: var(--cyan-bright);
+  }
+
+  .credit-pulse::before { left: -8px; }
+  .credit-pulse::after { right: -8px; }
+
+  /* The track is one lane wide, so the repeated lane takes its place at -100%. */
+  @keyframes scroll-credit { to { left: -100%; } }
+
+  .credit-banner-visible .credit-lanes { animation: scroll-credit 32s linear infinite; }
+
+  .credit-banner-paused .credit-lanes,
+  .credit-banner:focus-visible .credit-lanes { animation-play-state: paused; }
+
+  .credit-banner:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+}
+
 @media screen and (max-width: 768px), screen and (hover: none) {
   html { overscroll-behavior-y: none; }
   @supports (overflow: clip) {
