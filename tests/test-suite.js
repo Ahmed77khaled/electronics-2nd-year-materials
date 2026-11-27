@@ -287,7 +287,7 @@ console.log('\nTest Suite 8: Search & Filter Integration Integrity');
 it('Search and filter input elements exist and are unmodified in index.html', () => {
   assert(htmlContent.includes('id="directory-search"'), 'Search input missing');
   assert(htmlContent.includes('class="filter-tag active"'), 'Filter tags missing');
-  assert(htmlContent.includes('src="js/portal-search.js"') && searchSource.includes('performFilter(rawQuery, activeCategory)'), 'Shared search script missing');
+  assert(/src="js\/portal-search\.js(?:\?v=\d+)?"/.test(htmlContent) && searchSource.includes('performFilter(rawQuery, activeCategory)'), 'Shared search script missing');
 });
 
 it('HTML includes all 4 modular scripts at the bottom', () => {
@@ -302,7 +302,7 @@ it('HTML includes all 4 modular scripts at the bottom', () => {
 // ---------------------------------------------------------------------------
 console.log('\nTest Suite 9: Mobile & Responsive Layout Integrity');
 it('Mobile responsive layout styles and touch-friendly rules are intact', () => {
-  assert(htmlContent.includes('href="css/portal.css"') && layoutCss.includes('(max-width: 768px)'), 'Mobile media query missing');
+  assert(/href="css\/portal\.css(?:\?v=\d+)?"/.test(htmlContent) && layoutCss.includes('(max-width: 768px)'), 'Mobile media query missing');
   assert(htmlContent.includes('dir="rtl"'), 'RTL direction missing');
   assert(htmlContent.includes('class="search-filters"') && layoutCss.includes('.search-filters'), 'Search filters container missing');
   assert(layoutCss.includes('.folder-chip'), 'Folder chip styling missing');

@@ -98,7 +98,7 @@
       countText.textContent = 'لا توجد نتائج مطابقة';
     } else {
       emptyState.style.display = 'none';
-      branchesContainer.style.display = 'grid';
+      branchesContainer.style.display = '';
       if (tokens.length > 0 || (activeCategory && activeCategory !== 'all')) {
         countText.textContent = `تم العثور على ${visibleBranchCount} مواد مطابقة`;
       } else {
