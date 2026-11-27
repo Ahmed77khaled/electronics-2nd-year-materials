@@ -24,6 +24,13 @@
 
   banner.tabIndex = 0;
 
+  if ('IntersectionObserver' in window) {
+    banner.classList.add('credit-banner-offscreen');
+    new IntersectionObserver(([entry]) => {
+      banner.classList.toggle('credit-banner-offscreen', !entry.isIntersecting);
+    }).observe(banner);
+  }
+
   function updatePause() {
     banner.classList.toggle('credit-banner-paused', hovered || contacts.size > 0);
   }
