@@ -151,6 +151,7 @@
 
     // Show the mandatory full-screen login gate
     showLoginGate();
+    document.dispatchEvent(new CustomEvent('portal:user-changed', { detail: null }));
 
     var gateBtn = document.getElementById('login-gate-google-btn');
     var gateErr = document.getElementById('login-gate-error');
@@ -166,7 +167,10 @@
           if (typeof options.onSignIn === 'function') {
             await options.onSignIn();
           } else if (root.SupabaseBridge && typeof root.SupabaseBridge.signInWithGoogle === 'function') {
-            await root.SupabaseBridge.signInWithGoogle();
+            var portal = root.PortalTerms;
+            if (portal) portal.rememberOAuthTerm();
+            var result = await root.SupabaseBridge.signInWithGoogle(portal ? { redirectTo: portal.pathUrl() } : undefined);
+            if (result && result.error) throw result.error;
           }
         } catch (err) {
           gateBtn.disabled = false;
@@ -181,6 +185,7 @@
     options = options || {};
     // Hide mandatory login gate and unlock portal
     hideLoginGate();
+    document.dispatchEvent(new CustomEvent('portal:user-changed', { detail: profile.id || null }));
 
     var el = getSlot();
     if (!el) return null;
@@ -230,6 +235,7 @@
       }, 'تسجيل الخروج')
     );
 
+    var termControl = root.PortalTerms ? root.PortalTerms.createControl() : null;
     var profileBtn = h('button', {
       class: 'auth-profile',
       type: 'button',
@@ -239,7 +245,7 @@
       avatar,
       h('span', { class: 'auth-who' },
         h('span', { class: 'auth-hello' }, greeting),
-        h('span', { class: 'auth-live' }, h('i', { class: 'auth-dot', 'aria-hidden': 'true' }), TEXT.live)
+        termControl ? null : h('span', { class: 'auth-live' }, h('i', { class: 'auth-dot', 'aria-hidden': 'true' }), TEXT.live)
       )
     );
 
@@ -255,7 +261,7 @@
           if (res && res.data === true) {
             var adminLink = h('a', {
               class: 'auth-menu-item',
-              href: 'admin/',
+              href: root.PortalTerms ? root.PortalTerms.pathUrl('admin/') : 'admin/',
               style: 'color: #0891B2; font-weight: 800;'
             }, '⚡ لوحة تحكم المشرف');
             menu.insertBefore(adminLink, menu.firstChild);
@@ -280,7 +286,7 @@
 
     el.innerHTML = '';
     var container = h('div', { class: 'auth-widget', 'data-state': 'user' },
-      h('div', { class: 'auth-chip' }, profileBtn, exitBtn),
+      h('div', { class: 'auth-chip' }, termControl ? h('div', { class: 'auth-account' }, profileBtn, termControl) : profileBtn, exitBtn),
       menu
     );
     el.appendChild(container);
@@ -297,6 +303,7 @@
       if (root.SupabaseBridge && typeof root.SupabaseBridge.getCurrentUser === 'function') {
         var user = await root.SupabaseBridge.getCurrentUser();
         if (user) {
+          if (root.PortalTerms && root.PortalTerms.returnAfterOAuth()) return;
           renderSignedIn(user);
         } else {
           renderGuest();
@@ -311,6 +318,7 @@
     if (root.SupabaseBridge && typeof root.SupabaseBridge.onAuthStateChange === 'function') {
       root.SupabaseBridge.onAuthStateChange(function(event, session) {
         if (session && session.user) {
+          if (root.PortalTerms && root.PortalTerms.returnAfterOAuth()) return;
           renderSignedIn(session.user);
         } else {
           renderGuest();

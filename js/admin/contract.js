@@ -22,7 +22,8 @@
     'checkAccess', 'getOverview', 'getUsers', 'getAnonymousVisitors', 'getUserDetails', 'getUserSessions', 'getSessions',
     'getSessionDetails', 'getActivityEvents', 'getCourseAnalytics', 'getResourceAnalytics', 'exportReport'
   ];
-  var OPTIONAL = ['getFilterOptions', 'signOut', 'deleteUser'];
+  var OPTIONAL = ['getFilterOptions', 'signOut', 'deleteUser', 'publishMaterial', 'listPublishedFiles', 'sendNotification',
+    'listSentNotifications', 'withdrawNotification', 'listDriveSuggestions', 'dismissDriveSuggestion'];
 
   var current = { adapter: null, mock: false };
 

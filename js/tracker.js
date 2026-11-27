@@ -128,6 +128,7 @@
   }
 
   function resolveCourseSlug(resourceId, resourceData) {
+    if (resourceData && resourceData.courseSlug) return resourceData.courseSlug;
     if (resourceData && resourceData.subject) {
       return SUBJECT_TO_COURSE[resourceData.subject] || resourceData.subject;
     }
@@ -697,14 +698,15 @@
       if (recentClicks[resourceId] && (now - recentClicks[resourceId]) < debounceMs) return;
       recentClicks[resourceId] = now;
 
-      var resourceData = resolveResource(resourceId);
+      var resourceData = resolveResource(resourceId) || resolveResource(target.getAttribute('data-parent-resource-id'));
       var courseSlug = resolveCourseSlug(resourceId, resourceData);
       var href = target.getAttribute('href') || (resourceData && resourceData.url) || null;
+      var publishedFile = resourceType === 'file';
 
       var eventName = 'resource_click';
       var sourceTag = 'resource_chip';
       if (resourceType === 'subject' ||
-          (resourceId.indexOf('SUB_') === 0 && resourceId.indexOf('_MAIN') === -1 &&
+          (!publishedFile && resourceId.indexOf('SUB_') === 0 && resourceId.indexOf('_MAIN') === -1 &&
            resourceId.indexOf('_MAT') === -1)) {
         eventName = 'course_click';
         sourceTag = 'course_header';
@@ -720,7 +722,7 @@
 
       dispatchEvent(eventName, {
         course_id: courseSlug,
-        resource_id: resourceId,
+        resource_id: (publishedFile && target.getAttribute('data-resource-uuid')) || resourceId,
         properties: {
           resource_type: mapDbResourceType(resourceType, href),
           source: sourceTag

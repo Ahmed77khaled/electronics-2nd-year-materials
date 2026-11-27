@@ -1,0 +1,41 @@
+  <!-- ==================== Smart Search ==================== -->
+  <section class="search-section" aria-label="أداة البحث السريع">
+    <div class="search-bar-wrapper">
+      <div class="search-icon-box" aria-hidden="true">
+        <svg><use href="#i-search"/></svg>
+      </div>
+      <input type="search" id="directory-search" class="search-input" placeholder="دوّر على مادة، دكتور، مجلد، شيت، فاينل... (عربي / English)" autocomplete="off" spellcheck="false" aria-label="بحث سريع في مجلدات وماتريال الدليل">
+      <button type="button" id="search-clear" class="search-clear-btn" aria-label="مسح البحث" title="مسح البحث">✕</button>
+      <kbd class="search-kbd" title="اختصار لوحة المفاتيح للبحث">Ctrl+K</kbd>
+    </div>
+
+    <!-- Quick filter tags -->
+    <div class="search-filters">
+      <span class="filter-label">تصفية سريعة:</span>
+      <button type="button" class="filter-tag active" data-filter="all">كل المواد</button>
+      <button type="button" class="filter-tag" data-filter="sheets">شيتات وحلول</button>
+      <button type="button" class="filter-tag" data-filter="exams">امتحانات وفاينل</button>
+      <button type="button" class="filter-tag" data-filter="lectures">محاضرات ومذكرات</button>
+      <button type="button" class="filter-tag" data-filter="youtube">فيديوهات يوتيوب</button>
+    </div>
+
+    <div class="search-status">
+      <span id="search-count-text">معروض {{SUBJECT_COUNT}} مواد دراسية</span>
+      <span id="search-hint-text">اكتب أي كلمة للفلترة الفورية</span>
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="empty-state" style="display: none;">
+      <div class="empty-emoji">😕</div>
+      <h3>مفيش نتيجة مطابقة لبحثك</h3>
+      <p>جرّب تبحث بكلمة تانية (مثال: شيت، فاينل، جافا، EMF، مراجعة)</p>
+      <button type="button" id="btn-reset-search" class="btn-reset">إظهار كل المواد</button>
+    </div>
+  </section>
+
+  <!-- ==================== Academic Subjects Tree ==================== -->
+  <div class="tree">
+    <div class="branches" id="directory-branches">
+{{SUBJECTS}}
+    </div>
+  </div>

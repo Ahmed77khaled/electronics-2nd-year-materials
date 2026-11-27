@@ -12,6 +12,9 @@ const ROOT_DIR = path.join(__dirname, '..');
 const htmlContent = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf-8');
 const registryJson = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'data', 'resource-registry.json'), 'utf-8'));
 const registryJs = require(path.join(ROOT_DIR, 'data', 'resourceRegistry.js'));
+const catalog = require(path.join(ROOT_DIR, 'scripts', 'catalog.js')).readCatalog();
+const searchSource = fs.readFileSync(path.join(ROOT_DIR, 'js', 'portal-search.js'), 'utf-8');
+const layoutCss = fs.readFileSync(path.join(ROOT_DIR, 'css', 'portal.css'), 'utf-8');
 
 const migration001 = fs.readFileSync(path.join(ROOT_DIR, 'supabase', 'migrations', '001_student_analytics_foundation.sql'), 'utf-8').replace(/\r\n/g, '\n');
 const migration002 = fs.readFileSync(path.join(ROOT_DIR, 'supabase', 'migrations', '002_secure_tracking_rpcs.sql'), 'utf-8').replace(/\r\n/g, '\n');
@@ -69,10 +72,10 @@ it('SupabaseBridge returns safe fallbacks for user queries and event insertion w
 // 2. Original URLs & Resource Integrity
 // ---------------------------------------------------------------------------
 console.log('\nTest Suite 2: Original URLs & Resource Integrity');
-it('Resource Registry JSON contains exactly 75 verified unique entities', () => {
+it('Resource Registry JSON retains at least the 75 original entities', () => {
   const flat = registryJson.flatIndex;
   const count = Object.keys(flat).length;
-  assert.strictEqual(count, 75, `Expected 75 entities, got ${count}`);
+  assert(count >= 75, `Expected all 75 original entities, got ${count}`);
 });
 
 it('All Drive and YouTube links in index.html possess data-resource-id and match registered URLs', () => {
@@ -85,7 +88,7 @@ it('All Drive and YouTube links in index.html possess data-resource-id and match
     const fullTag = extMatch[0];
     assert(fullTag.includes('data-resource-id='), `External link missing data-resource-id attribute: ${extMatch[2]}`);
   }
-  assert.strictEqual(totalExternal, 67, `Expected exactly 67 external Drive/YouTube links in index.html, found ${totalExternal}`);
+  assert(totalExternal >= 67, `Expected the original 67 external Drive/YouTube links, found ${totalExternal}`);
 
   // 2. Strict 1:1 parity with Resource Registry
   const aRegex = /<a\s+([^>]*data-resource-id=["']([^"']+)["'][^>]*)>/g;
@@ -109,11 +112,11 @@ it('All Drive and YouTube links in index.html possess data-resource-id and match
     }
   }
 
-  assert.strictEqual(testedLinks, 67, `Expected exactly 67 linked resources in HTML, found ${testedLinks}`);
+  assert(testedLinks >= 67, `Expected the original 67 linked resources in HTML, found ${testedLinks}`);
 });
 
 it('Vanilla JS registry module loads seamlessly and matches JSON data', () => {
-  assert.strictEqual(registryJs.metadata.totalIndexedEntities, 75);
+  assert.strictEqual(registryJs.metadata.totalIndexedEntities, Object.keys(catalog.resources).length);
   const sampleRes = registryJs.getResourceById('SUB_03_OOP_JAVA_MAT_LECTURE');
   assert(sampleRes !== null, 'Sample resource should exist');
   assert.strictEqual(sampleRes.type, 'chip');
@@ -284,7 +287,7 @@ console.log('\nTest Suite 8: Search & Filter Integration Integrity');
 it('Search and filter input elements exist and are unmodified in index.html', () => {
   assert(htmlContent.includes('id="directory-search"'), 'Search input missing');
   assert(htmlContent.includes('class="filter-tag active"'), 'Filter tags missing');
-  assert(htmlContent.includes('performFilter(rawQuery, activeCategory)'), 'performFilter function missing');
+  assert(htmlContent.includes('src="js/portal-search.js"') && searchSource.includes('performFilter(rawQuery, activeCategory)'), 'Shared search script missing');
 });
 
 it('HTML includes all 4 modular scripts at the bottom', () => {
@@ -299,10 +302,10 @@ it('HTML includes all 4 modular scripts at the bottom', () => {
 // ---------------------------------------------------------------------------
 console.log('\nTest Suite 9: Mobile & Responsive Layout Integrity');
 it('Mobile responsive layout styles and touch-friendly rules are intact', () => {
-  assert(htmlContent.includes('(max-width: 768px)'), 'Mobile media query missing');
+  assert(htmlContent.includes('href="css/portal.css"') && layoutCss.includes('(max-width: 768px)'), 'Mobile media query missing');
   assert(htmlContent.includes('dir="rtl"'), 'RTL direction missing');
-  assert(htmlContent.includes('.search-filters'), 'Search filters container missing');
-  assert(htmlContent.includes('.folder-chip'), 'Folder chip styling missing');
+  assert(htmlContent.includes('class="search-filters"') && layoutCss.includes('.search-filters'), 'Search filters container missing');
+  assert(layoutCss.includes('.folder-chip'), 'Folder chip styling missing');
 });
 
 // ---------------------------------------------------------------------------
@@ -311,12 +314,10 @@ it('Mobile responsive layout styles and touch-friendly rules are intact', () => 
 console.log('\nTest Suite 10: Strict ID Uniqueness & Non-Collision');
 it('Zero duplicate resource_key values exist across JSON, SQL, and JS Registry', () => {
   const jsonKeys = Object.keys(registryJson.flatIndex);
-  assert.strictEqual(jsonKeys.length, 75);
-  assert.strictEqual(new Set(jsonKeys).size, 75, 'Duplicate keys in JSON flatIndex');
+  assert.strictEqual(new Set(jsonKeys).size, jsonKeys.length, 'Duplicate keys in JSON flatIndex');
 
   const jsKeys = Object.keys(registryJs.resources);
-  assert.strictEqual(jsKeys.length, 75);
-  assert.strictEqual(new Set(jsKeys).size, 75, 'Duplicate keys in JS Registry');
+  assert.strictEqual(new Set(jsKeys).size, jsKeys.length, 'Duplicate keys in JS Registry');
 
   const sqlMatches = migration003.match(/'(ROOT_[^']+|SUB_[^']+)'/g).map(s => s.replace(/'/g, ''));
   const sqlKeys = sqlMatches.filter(k => k.startsWith('ROOT_') || k.startsWith('SUB_'));
@@ -372,19 +373,19 @@ it('Every child resource references a valid parent resource that strictly preced
 // 13. Exact Tripartite Parity Check
 // ---------------------------------------------------------------------------
 console.log('\nTest Suite 13: Exact Tripartite Parity Check');
-it('JSON, SQL 003, and JS Registry share 100% identical sets of resource keys', () => {
+it('The generated registry matches the catalog and retains every SQL 003 resource key', () => {
   const jsonKeys = new Set(Object.keys(registryJson.flatIndex));
   const jsKeys = new Set(Object.keys(registryJs.resources));
 
-  assert.strictEqual(jsonKeys.size, jsKeys.size);
+  assert.deepStrictEqual(jsKeys, new Set(Object.keys(catalog.resources)));
   jsonKeys.forEach(k => {
     assert(jsKeys.has(k), `Key ${k} present in JSON but missing in JS Registry`);
   });
 
   const sqlMatches = migration003.match(/'(ROOT_[^']+|SUB_[^']+)'/g).map(s => s.replace(/'/g, ''));
   const sqlKeys = new Set(sqlMatches);
-  jsonKeys.forEach(k => {
-    assert(sqlKeys.has(k), `Key ${k} present in JSON but missing in SQL Migration 003`);
+  sqlKeys.forEach(k => {
+    assert(jsonKeys.has(k), `Original key ${k} missing from the original term`);
   });
 });
 

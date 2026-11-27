@@ -168,8 +168,9 @@
 
 ## 🛠️ 4. التكامل البرمجي الحالي (Current Integration)
 
-مصدر الحقيقة للموارد هو `data/resource-registry.json`، ونسخة المتصفح هي
-`data/resourceRegistry.js`. يضيف `index.html` معرف المورد إلى عناصر الروابط عبر
+بيانات كل ترم في `data/terms/`. يولّد `node scripts/build-portal.js` سجل الترم الأصلي في
+`data/resource-registry.json`، وسجل كل الترمات للمتصفح في `data/resourceRegistry.js`.
+يضيف قالب الصفحة معرف المورد إلى عناصر الروابط عبر
 `data-resource-id`، ثم يتولى `js/tracker.js` تصنيف الأحداث وإرسالها من خلال
 `js/supabase-client.js` إلى دوال Supabase RPC الآمنة.
 

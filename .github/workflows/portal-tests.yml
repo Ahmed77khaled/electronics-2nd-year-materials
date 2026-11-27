@@ -47,6 +47,11 @@ jobs:
       - name: Run Portal Regression Tests
         run: node tests/test-suite.js
 
+      - name: Verify generated term pages and extensibility
+        run: |
+          node scripts/build-portal.js --check
+          node tests/test-multi-term-catalog.js
+
       - name: Run Admin Dashboard Acceptance Tests
         run: node tests/test-task1-admin-loading.js
 

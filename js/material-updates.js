@@ -1,0 +1,114 @@
+(function (root) {
+  'use strict';
+
+  const catalog = root.MaterialCatalog;
+  const termKey = root.PortalTerms.current.key;
+  const folders = new Map(catalog.folders(termKey).map(folder => [folder.id, folder]));
+  const folderAnchors = new Map();
+  const folderLists = new Map();
+  let userId = null;
+  let version = 0;
+
+  document.querySelectorAll('a[data-resource-id]').forEach(anchor => {
+    const id = anchor.dataset.resourceId;
+    if (folders.has(id) && !folderAnchors.has(id)) folderAnchors.set(id, anchor);
+  });
+
+  function listFor(folder) {
+    if (folderLists.has(folder.id)) return folderLists.get(folder.id);
+    const anchor = folderAnchors.get(folder.id);
+    if (!anchor) return null;
+
+    let container;
+    if (folder.type === 'subject') container = anchor.closest('.branch')?.querySelector('.stack');
+    else if (folder.type === 'chip') container = anchor.closest('li');
+    else container = anchor.closest(folder.type === 'card' ? '.card' : '.sub');
+    if (!container) return null;
+
+    const list = document.createElement('ul');
+    list.className = 'published-files';
+    list.setAttribute('role', 'list');
+    list.setAttribute('aria-label', 'ملفات هذا المجلد');
+    if (folder.type === 'subject') container.prepend(list);
+    else container.append(list);
+    folderLists.set(folder.id, list);
+    return list;
+  }
+
+  function materialLink(file, url) {
+    const anchor = document.createElement('a');
+    anchor.className = 'published-file-link';
+    anchor.href = url;
+    anchor.target = '_blank';
+    anchor.rel = 'noopener noreferrer';
+    anchor.dataset.resourceId = file.resource_key;
+    anchor.dataset.resourceUuid = file.resource_id;
+    anchor.dataset.resourceType = 'file';
+    anchor.dataset.parentResourceId = file.parent_key;
+    anchor.setAttribute('aria-label', `${file.title} على Google Drive (علامة تبويب جديدة)`);
+    const title = document.createElement('bdi');
+    title.textContent = file.title;
+    const arrow = document.createElement('span');
+    arrow.className = 'material-link-arrow';
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.textContent = '↗';
+    anchor.append(title, arrow);
+    return anchor;
+  }
+
+  function notifySearch() {
+    document.dispatchEvent(new Event('portal:materials-updated'));
+  }
+
+  async function loadMaterials(client, requestedVersion) {
+    const files = [];
+    let afterKey = '';
+    while (requestedVersion === version) {
+      const { data, error } = await client.rpc('list_term_published_materials', { p_term_key: termKey, p_after_key: afterKey });
+      if (error) throw error;
+      const page = data || [];
+      files.push(...page);
+      if (page.length < 200) break;
+      afterKey = page[page.length - 1].resource_key;
+    }
+    return files;
+  }
+
+  async function userChanged(event) {
+    if (event.detail === userId) return;
+    const requestedVersion = ++version;
+    userId = event.detail;
+    if (folderLists.size) {
+      folderLists.forEach(list => list.remove());
+      folderLists.clear();
+      notifySearch();
+    }
+    if (!userId || !folderAnchors.size) return;
+
+    const client = root.SupabaseBridge.getClient();
+    if (!client) return;
+
+    try {
+      const files = await loadMaterials(client, requestedVersion);
+      if (requestedVersion !== version) return;
+
+      files.sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at)).forEach(file => {
+        const folder = folders.get(file.parent_key);
+        const url = catalog.driveFileUrl(file.url);
+        if (!folder || !url) return;
+        const list = listFor(folder);
+        if (!list) return;
+        const row = document.createElement('li');
+        row.append(materialLink(file, url));
+        list.append(row);
+      });
+      if (folderLists.size) notifySearch();
+    } catch (error) {
+      if (root.APP_CONFIG && root.APP_CONFIG.analytics && root.APP_CONFIG.analytics.debug) {
+        console.warn('[MaterialUpdates] Could not load published files:', error);
+      }
+    }
+  }
+
+  document.addEventListener('portal:user-changed', userChanged);
+})(window);

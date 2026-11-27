@@ -1,0 +1,824 @@
+{
+  "key": "year-2-t1",
+  "levelKey": "year-2",
+  "number": 1,
+  "status": "published",
+  "description": "بوابة وصول مركزية ومباشرة لكافة مراجع ومحاضرات وشيتات وامتحانات مواد الترم الأول على Google Drive و YouTube",
+  "rootDrive": {
+    "id": "ROOT_DRIVE_TERM1",
+    "title": "مجلد الترم الأول بالكامل — الفرقة الثانية هندسة إلكترونيات",
+    "url": "https://drive.google.com/drive/folders/1bzeSTyWumsJ3hBC5F2vBu9RWhMymVOnP",
+    "driveId": "1bzeSTyWumsJ3hBC5F2vBu9RWhMymVOnP",
+    "courseSlug": "general-term-1"
+  },
+  "subjects": [
+    {
+      "id": "SUB_01_EMF",
+      "number": 1,
+      "code": "EMF",
+      "nameAr": "المجالات الكهرومغناطيسية",
+      "nameEn": "Electromagnetic Fields (EMF)",
+      "doctor": "د. رجب السحيمى",
+      "url": "https://drive.google.com/drive/folders/1ObIiM7q7myJtpnN-LddSD06MQeb66fkB",
+      "driveId": "1ObIiM7q7myJtpnN-LddSD06MQeb66fkB",
+      "cards": [
+        {
+          "id": "SUB_01_EMF_MAIN",
+          "title": "مجالات (د.رجب السحيمى)",
+          "url": "https://drive.google.com/drive/folders/16wbcWi28jzkrDxE0VkuKWQxY54ntcHpp",
+          "driveId": "16wbcWi28jzkrDxE0VkuKWQxY54ntcHpp",
+          "subfolders": [
+            {
+              "id": "SUB_01_EMF_MAT",
+              "name": "material",
+              "desc": "ملخص المحاضرات والسكاشن + أسئلة صح وغلط",
+              "url": "https://drive.google.com/drive/folders/11uJnVqIpCF3Wy2VzAVCDoJ6vnZ9dacFW",
+              "driveId": "11uJnVqIpCF3Wy2VzAVCDoJ6vnZ9dacFW",
+              "category": "lectures",
+              "items": [
+                {
+                  "id": "SUB_01_EMF_MAT_NOTEBOOK",
+                  "title": "كشكول المحاضرات والسكاشن بخط يد م/ أحمد الفلاح",
+                  "type": "item"
+                },
+                {
+                  "id": "SUB_01_EMF_MAT_FORMULAS",
+                  "title": "ملخصات القوانين ونظم الإحداثيات",
+                  "type": "item"
+                },
+                {
+                  "id": "SUB_01_EMF_MAT_EXAM_BANK",
+                  "title": "بنك أسئلة وتجميعات الامتحانات السابقة",
+                  "type": "item"
+                }
+              ],
+              "display": {
+                "label": "material",
+                "icon": "book",
+                "description": "ملخص المحاضرات والسكاشن + أسئلة صح وغلط",
+                "pill": "فتح الفولدر"
+              }
+            },
+            {
+              "id": "SUB_01_EMF_SHEETS",
+              "name": "sheets",
+              "desc": "شيتات 1 إلى 5 كاملة بالحلول",
+              "url": "https://drive.google.com/drive/folders/1mXY9NP1Sq3pKexiRKuO17ZIRJ8_qFqmO",
+              "driveId": "1mXY9NP1Sq3pKexiRKuO17ZIRJ8_qFqmO",
+              "category": "sheets",
+              "items": [
+                {
+                  "id": "SUB_01_EMF_SHEETS_1_2_3",
+                  "title": "شيت 1، 2، 3 بحل م/ أحمد الفلاح",
+                  "type": "item"
+                },
+                {
+                  "id": "SUB_01_EMF_SHEETS_4_5",
+                  "title": "شيت 4 و 5 بحل م/ أحمد الفلاح",
+                  "type": "item"
+                }
+              ],
+              "display": {
+                "label": "sheets",
+                "icon": "clipboard",
+                "description": "شيتات 1 إلى 5 كاملة بالحلول",
+                "pill": "فتح الفولدر"
+              }
+            },
+            {
+              "id": "SUB_01_EMF_EXAMS",
+              "name": "Exams",
+              "desc": "حلول الميدترم + كويز 1 و 2",
+              "url": "https://drive.google.com/drive/folders/18rInBwg3HI83y5wf_RTmvjb3Qtp9UrDk",
+              "driveId": "18rInBwg3HI83y5wf_RTmvjb3Qtp9UrDk",
+              "category": "exams",
+              "items": [
+                {
+                  "id": "SUB_01_EMF_EXAMS_MIDTERM",
+                  "title": "حل امتحان الميدترم",
+                  "type": "item"
+                },
+                {
+                  "id": "SUB_01_EMF_EXAMS_QUIZZES",
+                  "title": "كويز 1 وكويز 2 لعام 2025-2026 بالحل",
+                  "type": "item"
+                }
+              ],
+              "display": {
+                "label": "Exams",
+                "icon": "examcheck",
+                "description": "حلول الميدترم + كويز 1 و 2",
+                "pill": "فتح الفولدر"
+              }
+            }
+          ],
+          "display": {
+            "label": "مجالات (د.رجب السحيمى)",
+            "icon": "folder",
+            "description": "",
+            "pill": "فتح المجلد",
+            "keywords": "مجالات د.رجب السحيمى السحيمي material sheets exams كشكول احمد الفلاح شيتات امتحانات ميدترم"
+          }
+        }
+      ],
+      "courseSlug": "emf",
+      "display": {
+        "label": "المجالات الكهرومغناطيسية (EMF)",
+        "subtitle": "د. رجب السحيمى — الماتريال والشيتات والامتحانات",
+        "positionLabel": "المادة الأولى:",
+        "icon": "wave",
+        "keywords": "emf المجالات الكهرومغناطيسية رجب السحيمى السحيمي مجالات material sheets exams كشكول احمد الفلاح شيتات امتحانات"
+      }
+    },
+    {
+      "id": "SUB_02_LOGIC",
+      "number": 2,
+      "code": "LOGIC",
+      "nameAr": "الدوائر المنطقية",
+      "nameEn": "Logic Circuit Design",
+      "doctor": "د. محمد عبد الرحمن",
+      "url": "https://drive.google.com/drive/folders/1A42n3hBNRAqkXXciBXN81FJXt9XaIe-n",
+      "driveId": "1A42n3hBNRAqkXXciBXN81FJXt9XaIe-n",
+      "cards": [
+        {
+          "id": "SUB_02_LOGIC_MAIN",
+          "title": "Logic Circuit Design (د. محمد عبد الرحمن)",
+          "url": "https://drive.google.com/drive/folders/17l2TgNnU401gMaJbHr42JlQ4Ct_nUf_s",
+          "driveId": "17l2TgNnU401gMaJbHr42JlQ4Ct_nUf_s",
+          "subfolders": [
+            {
+              "id": "SUB_02_LOGIC_EXAMS",
+              "name": "Exams",
+              "desc": "مجلد امتحانات الدوائر المنطقية (ميدترمات، فاينل، كويزات)",
+              "url": "https://drive.google.com/drive/folders/1w329Ks7o8KRjkj9a-9eaRz8x60uqHE87",
+              "driveId": "1w329Ks7o8KRjkj9a-9eaRz8x60uqHE87",
+              "category": "exams",
+              "chips": [
+                {
+                  "id": "SUB_02_LOGIC_EXAMS_MIDTERMS",
+                  "name": "Midterms",
+                  "desc": "ميدترمات 2022 حتى 2026 كاملة بالحلول",
+                  "url": "https://drive.google.com/drive/folders/1PbWJOLufGkGppWVXomKt8XYq9lLW9Qjh",
+                  "driveId": "1PbWJOLufGkGppWVXomKt8XYq9lLW9Qjh",
+                  "type": "chip",
+                  "display": {
+                    "label": "Midterms",
+                    "description": "ميدترمات 2022 حتى 2026 كاملة بالحلول"
+                  }
+                },
+                {
+                  "id": "SUB_02_LOGIC_EXAMS_FINALS",
+                  "name": "Finals",
+                  "desc": "فاينل 2023-2024 و 2024-2025 بالحل",
+                  "url": "https://drive.google.com/drive/folders/1BEPvTfDLsw4Rcu7YsvzFdDtTvPGJuSYy",
+                  "driveId": "1BEPvTfDLsw4Rcu7YsvzFdDtTvPGJuSYy",
+                  "type": "chip",
+                  "display": {
+                    "label": "Finals",
+                    "description": "فاينل 2023-2024 و 2024-2025 بالحل"
+                  }
+                },
+                {
+                  "id": "SUB_02_LOGIC_EXAMS_QUIZZES",
+                  "name": "Quizzes",
+                  "desc": "كويز 1 وكويز 2 لعام 2025-2026 بالحل",
+                  "url": "https://drive.google.com/drive/folders/19SgktUiKQjzX7RjyLgb0-io_hEY1voFf",
+                  "driveId": "19SgktUiKQjzX7RjyLgb0-io_hEY1voFf",
+                  "type": "chip",
+                  "display": {
+                    "label": "Quizzes",
+                    "description": "كويز 1 وكويز 2 لعام 2025-2026 بالحل"
+                  }
+                }
+              ],
+              "display": {
+                "label": "Exams",
+                "icon": "examcheck",
+                "description": "",
+                "pill": "فتح فولدر الامتحانات"
+              }
+            },
+            {
+              "id": "SUB_02_LOGIC_REVISION",
+              "name": "Lectures & Revision",
+              "desc": "محاضرات ومراجعات وتطبيقات الدوائر المنطقية",
+              "url": "https://drive.google.com/drive/folders/1azBWzbV-ScH4nV4DDiA3DKWGptlfwGy6",
+              "driveId": "1azBWzbV-ScH4nV4DDiA3DKWGptlfwGy6",
+              "category": "lectures",
+              "items": [
+                {
+                  "id": "SUB_02_LOGIC_REV_SECTIONS",
+                  "title": "مراجعة السكاشن الشاملة (19 صفحة)",
+                  "type": "item"
+                },
+                {
+                  "id": "SUB_02_LOGIC_REV_LEC6",
+                  "title": "محاضرة 6 (Function Implementation MUX/Decoders)",
+                  "type": "item"
+                },
+                {
+                  "id": "SUB_02_LOGIC_REV_COMBINATIONAL",
+                  "title": "مسائل Combinational Logic للمحاضرات 1-5",
+                  "type": "item"
+                },
+                {
+                  "id": "SUB_02_LOGIC_REV_FLIPFLOPS",
+                  "title": "ملخص مخططات وجداول الـ Flip-Flops",
+                  "type": "item"
+                }
+              ],
+              "display": {
+                "label": "Lectures & Revision",
+                "icon": "book",
+                "description": "",
+                "pill": "فتح الفولدر"
+              }
+            },
+            {
+              "id": "SUB_02_LOGIC_SOLVED_QUESTIONS",
+              "name": "Solved Questions & Notes",
+              "desc": "أسئلة امتحانات وتطبيقات دوائر منطقية هامة",
+              "url": "https://drive.google.com/drive/folders/1JWLZ4A_ZH4jt143GzF7QSXRlHOlLAZR6",
+              "driveId": "1JWLZ4A_ZH4jt143GzF7QSXRlHOlLAZR6",
+              "category": "summaries",
+              "items": [
+                {
+                  "id": "SUB_02_LOGIC_SOLVED_EXAMS",
+                  "title": "أسئلة امتحانات خاصة محلولة",
+                  "type": "item"
+                },
+                {
+                  "id": "SUB_02_LOGIC_SOLVED_APPLICATIONS",
+                  "title": "تطبيقات ومسائل دوائر منطقية هامة",
+                  "type": "item"
+                }
+              ],
+              "display": {
+                "label": "Solved Questions & Notes",
+                "icon": "award",
+                "description": "",
+                "pill": "فتح الفولدر"
+              }
+            }
+          ],
+          "display": {
+            "label": "Logic Circuit Design (د. محمد عبد الرحمن)",
+            "icon": "folder",
+            "description": "",
+            "pill": "فتح المجلد",
+            "keywords": "logic circuit design د. محمد عبد الرحمن الماتريال كاملة امتحانات فاينل finals ميدترم midterms كويزات quizzes مراجعة سكاشن"
+          }
+        }
+      ],
+      "courseSlug": "logic-circuits",
+      "display": {
+        "label": "الدوائر المنطقية (Logic Circuits)",
+        "subtitle": "د. محمد عبد الرحمن",
+        "positionLabel": "المادة الثانية:",
+        "icon": "logic",
+        "keywords": "logic circuits الدوائر المنطقية محمد عبد الرحمن عبدالرحمن flip flop exams finals midterms quizzes lectures revision special questions"
+      }
+    },
+    {
+      "id": "SUB_03_OOP_JAVA",
+      "number": 3,
+      "code": "OOP_JAVA",
+      "nameAr": "البرمجة كائنية التوجه",
+      "nameEn": "Object-Oriented Programming (OOP Java)",
+      "doctor": "د. هالة الحديدي",
+      "url": "https://drive.google.com/drive/folders/1Ct0U9Ia1zM9vhcfZDEkI_ZJCKvdEQ5iY",
+      "driveId": "1Ct0U9Ia1zM9vhcfZDEkI_ZJCKvdEQ5iY",
+      "cards": [
+        {
+          "id": "SUB_03_OOP_JAVA_MAIN",
+          "title": "Oop java (د. هالة الحديدي)",
+          "url": "https://drive.google.com/drive/folders/18XdbYvfPOlFSEd6BXrlJ3Wau2x32VCtd",
+          "driveId": "18XdbYvfPOlFSEd6BXrlJ3Wau2x32VCtd",
+          "subfolders": [
+            {
+              "id": "SUB_03_OOP_JAVA_MAT",
+              "name": "material H.I.E",
+              "desc": "الماتريال كاملة: محاضرات 1-6 + سكاشن + لابات + شيتات",
+              "url": "https://drive.google.com/drive/folders/13bO7QHasyGPt26V1WB4fJf_3-gRRZL8b",
+              "driveId": "13bO7QHasyGPt26V1WB4fJf_3-gRRZL8b",
+              "category": "lectures",
+              "chips": [
+                {
+                  "id": "SUB_03_OOP_JAVA_MAT_LECTURE",
+                  "name": "lecture",
+                  "desc": "المحاضرات من 1 إلى 6 كاملة (Review, Objects, Constructors, GUI...)",
+                  "url": "https://drive.google.com/drive/folders/16_ugmx-nda6q-zw-EXY6dDuTuacJ0lTO",
+                  "driveId": "16_ugmx-nda6q-zw-EXY6dDuTuacJ0lTO",
+                  "type": "chip",
+                  "display": {
+                    "label": "lecture",
+                    "description": "المحاضرات من 1 إلى 6 كاملة (Review, Objects, Constructors, GUI...)"
+                  }
+                },
+                {
+                  "id": "SUB_03_OOP_JAVA_MAT_SECTIONS",
+                  "name": "sections",
+                  "desc": "سكاشن المادة الشاملة",
+                  "url": "https://drive.google.com/drive/folders/1M1KiYf1V-prG4Xj_98uLV_cWxW5oh7ah",
+                  "driveId": "1M1KiYf1V-prG4Xj_98uLV_cWxW5oh7ah",
+                  "type": "chip",
+                  "display": {
+                    "label": "sections",
+                    "description": "سكاشن المادة الشاملة"
+                  }
+                },
+                {
+                  "id": "SUB_03_OOP_JAVA_MAT_LABS",
+                  "name": "labs",
+                  "desc": "لابات البرمجة العملية 3 و 4",
+                  "url": "https://drive.google.com/drive/folders/1-ffJzBP2Gs0_xXHW7xOkCyQzY3TVd7v0",
+                  "driveId": "1-ffJzBP2Gs0_xXHW7xOkCyQzY3TVd7v0",
+                  "type": "chip",
+                  "display": {
+                    "label": "labs",
+                    "description": "لابات البرمجة العملية 3 و 4"
+                  }
+                },
+                {
+                  "id": "SUB_03_OOP_JAVA_MAT_SHEETS",
+                  "name": "sheets&Assighments",
+                  "desc": "شيتات 1 إلى 4 بالحلول",
+                  "url": "https://drive.google.com/drive/folders/1xnSk6agCcZ3nnJ0q-N8cH1necDFEt-LL",
+                  "driveId": "1xnSk6agCcZ3nnJ0q-N8cH1necDFEt-LL",
+                  "type": "chip",
+                  "display": {
+                    "label": "sheets&Assighments",
+                    "description": "شيتات 1 إلى 4 بالحلول"
+                  }
+                },
+                {
+                  "id": "SUB_03_OOP_JAVA_MAT_EXAMS",
+                  "name": "exams",
+                  "desc": "ميدترم وكويزات المعهد بالحلول",
+                  "url": "https://drive.google.com/drive/folders/1_I7m_6gy8trRPpjWO4b0Nig8hGdd-ZK1",
+                  "driveId": "1_I7m_6gy8trRPpjWO4b0Nig8hGdd-ZK1",
+                  "type": "chip",
+                  "display": {
+                    "label": "exams",
+                    "description": "ميدترم وكويزات المعهد بالحلول"
+                  }
+                },
+                {
+                  "id": "SUB_03_OOP_JAVA_MAT_BOOK",
+                  "name": "book",
+                  "desc": "كتاب المرجع للجافا",
+                  "url": "https://drive.google.com/drive/folders/13mJgJcbwrVxVM06NNkByyMaTZDEw9uVt",
+                  "driveId": "13mJgJcbwrVxVM06NNkByyMaTZDEw9uVt",
+                  "type": "chip",
+                  "display": {
+                    "label": "book",
+                    "description": "كتاب المرجع للجافا"
+                  }
+                }
+              ],
+              "display": {
+                "label": "material H.I.E",
+                "icon": "folder",
+                "description": "الماتريال كاملة: محاضرات 1-6 + سكاشن + لابات + شيتات",
+                "pill": "فتح الفولدر"
+              }
+            },
+            {
+              "id": "SUB_03_OOP_JAVA_OTHER_MAT",
+              "name": "other Material",
+              "desc": "بنك الامتحانات: فاينل وميدترم وكويزات — معهد دمياط",
+              "url": "https://drive.google.com/drive/folders/1KtZs0T-kmfao_7h9MXSNIVPAUZ7F3pWE",
+              "driveId": "1KtZs0T-kmfao_7h9MXSNIVPAUZ7F3pWE",
+              "category": "exams",
+              "chips": [
+                {
+                  "id": "SUB_03_OOP_JAVA_OTHER_FINALS",
+                  "name": "Final Exams",
+                  "desc": "أرشيف امتحانات الفاينل السابقة مع الحلول",
+                  "url": "https://drive.google.com/drive/folders/11bdg5s8AF-6Lu5OeWf_psHLyM8mE1r5P",
+                  "driveId": "11bdg5s8AF-6Lu5OeWf_psHLyM8mE1r5P",
+                  "type": "chip",
+                  "display": {
+                    "label": "Final Exams",
+                    "description": "أرشيف امتحانات الفاينل السابقة مع الحلول"
+                  }
+                },
+                {
+                  "id": "SUB_03_OOP_JAVA_OTHER_MIDTERMS",
+                  "name": "midterms",
+                  "desc": "نماذج إجابة امتحانات الميدترم",
+                  "url": "https://drive.google.com/drive/folders/1fnchkZk2ju544e7aDpqZzvgY0iGNZZZb",
+                  "driveId": "1fnchkZk2ju544e7aDpqZzvgY0iGNZZZb",
+                  "type": "chip",
+                  "display": {
+                    "label": "midterms",
+                    "description": "نماذج إجابة امتحانات الميدترم"
+                  }
+                },
+                {
+                  "id": "SUB_03_OOP_JAVA_OTHER_QUIZZES",
+                  "name": "quizes",
+                  "desc": "كويزات 1 حتى 4 بنماذج الحل",
+                  "url": "https://drive.google.com/drive/folders/1tOwNm4UHXRwMWokCzhkGMrIfiwXD0PV-",
+                  "driveId": "1tOwNm4UHXRwMWokCzhkGMrIfiwXD0PV-",
+                  "type": "chip",
+                  "display": {
+                    "label": "quizes",
+                    "description": "كويزات 1 حتى 4 بنماذج الحل"
+                  }
+                }
+              ],
+              "display": {
+                "label": "other Material",
+                "icon": "examcheck",
+                "description": "بنك الامتحانات: فاينل وميدترم وكويزات — معهد دمياط",
+                "pill": "فتح الفولدر"
+              }
+            },
+            {
+              "id": "SUB_03_OOP_JAVA_YT_MAT",
+              "name": "Youtube",
+              "desc": "ماتريال كورس Java للبشمهندس محمد الدسوقي على اليوتيوب",
+              "url": "https://drive.google.com/drive/folders/1uSTPgb9TuprJLaFqRtCxDIxK7BC1r5Op",
+              "driveId": "1uSTPgb9TuprJLaFqRtCxDIxK7BC1r5Op",
+              "category": "external",
+              "playlists": [
+                {
+                  "id": "SUB_03_OOP_JAVA_YT_PLAYLIST_BASICS",
+                  "title": "▶ جزء الأساسيات — مراجعة أساسيات Java قبل OOP",
+                  "url": "https://youtube.com/playlist?list=PL1DUmTEdeA6K7rdxKiWJq6JIxTvHalY8f&si=z8nmHaUdaqSRIdve",
+                  "playlistId": "PL1DUmTEdeA6K7rdxKiWJq6JIxTvHalY8f",
+                  "type": "playlist",
+                  "platform": "youtube",
+                  "display": {
+                    "label": "▶ جزء الأساسيات — مراجعة أساسيات Java قبل OOP"
+                  }
+                },
+                {
+                  "id": "SUB_03_OOP_JAVA_YT_PLAYLIST_OOP",
+                  "title": "▶ جزء الـ OOP — شرح مفاهيم OOP بالتدريج",
+                  "url": "https://youtube.com/playlist?list=PL1DUmTEdeA6Icttz-O9C3RPRF8R8Px5vk&si=-4a3rKLdl8YQXjPE",
+                  "playlistId": "PL1DUmTEdeA6Icttz-O9C3RPRF8R8Px5vk",
+                  "type": "playlist",
+                  "platform": "youtube",
+                  "display": {
+                    "label": "▶ جزء الـ OOP — شرح مفاهيم OOP بالتدريج"
+                  }
+                }
+              ],
+              "display": {
+                "label": "Youtube",
+                "icon": "youtube",
+                "description": "ماتريال كورس Java للبشمهندس محمد الدسوقي على اليوتيوب",
+                "pill": "فتح الفولدر"
+              }
+            }
+          ],
+          "display": {
+            "label": "Oop java (د. هالة الحديدي)",
+            "icon": "folder",
+            "description": "",
+            "pill": "فتح المجلد",
+            "keywords": "oop java د. هالة الحديدي الماتريال كاملة معهد دمياط محاضرات سكاشن لابات شيتات امتحانات فاينل ميدترم كويزات يوتيوب ديسوقي"
+          }
+        }
+      ],
+      "courseSlug": "oop-java",
+      "display": {
+        "label": "البرمجة كائنية التوجه (OOP Java)",
+        "subtitle": "د. هالة الحديدي",
+        "positionLabel": "المادة الثالثة:",
+        "icon": "coffee",
+        "keywords": "oop java برمجة كائنية جافا هالة الحديدي هاله الحديدى كلاس كائن وراثة ديسوقي lecture labs sections sheets exams"
+      }
+    },
+    {
+      "id": "SUB_04_CIRCUITS",
+      "number": 4,
+      "code": "CIRCUITS",
+      "nameAr": "تصميم الدوائر الكهربية",
+      "nameEn": "Electric Circuit Design",
+      "doctor": "د. رمضان عبد العال",
+      "url": "https://drive.google.com/drive/folders/10ZRjwWKBCa6XRPZrwcrTDIA3BtpYCJp4",
+      "driveId": "10ZRjwWKBCa6XRPZrwcrTDIA3BtpYCJp4",
+      "cards": [
+        {
+          "id": "SUB_04_CIRCUITS_MAIN",
+          "title": "Electric Circle Design (د. رمضان عبد العال)",
+          "url": "https://drive.google.com/drive/folders/1s6QOcuNwfFiKIfHYpT2-llvKvNsEdSRz",
+          "driveId": "1s6QOcuNwfFiKIfHYpT2-llvKvNsEdSRz",
+          "subfolders": [
+            {
+              "id": "SUB_04_CIRCUITS_REVISION",
+              "name": "Lectures & Revision",
+              "desc": "محاضرات ومذكرات تصميم الدوائر ومسائل لابلاس",
+              "url": "https://drive.google.com/drive/folders/16IIH4amu633mV6lHNLNFiixv8TrGPfLu",
+              "driveId": "16IIH4amu633mV6lHNLNFiixv8TrGPfLu",
+              "category": "lectures",
+              "items": [
+                {
+                  "id": "SUB_04_CIRCUITS_REV_BOOK",
+                  "title": "كتاب المرجع الشامل للدوائر (Electrical Circuit.pdf)",
+                  "type": "item"
+                },
+                {
+                  "id": "SUB_04_CIRCUITS_REV_NOTEBOOK",
+                  "title": "كشكول مسائل وتطبيقات التصميم المهمة (30 صفحة)",
+                  "type": "item"
+                },
+                {
+                  "id": "SUB_04_CIRCUITS_REV_LAPLACE",
+                  "title": "مسائل وتطبيقات تحويلات لابلاس (10 صفحات)",
+                  "type": "item"
+                }
+              ],
+              "display": {
+                "label": "Lectures & Revision",
+                "icon": "book",
+                "description": "",
+                "pill": "فتح الفولدر"
+              }
+            },
+            {
+              "id": "SUB_04_CIRCUITS_SHEETS",
+              "name": "Sheets",
+              "desc": "شيتات 1 إلى 4 كاملة بنماذج الحل",
+              "url": "https://drive.google.com/drive/folders/1l74TmM8vav-BsMeFmG-G-gm7eUJpRvVy",
+              "driveId": "1l74TmM8vav-BsMeFmG-G-gm7eUJpRvVy",
+              "category": "sheets",
+              "items": [
+                {
+                  "id": "SUB_04_CIRCUITS_SHEETS_1_4",
+                  "title": "شيتات 1 إلى 4 كاملة بنماذج الحل",
+                  "type": "item"
+                }
+              ],
+              "display": {
+                "label": "Sheets",
+                "icon": "clipboard",
+                "description": "",
+                "pill": "فتح الفولدر"
+              }
+            },
+            {
+              "id": "SUB_04_CIRCUITS_EXAMS",
+              "name": "Exams",
+              "desc": "امتحانات الفاينل والميدترم السابقة لمادة الدوائر",
+              "url": "https://drive.google.com/drive/folders/1LIXvVHZ5F0_QFWftcqRgaBaNtAsFXm23",
+              "driveId": "1LIXvVHZ5F0_QFWftcqRgaBaNtAsFXm23",
+              "category": "exams",
+              "chips": [
+                {
+                  "id": "SUB_04_CIRCUITS_EXAMS_FINALS",
+                  "name": "Finals",
+                  "desc": "أسئلة وحل فاينل 2024-2025 (14 صفحة)",
+                  "url": "https://drive.google.com/drive/folders/1_Wi30o3KZCbhuc2O_8oRQQSSmSNq5yCf",
+                  "driveId": "1_Wi30o3KZCbhuc2O_8oRQQSSmSNq5yCf",
+                  "type": "chip",
+                  "display": {
+                    "label": "Finals",
+                    "description": "أسئلة وحل فاينل 2024-2025 (14 صفحة)"
+                  }
+                },
+                {
+                  "id": "SUB_04_CIRCUITS_EXAMS_MIDTERMS",
+                  "name": "Midterms",
+                  "desc": "نموذج حل امتحان الميدترم",
+                  "url": "https://drive.google.com/drive/folders/1tiLDfAyAUPVnszkxVw7B_rFKI08E1Mlz",
+                  "driveId": "1tiLDfAyAUPVnszkxVw7B_rFKI08E1Mlz",
+                  "type": "chip",
+                  "display": {
+                    "label": "Midterms",
+                    "description": "نموذج حل امتحان الميدترم"
+                  }
+                }
+              ],
+              "display": {
+                "label": "Exams",
+                "icon": "examcheck",
+                "description": "",
+                "pill": "فتح فولدر الامتحانات"
+              }
+            },
+            {
+              "id": "SUB_04_CIRCUITS_YT_GUIDE",
+              "name": "Youtube Guide",
+              "desc": "دليل محاضرات الفيديو على درايف",
+              "url": "https://drive.google.com/drive/folders/1dRORKjuodtVupbHBbJWyjTJ7gODwW8el",
+              "driveId": "1dRORKjuodtVupbHBbJWyjTJ7gODwW8el",
+              "category": "external",
+              "items": [
+                {
+                  "id": "SUB_04_CIRCUITS_YT_GUIDE_LINK",
+                  "title": "دليل محاضرات الفيديو على درايف",
+                  "type": "item"
+                }
+              ],
+              "display": {
+                "label": "Youtube",
+                "icon": "youtube",
+                "description": "",
+                "pill": "فتح الفولدر"
+              }
+            }
+          ],
+          "display": {
+            "label": "Electric Circle Design (د. رمضان عبد العال)",
+            "icon": "folder",
+            "description": "مرجع EC + حل امتحان الفاينل السابق + مسائل Laplace هامة",
+            "pill": "فتح المجلد",
+            "keywords": "الماتريال كاملة electric circle design د. رمضان عبد العال مرجع كشكول مسائل laplace فاينل finals ميدترم midterms شيتات youtube"
+          }
+        }
+      ],
+      "courseSlug": "electric-circuits",
+      "display": {
+        "label": "تصميم الدوائر الكهربية (Electric Circuits)",
+        "subtitle": "د. رمضان عبد العال",
+        "positionLabel": "المادة الرابعة:",
+        "icon": "circuit",
+        "keywords": "electric circuits تصميم الدوائر الكهربية رمضان عبد العال عبدالعال ec laplace لابلاس شيتات فاينل finals midterms"
+      }
+    },
+    {
+      "id": "SUB_05_MATH5",
+      "number": 5,
+      "code": "MATH5",
+      "nameAr": "الرياضيات الهندسية 5",
+      "nameEn": "Engineering Mathematics 5 (Math 5)",
+      "doctor": "د. حموده أبو الدهب",
+      "url": "https://drive.google.com/drive/folders/1q-5GZESVNaLVWnpL3jke22sMvtBkkOLy",
+      "driveId": "1q-5GZESVNaLVWnpL3jke22sMvtBkkOLy",
+      "cards": [
+        {
+          "id": "SUB_05_MATH5_MAIN",
+          "title": "Math 5 (د. حموده ابو الدهب)",
+          "desc": "مذكرة Math 5 الشاملة + حلول امتحانات الفاينل السابقة",
+          "url": "https://drive.google.com/drive/folders/12Pq4iel8ZXYSNp_5lTGY9YOoKPx-QMM6",
+          "driveId": "12Pq4iel8ZXYSNp_5lTGY9YOoKPx-QMM6",
+          "category": "lectures",
+          "items": [
+            {
+              "id": "SUB_05_MATH5_NOTEBOOK_ALL",
+              "title": "المذكرة الشاملة للمنهج كامل",
+              "type": "item"
+            },
+            {
+              "id": "SUB_05_MATH5_FINAL_SOLVED",
+              "title": "حل امتحان الفاينل السابق",
+              "type": "item"
+            },
+            {
+              "id": "SUB_05_MATH5_IMPORTANT_EXAMS",
+              "title": "حلول باقي أسئلة الامتحانات المهمة",
+              "type": "item"
+            }
+          ],
+          "display": {
+            "label": "Math 5 (د. حموده ابو الدهب)",
+            "icon": "folder",
+            "description": "مذكرة Math 5 الشاملة + حلول امتحانات الفاينل السابقة",
+            "pill": "فتح المجلد",
+            "keywords": "math 5 الماتريال كاملة د. حموده ابو الدهب مذكرة فاينل مسائل محلولة"
+          }
+        }
+      ],
+      "courseSlug": "math-5",
+      "display": {
+        "label": "الرياضيات الهندسية 5 (Math 5)",
+        "subtitle": "د. حموده أبو الدهب",
+        "positionLabel": "المادة الخامسة:",
+        "icon": "math",
+        "keywords": "math 5 الرياضيات الهندسية حموده ابو الدهب ابوالدهب تفاضلية لابلاس حلول فاينل"
+      }
+    },
+    {
+      "id": "SUB_06_HUMANITIES",
+      "number": 6,
+      "code": "HUMANITIES",
+      "nameAr": "حقوق الإنسان وإنسانيات",
+      "nameEn": "Humanities & Human Rights",
+      "doctor": "د. محمد إسماعيل",
+      "url": "https://drive.google.com/drive/folders/1pNgXZpj_CrqV-EtfmDKtCy0hxF8Lb0bV",
+      "driveId": "1pNgXZpj_CrqV-EtfmDKtCy0hxF8Lb0bV",
+      "cards": [
+        {
+          "id": "SUB_06_HUMANITIES_MAIN",
+          "title": "انسانيات (د.محمد اسماعيل)",
+          "url": "https://drive.google.com/drive/folders/1m-ycL4YUAeZVb4uKraSlHHEadHiHmp8o",
+          "driveId": "1m-ycL4YUAeZVb4uKraSlHHEadHiHmp8o",
+          "subfolders": [
+            {
+              "id": "SUB_06_HUMANITIES_SUMMARIES",
+              "name": "Lectures & Summaries",
+              "desc": "حل باب الأسئلة بالكتاب + ملخص المادة ومنظومة الأمم المتحدة",
+              "url": "https://drive.google.com/drive/folders/1ibtJaw3ysgbKqMvH9fDC6PxSIEZLPlSF",
+              "driveId": "1ibtJaw3ysgbKqMvH9fDC6PxSIEZLPlSF",
+              "category": "summaries",
+              "items": [
+                {
+                  "id": "SUB_06_HUMANITIES_BOOK_QUESTIONS",
+                  "title": "حل باب الأسئلة في الكتاب (PDF)",
+                  "type": "item"
+                },
+                {
+                  "id": "SUB_06_HUMANITIES_SUMMARY_ELFALAH",
+                  "title": "ملخص إنسانيات إعداد م/ أحمد خالد الفلاح",
+                  "type": "item"
+                },
+                {
+                  "id": "SUB_06_HUMANITIES_UN_SUMMARY",
+                  "title": "ملخص منظومة الأمم المتحدة (PDF)",
+                  "type": "item"
+                }
+              ],
+              "display": {
+                "label": "Lectures & Summaries",
+                "icon": "book",
+                "description": "حل باب الأسئلة بالكتاب + ملخص المادة ومنظومة الأمم المتحدة",
+                "pill": "فتح الفولدر"
+              }
+            },
+            {
+              "id": "SUB_06_HUMANITIES_QUESTION_BANK",
+              "name": "Questions & Question Bank",
+              "desc": "بنك أسئلة حقوق الإنسان بالحلول + أسئلة البريزنتيشن",
+              "url": "https://drive.google.com/drive/folders/1ONn0eTxbqQI-qSR9qO0crfua2HadVdfK",
+              "driveId": "1ONn0eTxbqQI-qSR9qO0crfua2HadVdfK",
+              "category": "exams",
+              "items": [
+                {
+                  "id": "SUB_06_HUMANITIES_QB_WITH_ANSWERS",
+                  "title": "حق إنسان أسئلة مع الإجابات (PDF)",
+                  "type": "item"
+                },
+                {
+                  "id": "SUB_06_HUMANITIES_QB_QUESTIONS_ONLY",
+                  "title": "حق إنسان (أسئلة فقط) (PDF)",
+                  "type": "item"
+                },
+                {
+                  "id": "SUB_06_HUMANITIES_QB_PRESENTATION_DISCUSSIONS",
+                  "title": "أسئلة البريزنتيشن ومناقشات المحاضرات (PDF)",
+                  "type": "item"
+                }
+              ],
+              "display": {
+                "label": "Questions & Question Bank",
+                "icon": "examcheck",
+                "description": "بنك أسئلة حقوق الإنسان بالحلول + أسئلة البريزنتيشن",
+                "pill": "فتح الفولدر"
+              }
+            },
+            {
+              "id": "SUB_06_HUMANITIES_PRESENTATIONS",
+              "name": "presentation Human Rights",
+              "desc": "عروض البريزنتيشن الـ 9 كاملة بصيغة PDF",
+              "url": "https://drive.google.com/drive/folders/1-6L4lJpB2-s4Sde2RhIPjnZCE59uAfiG",
+              "driveId": "1-6L4lJpB2-s4Sde2RhIPjnZCE59uAfiG",
+              "category": "summaries",
+              "items": [
+                {
+                  "id": "SUB_06_HUMANITIES_PRES_TOPICS_1_4",
+                  "title": "1- المناخ • 2- الهجرة • 3- الأعمال التجارية • 4- الفقر",
+                  "type": "item"
+                },
+                {
+                  "id": "SUB_06_HUMANITIES_PRES_TOPICS_5_7",
+                  "title": "5- حرية الرأي والتعبير • 6- المرأة • 7- العنصرية",
+                  "type": "item"
+                },
+                {
+                  "id": "SUB_06_HUMANITIES_PRES_TOPICS_8_9",
+                  "title": "8- أطفال الشوارع • 9- كبار السن",
+                  "type": "item"
+                }
+              ],
+              "display": {
+                "label": "presentation Human Rights",
+                "icon": "lecture",
+                "description": "عروض البريزنتيشن الـ 9 كاملة بصيغة PDF",
+                "pill": "فتح الفولدر"
+              }
+            }
+          ],
+          "display": {
+            "label": "انسانيات (د.محمد اسماعيل)",
+            "icon": "folder",
+            "description": "",
+            "pill": "فتح المجلد",
+            "keywords": "انسانيات د.محمد اسماعيل حقوق انسان بريزنتيشن presentation human rights مناخ هجرة فقر كبار السن اطفال شوارع مرأة عنصرية حرية رأي وتعبير اسئلة امم متحدة ملخص كتاب منهج احمد الفلاح lectures summaries questions bank"
+          }
+        }
+      ],
+      "courseSlug": "humanities",
+      "display": {
+        "label": "حقوق الإنسان وإنسانيات (Humanities)",
+        "subtitle": "د. محمد إسماعيل — المذكرات وبنك الأسئلة وعروض البريزنتيشن",
+        "positionLabel": "المادة السادسة:",
+        "icon": "human",
+        "keywords": "humanities حقوق الإنسان انسان إنسانيات انسانيات محمد اسماعيل مناخ هجرة بريزنتيشن presentation كبار السن فقر مرأة اطفال شوارع اعمال تجارية عنصرية تعبير امم متحدة lectures summaries questions bank"
+      }
+    }
+  ]
+}

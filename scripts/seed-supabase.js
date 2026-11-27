@@ -12,19 +12,8 @@
  * 7. Fully idempotent: retains existing UUIDs on re-run via ON CONFLICT (resource_key).
  */
 
-const fs = require('fs');
-const path = require('path');
 const https = require('https');
-
-// Load registry
-const registryPath = path.join(__dirname, '..', 'data', 'resource-registry.json');
-if (!fs.existsSync(registryPath)) {
-  console.error('[FATAL] Resource registry JSON file not found at:', registryPath);
-  process.exit(1);
-}
-
-const registry = JSON.parse(fs.readFileSync(registryPath, 'utf-8'));
-const flat = registry.flatIndex;
+const { readCatalog, seedRows } = require('./catalog');
 
 // Read secrets only from environment variables. Do not accept keys as CLI
 // arguments because command history and process listings can expose them.
@@ -92,7 +81,8 @@ console.log('SUPABASE RESOURCE IMPORT & UPSERT CLI');
 console.log('============================================================');
 console.log('Target URL :', supabaseUrl);
 console.log('Admin key  :', adminKeyType === 'secret' ? 'Secret API key [value hidden]' : 'Legacy service_role JWT [value hidden]');
-console.log('Total Items:', Object.keys(flat).length);
+const catalog = seedRows(readCatalog());
+console.log('Total Items:', catalog.tiers.flat().length);
 console.log('============================================================');
 
 if (validateOnly) {
@@ -153,170 +143,63 @@ function requestSupabase(endpoint, method, body, extraHeaders = {}) {
   });
 }
 
-// Map Subject to Course Slug
-const subjectToSlug = {
-  null: 'general-term-1',
-  'ROOT_DRIVE_TERM1': 'general-term-1',
-  'SUB_01_EMF': 'emf',
-  'SUB_02_LOGIC': 'logic-circuits',
-  'SUB_03_OOP_JAVA': 'oop-java',
-  'SUB_04_CIRCUITS': 'electric-circuits',
-  'SUB_05_MATH5': 'math-5',
-  'SUB_06_HUMANITIES': 'humanities'
-};
+async function upsert(table, key, rows) {
+  const result = [];
+  for (let start = 0; start < rows.length; start += 150) {
+    const page = rows.slice(start, start + 150);
+    const response = await requestSupabase(`/rest/v1/${table}?on_conflict=${key}`, 'POST', page, {
+      'Prefer': 'resolution=merge-duplicates,return=representation'
+    });
+    if (!Array.isArray(response) || response.length !== page.length) throw new Error(`Incomplete upsert for ${table}.`);
+    result.push(...response);
+  }
+  return result;
+}
 
-function mapResourceType(t, url) {
-  if (t === 'playlist' || (url && url.includes('youtube.com'))) return 'youtube';
-  if (['root', 'subject', 'card', 'subfolder'].includes(t)) return 'folder';
-  return 'drive';
+async function existingResourceIds() {
+  const result = new Map();
+  const limit = 400;
+  for (let offset = 0; ; offset += limit) {
+    const rows = await requestSupabase(`/rest/v1/resources?select=id,resource_key&order=resource_key&limit=${limit}&offset=${offset}`, 'GET');
+    if (!Array.isArray(rows)) throw new Error('Could not read existing resource IDs.');
+    for (const row of rows) result.set(row.resource_key, row.id);
+    if (rows.length < limit) return result;
+  }
 }
 
 async function runSeed() {
   try {
-    // -------------------------------------------------------------------------
-    // Step 1: Upsert Courses
-    // -------------------------------------------------------------------------
-    console.log('[Batch 1/6] Upserting 7 Courses...');
-    const coursesToUpsert = [
-      { slug: 'general-term-1', title: 'الفرقة الثانية — الترم الأول (مجلد مجمع)', sort_order: 0, is_active: true },
-      { slug: 'emf', title: 'المجالات الكهرومغناطيسية (EMF)', sort_order: 1, is_active: true },
-      { slug: 'logic-circuits', title: 'الدوائر المنطقية (Logic Circuits)', sort_order: 2, is_active: true },
-      { slug: 'oop-java', title: 'البرمجة كائنية التوجه (OOP Java)', sort_order: 3, is_active: true },
-      { slug: 'electric-circuits', title: 'تصميم الدوائر الكهربية (Electric Circuits)', sort_order: 4, is_active: true },
-      { slug: 'math-5', title: 'الرياضيات الهندسية 5 (Math 5)', sort_order: 5, is_active: true },
-      { slug: 'humanities', title: 'حقوق الإنسان وإنسانيات (Humanities)', sort_order: 6, is_active: true }
-    ];
+    await upsert('study_levels', 'key', catalog.levels);
+    await upsert('portal_terms', 'key', catalog.terms);
+    const courses = await upsert('courses', 'slug', catalog.courses);
+    const courseIds = new Map(courses.map(course => [course.slug, course.id]));
+    const resourceIds = await existingResourceIds();
+    let verified = 0;
 
-    await requestSupabase(
-      '/rest/v1/courses?on_conflict=slug',
-      'POST',
-      coursesToUpsert,
-      { 'Prefer': 'resolution=merge-duplicates,return=representation' }
-    );
+    for (const tier of catalog.tiers) {
+      const existing = [];
+      const newResources = [];
+      for (const resource of tier) {
+        const { courseSlug, parentKey, tier: depth, ...record } = resource;
+        const courseId = courseIds.get(courseSlug);
+        const parentId = parentKey ? resourceIds.get(parentKey) : null;
+        if (!courseId || (parentKey && !parentId)) throw new Error(`Missing catalog reference for ${record.resource_key}.`);
 
-    // Fetch Course UUID map
-    const dbCourses = await requestSupabase('/rest/v1/courses?select=id,slug', 'GET');
-    const courseMap = {};
-    dbCourses.forEach(c => { courseMap[c.slug] = c.id; });
-    console.log(`  -> Courses verified: ${Object.keys(courseMap).length} active courses.`);
-
-    // -------------------------------------------------------------------------
-    // Step 2: Organize 75 Resources into 5 Strict Topological Tiers
-    // -------------------------------------------------------------------------
-    const tiers = {
-      0: [], // root
-      1: [], // subjects
-      2: [], // cards
-      3: [], // subfolders
-      4: []  // children (chips, playlists, items)
-    };
-
-    for (const [key, item] of Object.entries(flat)) {
-      const t = item.type;
-      if (t === 'root') tiers[0].push({ key, item });
-      else if (t === 'subject') tiers[1].push({ key, item });
-      else if (t === 'card') tiers[2].push({ key, item });
-      else if (t === 'subfolder') tiers[3].push({ key, item });
-      else tiers[4].push({ key, item });
-    }
-
-    // Cache of Resource key -> UUID
-    const resourceUuidMap = {};
-
-    // Fetch any existing resources to preserve existing UUIDs
-    const existingResources = await requestSupabase('/rest/v1/resources?select=id,resource_key', 'GET');
-    if (Array.isArray(existingResources)) {
-      existingResources.forEach(r => { resourceUuidMap[r.resource_key] = r.id; });
-    }
-
-    const tierLabels = [
-      'Tier 1 (Root Drive)',
-      'Tier 2 (6 Main Subjects)',
-      'Tier 3 (6 Subject Cards)',
-      'Tier 4 (16 Subfolders)',
-      'Tier 5 (46 Child Chips, Playlists & Items)'
-    ];
-
-    let totalUpserted = 0;
-
-    for (let tierIdx = 0; tierIdx < 5; tierIdx++) {
-      const currentTier = tiers[tierIdx];
-      console.log(`[Batch ${tierIdx + 2}/6] Upserting ${tierLabels[tierIdx]} (${currentTier.length} items)...`);
-
-      const batchPayload = currentTier.map(({ key, item }) => {
-        const slug = subjectToSlug[item.subject] || 'general-term-1';
-        const courseId = courseMap[slug] || courseMap['general-term-1'];
-
-        let url = item.url || '';
-        if (!url) {
-          const pKey = item.parentSubfolder || item.parentCard;
-          if (pKey && flat[pKey] && flat[pKey].url) {
-            url = flat[pKey].url;
-          } else {
-            url = 'https://drive.google.com/drive/folders/1bzeSTyWumsJ3hBC5F2vBu9RWhMymVOnP';
-          }
-        }
-
-        // Determine parent_key
-        let parentKey = null;
-        if (item.type === 'root') {
-          parentKey = null;
-        } else if (item.type === 'subject') {
-          parentKey = 'ROOT_DRIVE_TERM1';
-        } else if (item.type === 'card') {
-          parentKey = item.subject;
-        } else if (item.type === 'subfolder') {
-          parentKey = item.subject + '_MAIN';
-        } else {
-          parentKey = item.parentSubfolder || item.parentCard || (item.subject + '_MAIN');
-        }
-
-        const parentUuid = parentKey ? (resourceUuidMap[parentKey] || null) : null;
-
-        const row = {
-          course_id: courseId,
-          resource_key: key,
-          title: item.title || item.name || key,
-          resource_type: mapResourceType(item.type, url),
-          url: url,
-          parent_resource_id: parentUuid,
-          is_active: true
-        };
-
-        // If UUID already known, preserve it
-        if (resourceUuidMap[key]) {
-          row.id = resourceUuidMap[key];
-        }
-
-        return row;
-      });
-
-      const upsertResult = await requestSupabase(
-        '/rest/v1/resources?on_conflict=resource_key',
-        'POST',
-        batchPayload,
-        { 'Prefer': 'resolution=merge-duplicates,return=representation' }
-      );
-
-      if (Array.isArray(upsertResult)) {
-        upsertResult.forEach(r => {
-          resourceUuidMap[r.resource_key] = r.id;
-        });
-        totalUpserted += upsertResult.length;
-        console.log(`  -> Successfully verified ${upsertResult.length} items in ${tierLabels[tierIdx]}.`);
-      } else {
-        throw new Error(`Failed to upsert ${tierLabels[tierIdx]}: Invalid response.`);
+        const id = resourceIds.get(record.resource_key);
+        const row = { ...record, course_id: courseId, parent_resource_id: parentId, is_active: true };
+        if (id) existing.push({ ...row, id });
+        else newResources.push(row);
       }
+      // PostgREST requires the same set of fields for every row in a batch.
+      const updated = await upsert('resources', 'resource_key', existing);
+      const inserted = await upsert('resources', 'resource_key', newResources);
+      for (const row of [...updated, ...inserted]) resourceIds.set(row.resource_key, row.id);
+      verified += updated.length + inserted.length;
     }
-
-    console.log('\n============================================================');
-    console.log(`🎉 SUCCESS: All ${totalUpserted} resources verified and synchronized.`);
-    console.log('============================================================');
-    process.exit(0);
-
-  } catch (err) {
-    console.error('\n[FATAL ERROR during seed execution]:', err.message);
-    process.exit(1);
+    console.log(`Verified ${catalog.terms.length} terms, ${courses.length} courses and ${verified} resources.`);
+  } catch (error) {
+    console.error('[FATAL ERROR during seed execution]:', error.message);
+    process.exitCode = 1;
   }
 }
 

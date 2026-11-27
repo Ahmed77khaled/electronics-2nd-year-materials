@@ -1105,6 +1105,80 @@
     return result.data;
   }
 
+  async function publishMaterial(material) {
+    var client = getClient();
+    if (!client) throw new Error('Supabase client unavailable');
+
+    var args = {
+      p_parent_key: material.parentKey,
+      p_title: material.title,
+      p_url: material.url
+    };
+    var result = material.notification
+      ? await client.rpc('publish_portal_material_with_notification', Object.assign(args, {
+        p_notification_id: material.notification.id,
+        p_notification_title: material.notification.title,
+        p_message: material.notification.message
+      }))
+      : await client.rpc('publish_portal_material', Object.assign(args, { p_notify_students: false }));
+    if (result.error) throw result.error;
+    if (!result.data || !result.data[0]) throw new Error('Material publication was not confirmed');
+    return result.data[0];
+  }
+
+  async function listPublishedFiles(termKey) {
+    var client = getClient();
+    var rows = [];
+    var afterKey = '';
+    while (true) {
+      var result = await client.rpc('list_term_published_materials', { p_term_key: termKey, p_after_key: afterKey });
+      if (result.error) throw result.error;
+      var page = result.data || [];
+      rows = rows.concat(page);
+      if (page.length < 200) return rows;
+      afterKey = page[page.length - 1].resource_key;
+    }
+  }
+
+  async function sendNotification(notification) {
+    var client = getClient();
+    var result = await client.rpc('send_portal_notification', {
+      p_id: notification.id,
+      p_resource_key: notification.resourceKey,
+      p_title: notification.title,
+      p_message: notification.message
+    });
+    if (result.error) throw result.error;
+    return result.data;
+  }
+
+  async function listSentNotifications(before) {
+    var result = await getClient().rpc('list_sent_portal_notifications', {
+      p_before_time: before ? before.sent_at : null,
+      p_before_id: before ? before.id : null
+    });
+    if (result.error) throw result.error;
+    return result.data || [];
+  }
+
+  async function withdrawNotification(id) {
+    var result = await getClient().rpc('withdraw_portal_notification', { p_id: id });
+    if (result.error) throw result.error;
+    return result.data;
+  }
+
+  async function listDriveSuggestions() {
+    var result = await getClient().rpc('list_drive_import_suggestions');
+    if (result.error) throw result.error;
+    return result.data;
+  }
+
+  async function dismissDriveSuggestion(folderKey, driveId) {
+    var result = await getClient().rpc('dismiss_drive_import_suggestion', { p_folder_key: folderKey, p_drive_id: driveId });
+    if (result.error) throw result.error;
+    return result.data;
+  }
+
   // 13. signOut
   async function signOut() {
     var bridge = getBridge();
@@ -1132,6 +1206,13 @@
       getAnonymousVisitors: getAnonymousVisitors,
       getFilterOptions: getFilterOptions,
       deleteUser: deleteUser,
+      publishMaterial: publishMaterial,
+      listPublishedFiles: listPublishedFiles,
+      sendNotification: sendNotification,
+      listSentNotifications: listSentNotifications,
+      withdrawNotification: withdrawNotification,
+      listDriveSuggestions: listDriveSuggestions,
+      dismissDriveSuggestion: dismissDriveSuggestion,
       signOut: signOut
     });
   }

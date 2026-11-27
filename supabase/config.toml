@@ -1,3 +1,7 @@
 # Edge Functions called from the authenticated admin dashboard.
 [functions.admin-delete-user]
 verify_jwt = true
+
+# The scheduled caller uses a dedicated server-side token checked by the function.
+[functions.drive-import-scan]
+verify_jwt = false

@@ -1,0 +1,7 @@
+{
+  "defaultTerm": "year-2-t1",
+  "levels": [
+    { "key": "year-2", "name": "الفرقة الثانية", "shortName": "تانية", "heading": "Electronics 2nd Year Resources", "order": 2 },
+    { "key": "year-3", "name": "الفرقة الثالثة", "shortName": "تالتة", "heading": "Electronics 3rd Year Resources", "order": 3 }
+  ]
+}

@@ -1,13 +1,15 @@
 # Supabase Resource Seeding
 
-The resource importer loads the 7 course records and 75 resource records from
-`data/resource-registry.json` into the Supabase database.
+The importer reads `data/catalog.json` and `data/terms/`. It registers every configured
+level and term, then imports the courses and resource hierarchy for published terms.
+Course slugs and resource keys are the upsert identifiers, so existing UUIDs and published
+files are retained.
 
 ## Required migrations
 
-Apply migrations 001 through 005 in order before using the portal. Seed data is provided by
-`003_seed_courses_and_resources.sql`; the CLI is an alternative importer, not an additional
-required migration.
+Apply the repository migrations through `014_catalog_terms.sql` in order. Migration 003 supplies
+the original second-year catalog and 014 assigns it to `year-2-t1`. When a level or term is
+added or published, run the importer before publishing the freshly generated site pages.
 
 ## Credentials
 
@@ -44,6 +46,29 @@ node scripts/seed-supabase.js
 Remove-Item Env:SUPABASE_SECRET_KEY
 Remove-Item Env:SUPABASE_URL
 ```
+
+## Google Drive suggestions
+
+The scanner follows the catalog's existing publication folders across all published
+terms and suggests newly uploaded files to admins. Enable Google Drive API in Google Cloud
+and create a standard API key restricted to that API. Each watched Drive folder must be
+readable by anyone with its link.
+
+1. Apply migration `015_drive_import_suggestions.sql` after the catalog migrations.
+2. Set `GOOGLE_DRIVE_API_KEY` and a random `DRIVE_IMPORT_TOKEN` of at least 32 characters
+   in the project's Edge Function secrets. Deploy `drive-import-scan` using the repository's
+   function configuration.
+3. In Supabase Vault, create `drive_import_function_url` with the deployed function's
+   full URL and `drive_import_token` with the same token as `DRIVE_IMPORT_TOKEN`.
+   Run `supabase/drive-import-cron.sql` in the SQL editor to schedule the scan every five minutes.
+4. In the admin's Publish File page, wait for the first successful scan of the test folder.
+   Upload a new PDF to a catalog folder, then refresh the suggestions after
+   the next scan. Confirm the proposed destination, link, and optional notification
+   in the existing publication form.
+
+The first successful scan of each Drive folder establishes its baseline. Published catalog
+updates add their folders automatically. Duplicate links are scanned once. The scanner reads file metadata.
+Publication and student notifications require an administrator's action in the form.
 
 For the legacy key, set `SUPABASE_SERVICE_ROLE_KEY` instead of
 `SUPABASE_SECRET_KEY`.
