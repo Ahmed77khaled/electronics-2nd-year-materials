@@ -42,7 +42,7 @@
   "SUB_01_EMF_MAT": {
     "id": "SUB_01_EMF_MAT",
     "type": "subfolder",
-    "name": "material",
+    "name": "Material",
     "desc": "ملخص المحاضرات والسكاشن + أسئلة صح وغلط",
     "url": "https://drive.google.com/drive/folders/11uJnVqIpCF3Wy2VzAVCDoJ6vnZ9dacFW",
     "driveId": "11uJnVqIpCF3Wy2VzAVCDoJ6vnZ9dacFW",
@@ -142,6 +142,32 @@
     "id": "SUB_01_EMF_EXAMS_QUIZZES",
     "type": "item",
     "title": "كويز 1 وكويز 2 لعام 2025-2026 بالحل",
+    "subject": "SUB_01_EMF",
+    "parentKey": "SUB_01_EMF_EXAMS",
+    "termKey": "year-2-t1",
+    "courseSlug": "emf",
+    "parentSubfolder": "SUB_01_EMF_EXAMS"
+  },
+  "SUB_01_EMF_MIDTERMS_FOLDER": {
+    "id": "SUB_01_EMF_MIDTERMS_FOLDER",
+    "type": "chip",
+    "name": "Midterms",
+    "url": "https://drive.google.com/drive/folders/1Ei1k0MLENiy2R3xJN__BTVe6eimb2Nr-",
+    "driveId": "1Ei1k0MLENiy2R3xJN__BTVe6eimb2Nr-",
+    "category": "exams",
+    "subject": "SUB_01_EMF",
+    "parentKey": "SUB_01_EMF_EXAMS",
+    "termKey": "year-2-t1",
+    "courseSlug": "emf",
+    "parentSubfolder": "SUB_01_EMF_EXAMS"
+  },
+  "SUB_01_EMF_QUIZZES_FOLDER": {
+    "id": "SUB_01_EMF_QUIZZES_FOLDER",
+    "type": "chip",
+    "name": "Quizzes",
+    "url": "https://drive.google.com/drive/folders/1nU7hNmvqFeLpB3TDHfaJFPR9b13sIBqp",
+    "driveId": "1nU7hNmvqFeLpB3TDHfaJFPR9b13sIBqp",
+    "category": "exams",
     "subject": "SUB_01_EMF",
     "parentKey": "SUB_01_EMF_EXAMS",
     "termKey": "year-2-t1",
@@ -397,19 +423,6 @@
     "courseSlug": "oop-java",
     "parentSubfolder": "SUB_03_OOP_JAVA_MAT"
   },
-  "SUB_03_OOP_JAVA_MAT_EXAMS": {
-    "id": "SUB_03_OOP_JAVA_MAT_EXAMS",
-    "type": "chip",
-    "name": "All Exams",
-    "desc": "ميدترم وكويزات المعهد بالحلول",
-    "url": "https://drive.google.com/drive/folders/1_I7m_6gy8trRPpjWO4b0Nig8hGdd-ZK1",
-    "driveId": "1_I7m_6gy8trRPpjWO4b0Nig8hGdd-ZK1",
-    "subject": "SUB_03_OOP_JAVA",
-    "parentKey": "SUB_03_OOP_JAVA_MAT",
-    "termKey": "year-2-t1",
-    "courseSlug": "oop-java",
-    "parentSubfolder": "SUB_03_OOP_JAVA_MAT"
-  },
   "SUB_03_OOP_JAVA_MAT_BOOK": {
     "id": "SUB_03_OOP_JAVA_MAT_BOOK",
     "type": "chip",
@@ -422,6 +435,57 @@
     "termKey": "year-2-t1",
     "courseSlug": "oop-java",
     "parentSubfolder": "SUB_03_OOP_JAVA_MAT"
+  },
+  "SUB_03_OOP_JAVA_MAT_EXAMS": {
+    "id": "SUB_03_OOP_JAVA_MAT_EXAMS",
+    "type": "subfolder",
+    "name": "Exams",
+    "url": "https://drive.google.com/drive/folders/1_I7m_6gy8trRPpjWO4b0Nig8hGdd-ZK1",
+    "driveId": "1_I7m_6gy8trRPpjWO4b0Nig8hGdd-ZK1",
+    "category": "exams",
+    "subject": "SUB_03_OOP_JAVA",
+    "parentKey": "SUB_03_OOP_JAVA_MAT",
+    "termKey": "year-2-t1",
+    "courseSlug": "oop-java"
+  },
+  "SUB_03_OOP_JAVA_MAT_EXAMS_MIDTERMS": {
+    "id": "SUB_03_OOP_JAVA_MAT_EXAMS_MIDTERMS",
+    "type": "chip",
+    "name": "Midterms",
+    "url": "https://drive.google.com/drive/folders/1SSntFtxalSp8V3DlgPHqvP0hoGvmQWn2",
+    "driveId": "1SSntFtxalSp8V3DlgPHqvP0hoGvmQWn2",
+    "category": "exams",
+    "subject": "SUB_03_OOP_JAVA",
+    "parentKey": "SUB_03_OOP_JAVA_MAT_EXAMS",
+    "termKey": "year-2-t1",
+    "courseSlug": "oop-java",
+    "parentSubfolder": "SUB_03_OOP_JAVA_MAT_EXAMS"
+  },
+  "SUB_03_OOP_JAVA_MAT_EXAMS_FINALS": {
+    "id": "SUB_03_OOP_JAVA_MAT_EXAMS_FINALS",
+    "type": "chip",
+    "name": "Finals",
+    "url": "https://drive.google.com/drive/folders/1QYiqx0voSb0Vx1jXI5AyWMEsyFqk4jk2",
+    "driveId": "1QYiqx0voSb0Vx1jXI5AyWMEsyFqk4jk2",
+    "category": "exams",
+    "subject": "SUB_03_OOP_JAVA",
+    "parentKey": "SUB_03_OOP_JAVA_MAT_EXAMS",
+    "termKey": "year-2-t1",
+    "courseSlug": "oop-java",
+    "parentSubfolder": "SUB_03_OOP_JAVA_MAT_EXAMS"
+  },
+  "SUB_03_OOP_JAVA_MAT_EXAMS_QUIZZES": {
+    "id": "SUB_03_OOP_JAVA_MAT_EXAMS_QUIZZES",
+    "type": "chip",
+    "name": "Quizzes",
+    "url": "https://drive.google.com/drive/folders/15iUorWXbxZNrlJGVfKKwN-buaysAZUE0",
+    "driveId": "15iUorWXbxZNrlJGVfKKwN-buaysAZUE0",
+    "category": "exams",
+    "subject": "SUB_03_OOP_JAVA",
+    "parentKey": "SUB_03_OOP_JAVA_MAT_EXAMS",
+    "termKey": "year-2-t1",
+    "courseSlug": "oop-java",
+    "parentSubfolder": "SUB_03_OOP_JAVA_MAT_EXAMS"
   },
   "SUB_03_OOP_JAVA_OTHER_MAT": {
     "id": "SUB_03_OOP_JAVA_OTHER_MAT",
@@ -436,6 +500,18 @@
     "termKey": "year-2-t1",
     "courseSlug": "oop-java"
   },
+  "SUB_03_OOP_JAVA_OTHER_EXAMS": {
+    "id": "SUB_03_OOP_JAVA_OTHER_EXAMS",
+    "type": "subfolder",
+    "name": "Exams",
+    "url": "https://drive.google.com/drive/folders/1mpU5zYpKCoC8Im0JR-mLN_ZBE1Z6hUKr",
+    "driveId": "1mpU5zYpKCoC8Im0JR-mLN_ZBE1Z6hUKr",
+    "category": "exams",
+    "subject": "SUB_03_OOP_JAVA",
+    "parentKey": "SUB_03_OOP_JAVA_OTHER_MAT",
+    "termKey": "year-2-t1",
+    "courseSlug": "oop-java"
+  },
   "SUB_03_OOP_JAVA_OTHER_MIDTERMS": {
     "id": "SUB_03_OOP_JAVA_OTHER_MIDTERMS",
     "type": "chip",
@@ -444,10 +520,10 @@
     "url": "https://drive.google.com/drive/folders/1fnchkZk2ju544e7aDpqZzvgY0iGNZZZb",
     "driveId": "1fnchkZk2ju544e7aDpqZzvgY0iGNZZZb",
     "subject": "SUB_03_OOP_JAVA",
-    "parentKey": "SUB_03_OOP_JAVA_OTHER_MAT",
+    "parentKey": "SUB_03_OOP_JAVA_OTHER_EXAMS",
     "termKey": "year-2-t1",
     "courseSlug": "oop-java",
-    "parentSubfolder": "SUB_03_OOP_JAVA_OTHER_MAT"
+    "parentSubfolder": "SUB_03_OOP_JAVA_OTHER_EXAMS"
   },
   "SUB_03_OOP_JAVA_OTHER_FINALS": {
     "id": "SUB_03_OOP_JAVA_OTHER_FINALS",
@@ -457,10 +533,10 @@
     "url": "https://drive.google.com/drive/folders/11bdg5s8AF-6Lu5OeWf_psHLyM8mE1r5P",
     "driveId": "11bdg5s8AF-6Lu5OeWf_psHLyM8mE1r5P",
     "subject": "SUB_03_OOP_JAVA",
-    "parentKey": "SUB_03_OOP_JAVA_OTHER_MAT",
+    "parentKey": "SUB_03_OOP_JAVA_OTHER_EXAMS",
     "termKey": "year-2-t1",
     "courseSlug": "oop-java",
-    "parentSubfolder": "SUB_03_OOP_JAVA_OTHER_MAT"
+    "parentSubfolder": "SUB_03_OOP_JAVA_OTHER_EXAMS"
   },
   "SUB_03_OOP_JAVA_OTHER_QUIZZES": {
     "id": "SUB_03_OOP_JAVA_OTHER_QUIZZES",
@@ -470,10 +546,10 @@
     "url": "https://drive.google.com/drive/folders/1tOwNm4UHXRwMWokCzhkGMrIfiwXD0PV-",
     "driveId": "1tOwNm4UHXRwMWokCzhkGMrIfiwXD0PV-",
     "subject": "SUB_03_OOP_JAVA",
-    "parentKey": "SUB_03_OOP_JAVA_OTHER_MAT",
+    "parentKey": "SUB_03_OOP_JAVA_OTHER_EXAMS",
     "termKey": "year-2-t1",
     "courseSlug": "oop-java",
-    "parentSubfolder": "SUB_03_OOP_JAVA_OTHER_MAT"
+    "parentSubfolder": "SUB_03_OOP_JAVA_OTHER_EXAMS"
   },
   "SUB_03_OOP_JAVA_YT_MAT": {
     "id": "SUB_03_OOP_JAVA_YT_MAT",
@@ -700,25 +776,49 @@
     "courseSlug": "math-5",
     "parentCard": "SUB_05_MATH5_MAIN"
   },
-  "SUB_05_MATH5_FINAL_SOLVED": {
-    "id": "SUB_05_MATH5_FINAL_SOLVED",
-    "type": "item",
-    "title": "حل امتحان الفاينل السابق",
+  "SUB_05_MATH5_EXAMS": {
+    "id": "SUB_05_MATH5_EXAMS",
+    "type": "subfolder",
+    "name": "Exams",
+    "url": "https://drive.google.com/drive/folders/1yGkqsLHetSx_YFgCHGO51tzZFaYtFm1m",
+    "driveId": "1yGkqsLHetSx_YFgCHGO51tzZFaYtFm1m",
+    "category": "exams",
     "subject": "SUB_05_MATH5",
     "parentKey": "SUB_05_MATH5_MAIN",
     "termKey": "year-2-t1",
-    "courseSlug": "math-5",
-    "parentCard": "SUB_05_MATH5_MAIN"
+    "courseSlug": "math-5"
   },
   "SUB_05_MATH5_IMPORTANT_EXAMS": {
     "id": "SUB_05_MATH5_IMPORTANT_EXAMS",
     "type": "item",
     "title": "حلول باقي أسئلة الامتحانات المهمة",
     "subject": "SUB_05_MATH5",
-    "parentKey": "SUB_05_MATH5_MAIN",
+    "parentKey": "SUB_05_MATH5_EXAMS",
     "termKey": "year-2-t1",
     "courseSlug": "math-5",
-    "parentCard": "SUB_05_MATH5_MAIN"
+    "parentSubfolder": "SUB_05_MATH5_EXAMS"
+  },
+  "SUB_05_MATH5_FINALS_FOLDER": {
+    "id": "SUB_05_MATH5_FINALS_FOLDER",
+    "type": "subfolder",
+    "name": "Finals",
+    "url": "https://drive.google.com/drive/folders/1EnLBSIP8p4xdb6QH9C4PlL6W8DVAAJYd",
+    "driveId": "1EnLBSIP8p4xdb6QH9C4PlL6W8DVAAJYd",
+    "category": "exams",
+    "subject": "SUB_05_MATH5",
+    "parentKey": "SUB_05_MATH5_EXAMS",
+    "termKey": "year-2-t1",
+    "courseSlug": "math-5"
+  },
+  "SUB_05_MATH5_FINAL_SOLVED": {
+    "id": "SUB_05_MATH5_FINAL_SOLVED",
+    "type": "item",
+    "title": "حل امتحان الفاينل السابق",
+    "subject": "SUB_05_MATH5",
+    "parentKey": "SUB_05_MATH5_FINALS_FOLDER",
+    "termKey": "year-2-t1",
+    "courseSlug": "math-5",
+    "parentSubfolder": "SUB_05_MATH5_FINALS_FOLDER"
   },
   "SUB_06_HUMANITIES": {
     "id": "SUB_06_HUMANITIES",
@@ -789,7 +889,7 @@
   "SUB_06_HUMANITIES_QUESTION_BANK": {
     "id": "SUB_06_HUMANITIES_QUESTION_BANK",
     "type": "subfolder",
-    "name": "Questions & Question Bank",
+    "name": "Question Bank",
     "desc": "بنك أسئلة حقوق الإنسان بالحلول + أسئلة البريزنتيشن",
     "url": "https://drive.google.com/drive/folders/1ONn0eTxbqQI-qSR9qO0crfua2HadVdfK",
     "driveId": "1ONn0eTxbqQI-qSR9qO0crfua2HadVdfK",
@@ -832,7 +932,7 @@
   "SUB_06_HUMANITIES_PRESENTATIONS": {
     "id": "SUB_06_HUMANITIES_PRESENTATIONS",
     "type": "subfolder",
-    "name": "presentation Human Rights",
+    "name": "Presentations",
     "desc": "عروض البريزنتيشن الـ 9 كاملة بصيغة PDF",
     "url": "https://drive.google.com/drive/folders/1-6L4lJpB2-s4Sde2RhIPjnZCE59uAfiG",
     "driveId": "1-6L4lJpB2-s4Sde2RhIPjnZCE59uAfiG",
@@ -877,7 +977,7 @@
   "version": "2.0.0",
   "department": "Electronics Engineering",
   "defaultTermKey": "year-2-t1",
-  "totalIndexedEntities": 75,
+  "totalIndexedEntities": 83,
   "totalSubjects": 6
 };
   const terms = [

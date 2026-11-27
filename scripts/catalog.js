@@ -78,6 +78,10 @@ function readCatalog(dataDirectory = defaultData) {
     for (const item of folder.items || []) addResource(term, item, 'item', courseSlug, subjectId, folder.id);
     for (const chip of folder.chips || []) addResource(term, chip, 'chip', courseSlug, subjectId, folder.id);
     for (const playlist of folder.playlists || []) addResource(term, playlist, 'playlist', courseSlug, subjectId, folder.id);
+    for (const child of folder.subfolders || []) {
+      addResource(term, child, 'subfolder', courseSlug, subjectId, folder.id);
+      addFolderChildren(term, child, courseSlug, subjectId);
+    }
   }
 
   for (const term of terms.filter(entry => entry.status === 'published')) {
@@ -98,10 +102,6 @@ function readCatalog(dataDirectory = defaultData) {
       for (const card of subject.cards || []) {
         addResource(term, card, 'card', courseSlug, subject.id, subject.id);
         addFolderChildren(term, card, courseSlug, subject.id);
-        for (const folder of card.subfolders || []) {
-          addResource(term, folder, 'subfolder', courseSlug, subject.id, card.id);
-          addFolderChildren(term, folder, courseSlug, subject.id);
-        }
       }
     }
   }

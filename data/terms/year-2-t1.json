@@ -30,7 +30,7 @@
           "subfolders": [
             {
               "id": "SUB_01_EMF_MAT",
-              "name": "material",
+              "name": "Material",
               "desc": "ملخص المحاضرات والسكاشن + أسئلة صح وغلط",
               "url": "https://drive.google.com/drive/folders/11uJnVqIpCF3Wy2VzAVCDoJ6vnZ9dacFW",
               "driveId": "11uJnVqIpCF3Wy2VzAVCDoJ6vnZ9dacFW",
@@ -53,7 +53,7 @@
                 }
               ],
               "display": {
-                "label": "material",
+                "label": "Material",
                 "icon": "book",
                 "description": "ملخص المحاضرات والسكاشن + أسئلة صح وغلط",
                 "pill": "فتح الفولدر"
@@ -109,7 +109,25 @@
                 "icon": "examcheck",
                 "description": "حلول الميدترم + كويز 1 و 2",
                 "pill": "فتح الفولدر"
-              }
+              },
+              "chips": [
+                {
+                  "id": "SUB_01_EMF_MIDTERMS_FOLDER",
+                  "name": "Midterms",
+                  "url": "https://drive.google.com/drive/folders/1Ei1k0MLENiy2R3xJN__BTVe6eimb2Nr-",
+                  "driveId": "1Ei1k0MLENiy2R3xJN__BTVe6eimb2Nr-",
+                  "category": "exams",
+                  "type": "chip"
+                },
+                {
+                  "id": "SUB_01_EMF_QUIZZES_FOLDER",
+                  "name": "Quizzes",
+                  "url": "https://drive.google.com/drive/folders/1nU7hNmvqFeLpB3TDHfaJFPR9b13sIBqp",
+                  "driveId": "1nU7hNmvqFeLpB3TDHfaJFPR9b13sIBqp",
+                  "category": "exams",
+                  "type": "chip"
+                }
+              ]
             }
           ],
           "display": {
@@ -352,18 +370,6 @@
                   }
                 },
                 {
-                  "id": "SUB_03_OOP_JAVA_MAT_EXAMS",
-                  "name": "All Exams",
-                  "desc": "ميدترم وكويزات المعهد بالحلول",
-                  "url": "https://drive.google.com/drive/folders/1_I7m_6gy8trRPpjWO4b0Nig8hGdd-ZK1",
-                  "driveId": "1_I7m_6gy8trRPpjWO4b0Nig8hGdd-ZK1",
-                  "type": "chip",
-                  "display": {
-                    "label": "All Exams",
-                    "description": "ميدترم وكويزات المعهد بالحلول"
-                  }
-                },
-                {
                   "id": "SUB_03_OOP_JAVA_MAT_BOOK",
                   "name": "Book",
                   "desc": "كتاب المرجع للجافا",
@@ -380,11 +386,46 @@
                 "label": "material H.I.E",
                 "icon": "folder",
                 "description": "الماتريال كاملة: محاضرات 1-6 + سكاشن + لابات + شيتات",
-                "pill": "فتح الفولدر",
-                "examChipIds": [
-                  "SUB_03_OOP_JAVA_MAT_EXAMS"
-                ]
-              }
+                "pill": "فتح الفولدر"
+              },
+              "subfolders": [
+                {
+                  "id": "SUB_03_OOP_JAVA_MAT_EXAMS",
+                  "name": "Exams",
+                  "url": "https://drive.google.com/drive/folders/1_I7m_6gy8trRPpjWO4b0Nig8hGdd-ZK1",
+                  "driveId": "1_I7m_6gy8trRPpjWO4b0Nig8hGdd-ZK1",
+                  "display": {
+                    "label": "Exams"
+                  },
+                  "category": "exams",
+                  "chips": [
+                    {
+                      "id": "SUB_03_OOP_JAVA_MAT_EXAMS_MIDTERMS",
+                      "name": "Midterms",
+                      "url": "https://drive.google.com/drive/folders/1SSntFtxalSp8V3DlgPHqvP0hoGvmQWn2",
+                      "driveId": "1SSntFtxalSp8V3DlgPHqvP0hoGvmQWn2",
+                      "category": "exams",
+                      "type": "chip"
+                    },
+                    {
+                      "id": "SUB_03_OOP_JAVA_MAT_EXAMS_FINALS",
+                      "name": "Finals",
+                      "url": "https://drive.google.com/drive/folders/1QYiqx0voSb0Vx1jXI5AyWMEsyFqk4jk2",
+                      "driveId": "1QYiqx0voSb0Vx1jXI5AyWMEsyFqk4jk2",
+                      "category": "exams",
+                      "type": "chip"
+                    },
+                    {
+                      "id": "SUB_03_OOP_JAVA_MAT_EXAMS_QUIZZES",
+                      "name": "Quizzes",
+                      "url": "https://drive.google.com/drive/folders/15iUorWXbxZNrlJGVfKKwN-buaysAZUE0",
+                      "driveId": "15iUorWXbxZNrlJGVfKKwN-buaysAZUE0",
+                      "category": "exams",
+                      "type": "chip"
+                    }
+                  ]
+                }
+              ]
             },
             {
               "id": "SUB_03_OOP_JAVA_OTHER_MAT",
@@ -393,55 +434,59 @@
               "url": "https://drive.google.com/drive/folders/1KtZs0T-kmfao_7h9MXSNIVPAUZ7F3pWE",
               "driveId": "1KtZs0T-kmfao_7h9MXSNIVPAUZ7F3pWE",
               "category": "exams",
-              "chips": [
-                {
-                  "id": "SUB_03_OOP_JAVA_OTHER_MIDTERMS",
-                  "name": "Midterms",
-                  "desc": "نماذج إجابة امتحانات الميدترم",
-                  "url": "https://drive.google.com/drive/folders/1fnchkZk2ju544e7aDpqZzvgY0iGNZZZb",
-                  "driveId": "1fnchkZk2ju544e7aDpqZzvgY0iGNZZZb",
-                  "type": "chip",
-                  "display": {
-                    "label": "Midterms",
-                    "description": "نماذج إجابة امتحانات الميدترم"
-                  }
-                },
-                {
-                  "id": "SUB_03_OOP_JAVA_OTHER_FINALS",
-                  "name": "Finals",
-                  "desc": "أرشيف امتحانات الفاينل السابقة مع الحلول",
-                  "url": "https://drive.google.com/drive/folders/11bdg5s8AF-6Lu5OeWf_psHLyM8mE1r5P",
-                  "driveId": "11bdg5s8AF-6Lu5OeWf_psHLyM8mE1r5P",
-                  "type": "chip",
-                  "display": {
-                    "label": "Finals",
-                    "description": "أرشيف امتحانات الفاينل السابقة مع الحلول"
-                  }
-                },
-                {
-                  "id": "SUB_03_OOP_JAVA_OTHER_QUIZZES",
-                  "name": "Quizzes",
-                  "desc": "كويزات 1 حتى 4 بنماذج الحل",
-                  "url": "https://drive.google.com/drive/folders/1tOwNm4UHXRwMWokCzhkGMrIfiwXD0PV-",
-                  "driveId": "1tOwNm4UHXRwMWokCzhkGMrIfiwXD0PV-",
-                  "type": "chip",
-                  "display": {
-                    "label": "Quizzes",
-                    "description": "كويزات 1 حتى 4 بنماذج الحل"
-                  }
-                }
-              ],
               "display": {
                 "label": "other Material",
                 "icon": "examcheck",
                 "description": "بنك الامتحانات: فاينل وميدترم وكويزات — معهد دمياط",
-                "pill": "فتح الفولدر",
-                "examChipIds": [
-                  "SUB_03_OOP_JAVA_OTHER_MIDTERMS",
-                  "SUB_03_OOP_JAVA_OTHER_FINALS",
-                  "SUB_03_OOP_JAVA_OTHER_QUIZZES"
-                ]
-              }
+                "pill": "فتح الفولدر"
+              },
+              "subfolders": [
+                {
+                  "id": "SUB_03_OOP_JAVA_OTHER_EXAMS",
+                  "name": "Exams",
+                  "url": "https://drive.google.com/drive/folders/1mpU5zYpKCoC8Im0JR-mLN_ZBE1Z6hUKr",
+                  "driveId": "1mpU5zYpKCoC8Im0JR-mLN_ZBE1Z6hUKr",
+                  "category": "exams",
+                  "chips": [
+                    {
+                      "id": "SUB_03_OOP_JAVA_OTHER_MIDTERMS",
+                      "name": "Midterms",
+                      "desc": "نماذج إجابة امتحانات الميدترم",
+                      "url": "https://drive.google.com/drive/folders/1fnchkZk2ju544e7aDpqZzvgY0iGNZZZb",
+                      "driveId": "1fnchkZk2ju544e7aDpqZzvgY0iGNZZZb",
+                      "type": "chip",
+                      "display": {
+                        "label": "Midterms",
+                        "description": "نماذج إجابة امتحانات الميدترم"
+                      }
+                    },
+                    {
+                      "id": "SUB_03_OOP_JAVA_OTHER_FINALS",
+                      "name": "Finals",
+                      "desc": "أرشيف امتحانات الفاينل السابقة مع الحلول",
+                      "url": "https://drive.google.com/drive/folders/11bdg5s8AF-6Lu5OeWf_psHLyM8mE1r5P",
+                      "driveId": "11bdg5s8AF-6Lu5OeWf_psHLyM8mE1r5P",
+                      "type": "chip",
+                      "display": {
+                        "label": "Finals",
+                        "description": "أرشيف امتحانات الفاينل السابقة مع الحلول"
+                      }
+                    },
+                    {
+                      "id": "SUB_03_OOP_JAVA_OTHER_QUIZZES",
+                      "name": "Quizzes",
+                      "desc": "كويزات 1 حتى 4 بنماذج الحل",
+                      "url": "https://drive.google.com/drive/folders/1tOwNm4UHXRwMWokCzhkGMrIfiwXD0PV-",
+                      "driveId": "1tOwNm4UHXRwMWokCzhkGMrIfiwXD0PV-",
+                      "type": "chip",
+                      "display": {
+                        "label": "Quizzes",
+                        "description": "كويزات 1 حتى 4 بنماذج الحل"
+                      }
+                    }
+                  ]
+                }
+              ]
             },
             {
               "id": "SUB_03_OOP_JAVA_YT_MAT",
@@ -670,16 +715,6 @@
               "id": "SUB_05_MATH5_NOTEBOOK_ALL",
               "title": "المذكرة الشاملة للمنهج كامل",
               "type": "item"
-            },
-            {
-              "id": "SUB_05_MATH5_FINAL_SOLVED",
-              "title": "حل امتحان الفاينل السابق",
-              "type": "item"
-            },
-            {
-              "id": "SUB_05_MATH5_IMPORTANT_EXAMS",
-              "title": "حلول باقي أسئلة الامتحانات المهمة",
-              "type": "item"
             }
           ],
           "display": {
@@ -688,7 +723,39 @@
             "description": "مذكرة Math 5 الشاملة + حلول امتحانات الفاينل السابقة",
             "pill": "فتح المجلد",
             "keywords": "math 5 الماتريال كاملة د. حموده ابو الدهب مذكرة فاينل مسائل محلولة"
-          }
+          },
+          "subfolders": [
+            {
+              "id": "SUB_05_MATH5_EXAMS",
+              "name": "Exams",
+              "url": "https://drive.google.com/drive/folders/1yGkqsLHetSx_YFgCHGO51tzZFaYtFm1m",
+              "driveId": "1yGkqsLHetSx_YFgCHGO51tzZFaYtFm1m",
+              "category": "exams",
+              "items": [
+                {
+                  "id": "SUB_05_MATH5_IMPORTANT_EXAMS",
+                  "title": "حلول باقي أسئلة الامتحانات المهمة",
+                  "type": "item"
+                }
+              ],
+              "subfolders": [
+                {
+                  "id": "SUB_05_MATH5_FINALS_FOLDER",
+                  "name": "Finals",
+                  "url": "https://drive.google.com/drive/folders/1EnLBSIP8p4xdb6QH9C4PlL6W8DVAAJYd",
+                  "driveId": "1EnLBSIP8p4xdb6QH9C4PlL6W8DVAAJYd",
+                  "category": "exams",
+                  "items": [
+                    {
+                      "id": "SUB_05_MATH5_FINAL_SOLVED",
+                      "title": "حل امتحان الفاينل السابق",
+                      "type": "item"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ],
       "courseSlug": "math-5",
@@ -749,7 +816,7 @@
             },
             {
               "id": "SUB_06_HUMANITIES_QUESTION_BANK",
-              "name": "Questions & Question Bank",
+              "name": "Question Bank",
               "desc": "بنك أسئلة حقوق الإنسان بالحلول + أسئلة البريزنتيشن",
               "url": "https://drive.google.com/drive/folders/1ONn0eTxbqQI-qSR9qO0crfua2HadVdfK",
               "driveId": "1ONn0eTxbqQI-qSR9qO0crfua2HadVdfK",
@@ -772,7 +839,7 @@
                 }
               ],
               "display": {
-                "label": "Questions & Question Bank",
+                "label": "Question Bank",
                 "icon": "examcheck",
                 "description": "بنك أسئلة حقوق الإنسان بالحلول + أسئلة البريزنتيشن",
                 "pill": "فتح الفولدر"
@@ -780,7 +847,7 @@
             },
             {
               "id": "SUB_06_HUMANITIES_PRESENTATIONS",
-              "name": "presentation Human Rights",
+              "name": "Presentations",
               "desc": "عروض البريزنتيشن الـ 9 كاملة بصيغة PDF",
               "url": "https://drive.google.com/drive/folders/1-6L4lJpB2-s4Sde2RhIPjnZCE59uAfiG",
               "driveId": "1-6L4lJpB2-s4Sde2RhIPjnZCE59uAfiG",
@@ -803,7 +870,7 @@
                 }
               ],
               "display": {
-                "label": "presentation Human Rights",
+                "label": "Presentations",
                 "icon": "lecture",
                 "description": "عروض البريزنتيشن الـ 9 كاملة بصيغة PDF",
                 "pill": "فتح الفولدر"
