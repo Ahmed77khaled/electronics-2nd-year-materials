@@ -34,17 +34,20 @@ function labelOf(resource) {
 function renderFolderContents(folder) {
   const description = folder.display?.description ?? folder.desc;
   const entries = (folder.items || []).map(item => `<li>${escapeHtml(item.title)}</li>`);
+  const exams = [];
   for (const chip of folder.chips || []) {
     const label = labelOf(chip);
     const link = external(chip, 'chip', 'folder-chip', `<bdi>${escapeHtml(label)}</bdi>`, `فتح مجلد ${label}`);
     const detail = chip.display?.description ?? chip.desc;
-    entries.push(`<li>${link}${detail ? `<span class="chip-desc">${escapeHtml(detail)}</span>` : ''}</li>`);
+    const list = folder.display?.examChipIds?.includes(chip.id) ? exams : entries;
+    list.push(`<li>${link}${detail ? `<span class="chip-desc">${escapeHtml(detail)}</span>` : ''}</li>`);
   }
   const playlistLinks = (folder.playlists || []).map(playlist => external(playlist, 'playlist', 'playlist',
     `<bdi>${escapeHtml(labelOf(playlist))}</bdi>`));
   return [
     description ? `<p class="desc">${escapeHtml(description)}</p>` : '',
     entries.length ? `<ul class="items${folder.chips?.length ? ' folder-list' : ''}">${entries.join('\n')}</ul>` : '',
+    exams.length ? `<div class="sub"><h4 class="folder">Exams</h4><ul class="items folder-list">${exams.join('\n')}</ul></div>` : '',
     playlistLinks.join('\n')
   ].filter(Boolean).join('\n');
 }

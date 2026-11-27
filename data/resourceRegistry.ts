@@ -122,7 +122,7 @@ export const RESOURCE_REGISTRY: Record<string, ResourceItem> = {
   "SUB_01_EMF_SHEETS": {
     "id": "SUB_01_EMF_SHEETS",
     "type": "subfolder",
-    "name": "sheets",
+    "name": "Sheets",
     "desc": "شيتات 1 إلى 5 كاملة بالحلول",
     "url": "https://drive.google.com/drive/folders/1mXY9NP1Sq3pKexiRKuO17ZIRJ8_qFqmO",
     "driveId": "1mXY9NP1Sq3pKexiRKuO17ZIRJ8_qFqmO",
@@ -385,7 +385,7 @@ export const RESOURCE_REGISTRY: Record<string, ResourceItem> = {
   "SUB_03_OOP_JAVA_MAT_LECTURE": {
     "id": "SUB_03_OOP_JAVA_MAT_LECTURE",
     "type": "chip",
-    "name": "lecture",
+    "name": "Lectures",
     "desc": "المحاضرات من 1 إلى 6 كاملة (Review, Objects, Constructors, GUI...)",
     "url": "https://drive.google.com/drive/folders/16_ugmx-nda6q-zw-EXY6dDuTuacJ0lTO",
     "driveId": "16_ugmx-nda6q-zw-EXY6dDuTuacJ0lTO",
@@ -398,7 +398,7 @@ export const RESOURCE_REGISTRY: Record<string, ResourceItem> = {
   "SUB_03_OOP_JAVA_MAT_SECTIONS": {
     "id": "SUB_03_OOP_JAVA_MAT_SECTIONS",
     "type": "chip",
-    "name": "sections",
+    "name": "Sections",
     "desc": "سكاشن المادة الشاملة",
     "url": "https://drive.google.com/drive/folders/1M1KiYf1V-prG4Xj_98uLV_cWxW5oh7ah",
     "driveId": "1M1KiYf1V-prG4Xj_98uLV_cWxW5oh7ah",
@@ -411,7 +411,7 @@ export const RESOURCE_REGISTRY: Record<string, ResourceItem> = {
   "SUB_03_OOP_JAVA_MAT_LABS": {
     "id": "SUB_03_OOP_JAVA_MAT_LABS",
     "type": "chip",
-    "name": "labs",
+    "name": "Labs",
     "desc": "لابات البرمجة العملية 3 و 4",
     "url": "https://drive.google.com/drive/folders/1-ffJzBP2Gs0_xXHW7xOkCyQzY3TVd7v0",
     "driveId": "1-ffJzBP2Gs0_xXHW7xOkCyQzY3TVd7v0",
@@ -424,7 +424,7 @@ export const RESOURCE_REGISTRY: Record<string, ResourceItem> = {
   "SUB_03_OOP_JAVA_MAT_SHEETS": {
     "id": "SUB_03_OOP_JAVA_MAT_SHEETS",
     "type": "chip",
-    "name": "sheets&Assighments",
+    "name": "Sheets",
     "desc": "شيتات 1 إلى 4 بالحلول",
     "url": "https://drive.google.com/drive/folders/1xnSk6agCcZ3nnJ0q-N8cH1necDFEt-LL",
     "driveId": "1xnSk6agCcZ3nnJ0q-N8cH1necDFEt-LL",
@@ -437,7 +437,7 @@ export const RESOURCE_REGISTRY: Record<string, ResourceItem> = {
   "SUB_03_OOP_JAVA_MAT_EXAMS": {
     "id": "SUB_03_OOP_JAVA_MAT_EXAMS",
     "type": "chip",
-    "name": "exams",
+    "name": "All Exams",
     "desc": "ميدترم وكويزات المعهد بالحلول",
     "url": "https://drive.google.com/drive/folders/1_I7m_6gy8trRPpjWO4b0Nig8hGdd-ZK1",
     "driveId": "1_I7m_6gy8trRPpjWO4b0Nig8hGdd-ZK1",
@@ -450,7 +450,7 @@ export const RESOURCE_REGISTRY: Record<string, ResourceItem> = {
   "SUB_03_OOP_JAVA_MAT_BOOK": {
     "id": "SUB_03_OOP_JAVA_MAT_BOOK",
     "type": "chip",
-    "name": "book",
+    "name": "Book",
     "desc": "كتاب المرجع للجافا",
     "url": "https://drive.google.com/drive/folders/13mJgJcbwrVxVM06NNkByyMaTZDEw9uVt",
     "driveId": "13mJgJcbwrVxVM06NNkByyMaTZDEw9uVt",
@@ -473,23 +473,10 @@ export const RESOURCE_REGISTRY: Record<string, ResourceItem> = {
     "termKey": "year-2-t1",
     "courseSlug": "oop-java"
   },
-  "SUB_03_OOP_JAVA_OTHER_FINALS": {
-    "id": "SUB_03_OOP_JAVA_OTHER_FINALS",
-    "type": "chip",
-    "name": "Final Exams",
-    "desc": "أرشيف امتحانات الفاينل السابقة مع الحلول",
-    "url": "https://drive.google.com/drive/folders/11bdg5s8AF-6Lu5OeWf_psHLyM8mE1r5P",
-    "driveId": "11bdg5s8AF-6Lu5OeWf_psHLyM8mE1r5P",
-    "subject": "SUB_03_OOP_JAVA",
-    "parentKey": "SUB_03_OOP_JAVA_OTHER_MAT",
-    "termKey": "year-2-t1",
-    "courseSlug": "oop-java",
-    "parentSubfolder": "SUB_03_OOP_JAVA_OTHER_MAT"
-  },
   "SUB_03_OOP_JAVA_OTHER_MIDTERMS": {
     "id": "SUB_03_OOP_JAVA_OTHER_MIDTERMS",
     "type": "chip",
-    "name": "midterms",
+    "name": "Midterms",
     "desc": "نماذج إجابة امتحانات الميدترم",
     "url": "https://drive.google.com/drive/folders/1fnchkZk2ju544e7aDpqZzvgY0iGNZZZb",
     "driveId": "1fnchkZk2ju544e7aDpqZzvgY0iGNZZZb",
@@ -499,10 +486,23 @@ export const RESOURCE_REGISTRY: Record<string, ResourceItem> = {
     "courseSlug": "oop-java",
     "parentSubfolder": "SUB_03_OOP_JAVA_OTHER_MAT"
   },
+  "SUB_03_OOP_JAVA_OTHER_FINALS": {
+    "id": "SUB_03_OOP_JAVA_OTHER_FINALS",
+    "type": "chip",
+    "name": "Finals",
+    "desc": "أرشيف امتحانات الفاينل السابقة مع الحلول",
+    "url": "https://drive.google.com/drive/folders/11bdg5s8AF-6Lu5OeWf_psHLyM8mE1r5P",
+    "driveId": "11bdg5s8AF-6Lu5OeWf_psHLyM8mE1r5P",
+    "subject": "SUB_03_OOP_JAVA",
+    "parentKey": "SUB_03_OOP_JAVA_OTHER_MAT",
+    "termKey": "year-2-t1",
+    "courseSlug": "oop-java",
+    "parentSubfolder": "SUB_03_OOP_JAVA_OTHER_MAT"
+  },
   "SUB_03_OOP_JAVA_OTHER_QUIZZES": {
     "id": "SUB_03_OOP_JAVA_OTHER_QUIZZES",
     "type": "chip",
-    "name": "quizes",
+    "name": "Quizzes",
     "desc": "كويزات 1 حتى 4 بنماذج الحل",
     "url": "https://drive.google.com/drive/folders/1tOwNm4UHXRwMWokCzhkGMrIfiwXD0PV-",
     "driveId": "1tOwNm4UHXRwMWokCzhkGMrIfiwXD0PV-",
@@ -515,7 +515,7 @@ export const RESOURCE_REGISTRY: Record<string, ResourceItem> = {
   "SUB_03_OOP_JAVA_YT_MAT": {
     "id": "SUB_03_OOP_JAVA_YT_MAT",
     "type": "subfolder",
-    "name": "Youtube",
+    "name": "YouTube",
     "desc": "ماتريال كورس Java للبشمهندس محمد الدسوقي على اليوتيوب",
     "url": "https://drive.google.com/drive/folders/1uSTPgb9TuprJLaFqRtCxDIxK7BC1r5Op",
     "driveId": "1uSTPgb9TuprJLaFqRtCxDIxK7BC1r5Op",
@@ -653,19 +653,6 @@ export const RESOURCE_REGISTRY: Record<string, ResourceItem> = {
     "termKey": "year-2-t1",
     "courseSlug": "electric-circuits"
   },
-  "SUB_04_CIRCUITS_EXAMS_FINALS": {
-    "id": "SUB_04_CIRCUITS_EXAMS_FINALS",
-    "type": "chip",
-    "name": "Finals",
-    "desc": "أسئلة وحل فاينل 2024-2025 (14 صفحة)",
-    "url": "https://drive.google.com/drive/folders/1_Wi30o3KZCbhuc2O_8oRQQSSmSNq5yCf",
-    "driveId": "1_Wi30o3KZCbhuc2O_8oRQQSSmSNq5yCf",
-    "subject": "SUB_04_CIRCUITS",
-    "parentKey": "SUB_04_CIRCUITS_EXAMS",
-    "termKey": "year-2-t1",
-    "courseSlug": "electric-circuits",
-    "parentSubfolder": "SUB_04_CIRCUITS_EXAMS"
-  },
   "SUB_04_CIRCUITS_EXAMS_MIDTERMS": {
     "id": "SUB_04_CIRCUITS_EXAMS_MIDTERMS",
     "type": "chip",
@@ -679,10 +666,23 @@ export const RESOURCE_REGISTRY: Record<string, ResourceItem> = {
     "courseSlug": "electric-circuits",
     "parentSubfolder": "SUB_04_CIRCUITS_EXAMS"
   },
+  "SUB_04_CIRCUITS_EXAMS_FINALS": {
+    "id": "SUB_04_CIRCUITS_EXAMS_FINALS",
+    "type": "chip",
+    "name": "Finals",
+    "desc": "أسئلة وحل فاينل 2024-2025 (14 صفحة)",
+    "url": "https://drive.google.com/drive/folders/1_Wi30o3KZCbhuc2O_8oRQQSSmSNq5yCf",
+    "driveId": "1_Wi30o3KZCbhuc2O_8oRQQSSmSNq5yCf",
+    "subject": "SUB_04_CIRCUITS",
+    "parentKey": "SUB_04_CIRCUITS_EXAMS",
+    "termKey": "year-2-t1",
+    "courseSlug": "electric-circuits",
+    "parentSubfolder": "SUB_04_CIRCUITS_EXAMS"
+  },
   "SUB_04_CIRCUITS_YT_GUIDE": {
     "id": "SUB_04_CIRCUITS_YT_GUIDE",
     "type": "subfolder",
-    "name": "Youtube Guide",
+    "name": "YouTube",
     "desc": "دليل محاضرات الفيديو على درايف",
     "url": "https://drive.google.com/drive/folders/1dRORKjuodtVupbHBbJWyjTJ7gODwW8el",
     "driveId": "1dRORKjuodtVupbHBbJWyjTJ7gODwW8el",
