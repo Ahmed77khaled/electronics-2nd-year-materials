@@ -31,11 +31,34 @@ function labelOf(resource) {
   return resource.display?.label || resource.title || resource.name;
 }
 
+const folderOrder = [
+  ['lectures', 'lecture', 'lectures & revision', 'lectures & summaries', 'material'],
+  ['sections'],
+  ['labs'],
+  ['sheets', 'sheets & assignments'],
+  ['book', 'books', 'references'],
+  ['exams', 'all exams'],
+  ['midterms', 'midterm'],
+  ['finals', 'final exams'],
+  ['quizzes', 'quizes'],
+  [], // Source-specific material goes before video links.
+  ['youtube']
+];
+
+function orderedFolders(folders = []) {
+  const rank = folder => {
+    const label = labelOf(folder)?.trim().toLowerCase();
+    const index = folderOrder.findIndex(names => names.includes(label));
+    return index < 0 ? folderOrder.length - 2 : index;
+  };
+  return [...folders].sort((first, second) => rank(first) - rank(second));
+}
+
 function renderFolderContents(folder) {
   const description = folder.display?.description ?? folder.desc;
   const entries = (folder.items || []).map(item => `<li>${escapeHtml(item.title)}</li>`);
   const exams = [];
-  for (const chip of folder.chips || []) {
+  for (const chip of orderedFolders(folder.chips)) {
     const label = labelOf(chip);
     const link = external(chip, 'chip', 'folder-chip', `<bdi>${escapeHtml(label)}</bdi>`, `فتح مجلد ${label}`);
     const detail = chip.display?.description ?? chip.desc;
@@ -61,7 +84,7 @@ function renderFolder(node, type) {
   return `<${tag} class="${main ? 'card' : 'sub'}"${keywords}>
     <div class="card-head">${heading}</div>
     ${renderFolderContents(node)}
-    ${(node.subfolders || []).map(folder => renderFolder(folder, 'subfolder')).join('\n')}
+    ${orderedFolders(node.subfolders).map(folder => renderFolder(folder, 'subfolder')).join('\n')}
   </${tag}>`;
 }
 

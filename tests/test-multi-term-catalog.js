@@ -26,13 +26,20 @@ function fixtureCatalog() {
     }
     write('catalog.json', manifest);
 
-    for (const [levelKey, number, label] of [['prep', 1, 'مادة إعدادي تجريبية'], ['year-4', 1, 'مادة رابعة تجريبية'], ['year-2', 2, 'مادة الترم الثاني التجريبية']]) {
+    for (const [levelKey, number, label] of [['prep', 1, 'مادة إعدادي تجريبية'], ['year-4', 1, 'مادة رابعة تجريبية'], ['year-2', 2, 'مادة الترم الثاني التجريبية'], ['year-3', 1, 'مادة تالتة تجريبية']]) {
       const key = `${levelKey}-t${number}`;
       const suffix = key.toUpperCase().replaceAll('-', '_');
       write(`terms/${key}.json`, {
         key, levelKey, number, status: 'published',
         subjects: [{ id: `SUB_FIXTURE_${suffix}`, nameAr: label, doctor: 'محاضر التجربة',
-          url: `https://drive.google.com/drive/folders/fixtureFolder${suffix}`, cards: [] }]
+          url: `https://drive.google.com/drive/folders/fixtureFolder${suffix}`,
+          cards: [{ id: `SUB_SOURCE_${suffix}`, title: 'Example source', subfolders: [
+            { id: `SUB_EXAMS_${suffix}`, name: 'Exams', chips: ['Quizzes', 'Finals', 'Midterms'].map(name => ({
+              id: `SUB_${name.toUpperCase()}_${suffix}`, name
+            })) },
+            { id: `SUB_SHEETS_${suffix}`, name: 'Sheets' },
+            { id: `SUB_LECTURES_${suffix}`, name: 'Lectures' }
+          ] }] }]
       });
     }
     return readCatalog(directory);
@@ -58,12 +65,14 @@ if (require.main === module) {
   const expanded = fixtureCatalog();
   const expandedPages = renderSite(expanded);
   const seed = seedRows(expanded);
-  for (const termKey of ['prep-t1', 'year-4-t1', 'year-2-t2']) {
+  for (const termKey of ['prep-t1', 'year-4-t1', 'year-2-t2', 'year-3-t1']) {
     const term = expanded.terms.find(entry => entry.key === termKey);
     const subject = term.subjects[0];
     const page = expandedPages.get(`${term.route}index.html`);
     assert(page.includes(`data-portal-term="${termKey}"`));
     assert(page.includes(`data-resource-id="${subject.id}"`));
+    assert.deepEqual(Array.from(page.matchAll(/class="(?:folder|folder-chip)"[^>]*><bdi>([^<]+)<\/bdi>/g), match => match[1]),
+      ['Example source', 'Lectures', 'Sheets', 'Exams', 'Midterms', 'Finals', 'Quizzes']);
     assert(/src="\.\.\/\.\.\/js\/portal-terms\.js(?:\?v=\d+)?"/.test(page));
     assert(!expandedPages.get('index.html').includes(subject.id));
     assert.equal(expanded.resources[subject.id].termKey, termKey);
@@ -72,7 +81,7 @@ if (require.main === module) {
   }
   assert(expandedPages.get('data/resourceRegistry.js').includes('"levelKey": "prep"'));
   assert(expandedPages.get('data/resourceRegistry.js').includes('"levelKey": "year-4"'));
-  console.log('Original routes, draft pages, and catalog-only addition of prep, fourth year and a second term passed.');
+  console.log('Original routes, draft pages, and consistent folder ordering across terms passed.');
 }
 
 module.exports = { fixtureCatalog };
