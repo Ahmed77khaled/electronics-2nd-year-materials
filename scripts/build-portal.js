@@ -36,12 +36,12 @@ function renderFolderContents(folder) {
   const entries = (folder.items || []).map(item => `<li>${escapeHtml(item.title)}</li>`);
   for (const chip of folder.chips || []) {
     const label = labelOf(chip);
-    const link = external(chip, 'chip', 'folder-chip', `${icon('folder', 'chip-folder-ico')}<bdi>${escapeHtml(label)}</bdi>${icon('external', 'chip-ext')}`, `فتح مجلد ${label}`);
+    const link = external(chip, 'chip', 'folder-chip', `<bdi>${escapeHtml(label)}</bdi>`, `فتح مجلد ${label}`);
     const detail = chip.display?.description ?? chip.desc;
     entries.push(`<li>${link}${detail ? `<span class="chip-desc">${escapeHtml(detail)}</span>` : ''}</li>`);
   }
   const playlistLinks = (folder.playlists || []).map(playlist => external(playlist, 'playlist', 'playlist',
-    `<span class="playlist-text">${icon('youtube', 'yt-ico')}<span>${escapeHtml(labelOf(playlist))}</span></span>${icon('external', 'ext-badge')}`));
+    `<bdi>${escapeHtml(labelOf(playlist))}</bdi>`));
   return [
     description ? `<p class="desc">${escapeHtml(description)}</p>` : '',
     entries.length ? `<ul class="items${folder.chips?.length ? ' folder-list' : ''}">${entries.join('\n')}</ul>` : '',
@@ -51,15 +51,12 @@ function renderFolderContents(folder) {
 
 function renderFolder(node, type) {
   const main = type === 'card';
-  const symbol = node.display?.icon || ({ exams: 'examcheck', sheets: 'clipboard', lectures: 'book' })[node.category] || 'folder';
   const label = labelOf(node);
-  const heading = external(node, type, 'folder', `<span>${escapeHtml(label)}</span>${node.url ? icon('external', 'ext-badge') : ''}`);
-  const pill = node.url && new URL(node.url).hostname === 'drive.google.com' ? external(node, type, 'sub-drive-pill',
-    `${icon('drive', 'pill-ico')}<span>${escapeHtml(node.display?.pill || 'فتح المجلد')}</span>${icon('external', 'pill-arrow')}`, `فتح ${label} على Google Drive`) : '';
+  const heading = external(node, type, 'folder', `<bdi>${escapeHtml(label)}</bdi>`);
   const tag = main ? 'article' : 'div';
   const keywords = main ? ` data-card="${escapeHtml(node.display?.keywords || label)}"` : '';
-  return `<${tag} class="${main ? 'card' : 'sub'}${node.url ? ' linked' : ''}"${keywords}>
-    <div class="card-head"><span class="ico${symbol === 'youtube' ? ' ico-yt' : ''}" aria-hidden="true">${icon(symbol)}</span>${heading}${pill}</div>
+  return `<${tag} class="${main ? 'card' : 'sub'}"${keywords}>
+    <div class="card-head">${heading}</div>
     ${renderFolderContents(node)}
     ${(node.subfolders || []).map(folder => renderFolder(folder, 'subfolder')).join('\n')}
   </${tag}>`;
@@ -71,14 +68,13 @@ function renderSubject(subject, index) {
   const keywords = display.keywords || [subject.nameAr, subject.nameEn, subject.code, subject.doctor].filter(Boolean).join(' ');
   const label = display.label || [subject.nameAr, subject.code && `(${subject.code})`].filter(Boolean).join(' ');
   return `<section class="branch" data-subject="${escapeHtml(keywords)}">
-    <div class="branch-card${subject.url ? ' linked' : ''}">
+    <div class="branch-card">
       <span class="num">${escapeHtml(number)}</span>
       <div class="branch-text">
         <span class="branch-label">${escapeHtml(display.positionLabel || `المادة ${number}`)}</span>
         ${external(subject, 'subject', 'branch-name', `<bdi>${escapeHtml(label)}</bdi>`)}
         ${display.subtitle || subject.doctor ? `<p class="branch-sub">${escapeHtml(display.subtitle || subject.doctor)}</p>` : ''}
       </div>
-      <span class="ico" aria-hidden="true">${icon(display.icon || 'book')}</span>
     </div>
     <div class="branch-body"><div class="stack">${(subject.cards || []).map(card => renderFolder(card, 'card')).join('\n')}</div></div>
   </section>`;

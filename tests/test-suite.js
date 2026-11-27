@@ -78,41 +78,25 @@ it('Resource Registry JSON retains at least the 75 original entities', () => {
   assert(count >= 75, `Expected all 75 original entities, got ${count}`);
 });
 
-it('All Drive and YouTube links in index.html possess data-resource-id and match registered URLs', () => {
-  // 1. Verify zero unmapped external Drive/YouTube links
-  const driveOrYtRegex = /<a\s+([^>]*href=["'](https:\/\/(?:drive\.google\.com|youtube\.com)[^"']*)["'][^>]*)>/gi;
-  let extMatch;
-  let totalExternal = 0;
-  while ((extMatch = driveOrYtRegex.exec(htmlContent)) !== null) {
-    totalExternal++;
-    const fullTag = extMatch[0];
-    assert(fullTag.includes('data-resource-id='), `External link missing data-resource-id attribute: ${extMatch[2]}`);
-  }
-  assert(totalExternal >= 67, `Expected the original 67 external Drive/YouTube links, found ${totalExternal}`);
+it('Each linkable resource in the registry is rendered once with its registered URL', () => {
+  const expected = new Map(Object.entries(registryJson.flatIndex)
+    .filter(([, resource]) => resource.type !== 'item' && resource.url)
+    .map(([id, resource]) => [id, resource.url]));
+  const rendered = new Map();
 
-  // 2. Strict 1:1 parity with Resource Registry
-  const aRegex = /<a\s+([^>]*data-resource-id=["']([^"']+)["'][^>]*)>/g;
-  let m;
-  let testedLinks = 0;
-
-  while ((m = aRegex.exec(htmlContent)) !== null) {
-    const attrs = m[1];
-    const resourceId = m[2];
-    const hrefMatch = attrs.match(/href=["']([^"']+)["']/);
-    if (hrefMatch) {
-      testedLinks++;
-      const href = hrefMatch[1].replace(/&amp;/g, '&');
-      const registeredEntity = registryJson.flatIndex[resourceId];
-      assert(registeredEntity, `Resource ID "${resourceId}" found in HTML but missing from registry`);
-      assert.strictEqual(
-        href,
-        registeredEntity.url,
-        `URL mismatch for resource ${resourceId}: expected ${registeredEntity.url}, got ${href}`
-      );
+  for (const [tag] of htmlContent.matchAll(/<a\s+[^>]*>/gi)) {
+    const href = tag.match(/\bhref=["']([^"']+)["']/)?.[1];
+    const id = tag.match(/\bdata-resource-id=["']([^"']+)["']/)?.[1];
+    if (/^https:\/\/(?:drive\.google\.com|youtube\.com)\//i.test(href || '')) {
+      assert(id, `External link missing data-resource-id: ${href}`);
     }
+    if (!id) continue;
+    assert(href, `Resource ${id} is missing its href`);
+    assert(!rendered.has(id), `Duplicate link for resource ${id}`);
+    rendered.set(id, href.replace(/&amp;/g, '&'));
   }
 
-  assert(testedLinks >= 67, `Expected the original 67 linked resources in HTML, found ${testedLinks}`);
+  assert.deepStrictEqual(rendered, expected);
 });
 
 it('Vanilla JS registry module loads seamlessly and matches JSON data', () => {
