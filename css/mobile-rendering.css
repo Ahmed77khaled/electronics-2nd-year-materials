@@ -1,6 +1,27 @@
 /* Keep the mobile viewport from stretching its painted contents at the scroll edges. */
 html { overscroll-behavior-y: none; }
 
+/* Clip the outer page without making the body a second scrolling container. */
+@supports (overflow: clip) {
+  html, body { overflow-x: clip; }
+}
+
+.search-input { min-inline-size: 0; }
+
+.main-drive-btn,
+.folder-chip {
+  max-inline-size: 100%;
+  white-space: normal !important;
+}
+
+.main-drive-btn svg { flex-shrink: 0; }
+
+.main-drive-btn span,
+.folder-chip bdi {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
 /* Avoid filtering or painting the full materials page behind the login panel. */
 .login-gate {
   background: #0a0f1d;
