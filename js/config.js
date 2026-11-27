@@ -11,6 +11,12 @@
   'use strict';
 
   var APP_CONFIG = {
+    // Public browser settings. Use only a referrer-restricted Google Picker API key here.
+    driveUpload: {
+      clientId: '81661434160-0ff0uoin868vt708l9neo75suc923nap.apps.googleusercontent.com',
+      projectNumber: '81661434160',
+      pickerKey: 'AIzaSyDv2_j-y9gROmamLWCXpgOQ7ZXuVvOJouw'
+    },
     supabase: {
       // 1. Enter your Supabase Project URL (e.g. 'https://your-project.supabase.co')
       url: 'https://qgcabhbwlzalvfqpdzfl.supabase.co',

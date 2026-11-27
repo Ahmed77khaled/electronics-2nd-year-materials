@@ -113,6 +113,10 @@
             <input type="url" name="url" placeholder="https://drive.google.com/…" aria-describedby="material-link-hint" dir="ltr" required>
             <span id="material-link-hint" class="muted">اتأكد إن الطلبة عندهم صلاحية فتح الملف على Drive.</span>
           </label>
+          <div class="material-field-wide" data-drive-upload hidden>
+            <button type="button" class="btn" data-upload-pdf disabled>ارفع PDF من جهازك</button>
+            <p class="small muted" role="status" data-upload-status></p>
+          </div>
         </div>
         <label class="material-notify-option">
           <input type="checkbox" name="notify" checked>
@@ -138,6 +142,12 @@
     const suggestionChoice = form.querySelector('[data-folder-choice]');
     const applyFolder = form.querySelector('[data-apply-folder]');
     const folders = catalog.folders();
+    const driveUpload = root.AdminDriveUpload;
+    const uploadPanel = form.querySelector('[data-drive-upload]');
+    const uploadButton = form.querySelector('[data-upload-pdf]');
+    const uploadStatus = form.querySelector('[data-upload-status]');
+    let uploadReady = false;
+    let uploading = false;
     let destinations = [];
     let byId = new Map();
     let suggestedFolder = null;
@@ -173,6 +183,7 @@
 
     function updateDestination() {
       const destination = byId.get(folder.value);
+      uploadButton.disabled = !uploadReady || uploading || !destination;
       folderDetails.hidden = !destination;
       folderPath.replaceChildren();
       if (destination) {
@@ -238,6 +249,47 @@
       submit.disabled = true;
       setStatus('النشر متاح من لوحة المشرف المتصلة بالموقع.', 'info');
       return;
+    }
+
+    if (driveUpload.configured) {
+      uploadPanel.hidden = false;
+      uploadStatus.textContent = 'اختار مكان ظهور الملف الأول.';
+      driveUpload.prepare().then(() => {
+        uploadReady = true;
+        uploadButton.disabled = !folder.value;
+      }).catch(() => {
+        uploadStatus.textContent = 'تعذّر تحميل نافذة Google. حدّث الصفحة وجرب تاني.';
+      });
+      uploadButton.addEventListener('click', () => {
+        const target = byId.get(folder.value);
+        if (!target || uploading || submit.disabled) return;
+        const parent = new URL(target.url).pathname.split('/').at(-1);
+        uploading = true;
+        uploadButton.disabled = true;
+        submit.disabled = true;
+        uploadStatus.textContent = 'كمّل اختيار الملف ورفعه في نافذة Google.';
+
+        function finish(message) {
+          uploading = false;
+          submit.disabled = false;
+          uploadButton.disabled = !folder.value;
+          uploadStatus.textContent = message;
+        }
+
+        const fail = () => finish('تعذّر تأكيد الرفع. راجع إذن الحساب ومساحة Drive، وتحقق من المجلد قبل إعادة المحاولة.');
+        try {
+          driveUpload.upload(parent, uploaded => {
+            if (folder.value !== target.id) return finish('الملف اترفع للمجلد الأصلي. اختاره تاني أو انسخ رابطه من Drive.');
+            title.value = uploaded.title;
+            url.value = uploaded.url;
+            title.dispatchEvent(new Event('input'));
+            url.dispatchEvent(new Event('input'));
+            finish('الملف اترفع على Drive. راجع البيانات واضغط نشر الملف.');
+          }, fail, () => finish('تم إلغاء اختيار الملف.'));
+        } catch {
+          fail();
+        }
+      });
     }
 
     const inbox = root.AdminDriveSuggestions.mount(
