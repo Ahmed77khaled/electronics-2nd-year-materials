@@ -792,13 +792,13 @@
     var courseIds = Array.from(new Set(events.map(function (event) { return event.course_id; }).filter(Boolean)));
     var resourceIds = Array.from(new Set(events.map(function (event) { return event.resource_id; }).filter(Boolean)));
     var related = await Promise.all([
-      userIds.length ? client.from('admin_student_summary').select('user_id, full_name').in('user_id', userIds) : Promise.resolve({ data: [], error: null }),
+      userIds.length ? client.from('admin_student_summary').select('user_id, full_name, email').in('user_id', userIds) : Promise.resolve({ data: [], error: null }),
       courseIds.length ? client.from('courses').select('id, title').in('id', courseIds) : Promise.resolve({ data: [], error: null }),
       resourceIds.length ? client.from('resources').select('id, title, resource_type').in('id', resourceIds) : Promise.resolve({ data: [], error: null })
     ]);
     related.forEach(function (response) { if (response.error) throw response.error; });
     var studentMap = {}, courseMap = {}, resourceMap = {};
-    (related[0].data || []).forEach(function (student) { studentMap[student.user_id] = student.full_name; });
+    (related[0].data || []).forEach(function (student) { studentMap[student.user_id] = student; });
     (related[1].data || []).forEach(function (course) { courseMap[course.id] = course.title; });
     (related[2].data || []).forEach(function (resource) {
       resourceMap[resource.id] = { title: resource.title, type: resource.resource_type };
@@ -811,7 +811,8 @@
           id: event.id,
           occurredAt: event.occurred_at,
           userId: event.user_id,
-          userName: studentMap[event.user_id] || 'طالب',
+          userName: (studentMap[event.user_id] || {}).full_name || 'طالب',
+          userEmail: (studentMap[event.user_id] || {}).email || '',
           eventName: event.event_name,
           courseId: event.course_id,
           courseTitle: event.course_id ? (courseMap[event.course_id] || '') : null,
