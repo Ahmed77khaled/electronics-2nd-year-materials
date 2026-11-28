@@ -6,6 +6,7 @@
   const folders = new Map(catalog.folders(termKey).map(folder => [folder.id, folder]));
   const folderAnchors = new Map();
   const folderLists = new Map();
+  const previewPilotKey = 'SUB_04_CIRCUITS_SHEETS_FILE_1gGRpCDSC7ZkdwVnTfJi93gLxG9LqDSS2';
   let userId = null;
   let version = 0;
   let sharedPanel;
@@ -65,6 +66,36 @@
     return link;
   }
 
+  function addPreview(panel, file, url) {
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'material-notice-link';
+    toggle.textContent = 'عاين الـPDF هنا';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-controls', 'material-pdf-preview');
+
+    const preview = document.createElement('div');
+    preview.id = 'material-pdf-preview';
+    preview.hidden = true;
+    toggle.addEventListener('click', () => {
+      const opening = preview.hidden;
+      toggle.setAttribute('aria-expanded', String(opening));
+      toggle.textContent = opening ? 'اقفل المعاينة' : 'عاين الـPDF هنا';
+      if (opening) {
+        const frame = document.createElement('iframe');
+        const previewUrl = new URL(url);
+        previewUrl.pathname = previewUrl.pathname.replace(/\/view$/, '/preview');
+        frame.src = previewUrl.href;
+        frame.title = `معاينة PDF — ${file.title}`;
+        preview.append(frame);
+      } else {
+        preview.replaceChildren();
+      }
+      preview.hidden = !opening;
+    });
+    panel.append(' ', toggle, preview);
+  }
+
   function showSharedFile(file, url, message, retry) {
     if (!sharedPanel) {
       sharedPanel = document.createElement('section');
@@ -97,6 +128,7 @@
         }
       });
       sharedPanel.append(open, ' ', copy);
+      if (file.resource_key === previewPilotKey) addPreview(sharedPanel, file, url);
     } else if (retry) {
       const button = document.createElement('button');
       button.type = 'button';

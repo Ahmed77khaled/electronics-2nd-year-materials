@@ -170,6 +170,16 @@
 .portal-notification-item .material-notice-link, #portal-notifications-more { margin-top: 8px; }
 button.material-notice-link { cursor: pointer; font-family: inherit; }
 
+#material-pdf-preview { margin-block-start: 12px; }
+#material-pdf-preview iframe {
+  display: block;
+  width: 100%;
+  height: min(70vh, 720px);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  background: white;
+}
+
 @media (max-width: 480px) {
   .portal-header-controls { gap: 8px; }
   .portal-header-controls .auth-hello { max-width: 27vw; }
