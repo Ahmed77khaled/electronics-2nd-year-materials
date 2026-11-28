@@ -36,11 +36,52 @@
 
   // ---------------- generic helpers ----------------
   function userLink(id, name) { return id ? '<a class="lnk" href="#/users/' + encodeURIComponent(id) + '">' + esc(name || id) + '</a>' : U.NA; }
-  function sessionLink(id) { return id ? '<a class="lnk mono" href="#/sessions/' + encodeURIComponent(id) + '">' + esc(String(id).slice(0, 8)) + '</a>' : U.NA; }
-  function evContext(e) {
+  function sessionLink(id) {
+    var back = activityScope() ? '?back=' + encodeURIComponent(location.hash) : '';
+    return id ? '<a class="lnk mono" href="#/sessions/' + encodeURIComponent(id) + esc(back) + '">' + esc(String(id).slice(0, 8)) + '</a>' : U.NA;
+  }
+  var activityFilterKeys = ['resourceId', 'courseId', 'resourceType', 'userId', 'from', 'to'];
+  function activityHref(id, title, filters, userName) {
+    var params = new URLSearchParams({ resourceId: id, title: title });
+    activityFilterKeys.slice(1).forEach(function (key) {
+      if (filters[key]) params.set(key, filters[key]);
+    });
+    if (userName) params.set('userName', userName);
+    return '#/logs?' + params.toString();
+  }
+  function resourceActivityLink(id, title, filters, label, userName) {
+    var content = esc(label == null ? title : label);
+    return id ? '<a class="lnk" href="' + esc(activityHref(id, title, filters, userName)) + '">' + content + '</a>' : content;
+  }
+  function activityScope() {
+    var hash = location.hash || '';
+    if (!hash.startsWith('#/logs?')) return null;
+    var params = new URLSearchParams(hash.slice('#/logs?'.length));
+    if (!params.get('resourceId')) return null;
+    var filters = {};
+    activityFilterKeys.forEach(function (key) {
+      var value = params.get(key);
+      if (value && (key !== 'from' && key !== 'to' || !isNaN(Date.parse(value)))) filters[key] = value;
+    });
+    var course = (state.options.courses || []).find(function (item) { return item.id === filters.courseId; });
+    var period = (filters.from ? U.dateTime(filters.from) : 'من البداية') + ' — ' + (filters.to ? U.dateTime(filters.to) : 'لحد دلوقتي');
+    if (!filters.from && !filters.to) period = 'كل الفترات';
+    var labels = [params.get('title') || filters.resourceId, 'ضغطات الموارد', period];
+    if (filters.courseId) labels.push(course ? course.title : filters.courseId);
+    if (filters.resourceType) labels.push(U.typeLabel(filters.resourceType));
+    var clearUser = '';
+    if (filters.userId) {
+      labels.push(params.get('userName') || filters.userId);
+      params.delete('userId');
+      params.delete('userName');
+      clearUser = '<a class="lnk" href="' + esc('#/logs?' + params.toString()) + '">عرض كل الحسابات</a>';
+    }
+    return { filters: filters, period: period, header: '<div class="card toolbar"><strong>' + esc(labels.join(' • ')) + '</strong> ' + clearUser + ' <a class="lnk" href="#/logs">عرض كل الأحداث</a></div>' };
+  }
+  function evContext(e, userId) {
     var b = [];
     if (e.courseTitle) b.push('<span class="tl-chip tl-chip-course">' + esc(e.courseTitle) + '</span>');
-    if (e.resourceTitle) b.push('<span class="tl-chip tl-chip-res">' + esc(e.resourceTitle) + (e.resourceType ? ' (' + esc(U.typeLabel(e.resourceType)) + ')' : '') + '</span>');
+    if (e.resourceTitle) b.push('<span class="tl-chip tl-chip-res">' + resourceActivityLink(userId && e.resourceId, e.resourceTitle, { userId: userId }, null, e.userName) + (e.resourceType ? ' (' + esc(U.typeLabel(e.resourceType)) + ')' : '') + '</span>');
     if (!e.courseTitle && !e.resourceTitle) {
       if (e.eventName === 'session_started') b.push('بدء جلسة تصفح في المنصة');
       else if (e.eventName === 'session_ended') b.push('انتهاء الجلسة وتسجيل الخروج');
@@ -167,11 +208,11 @@
     if (container && typeof container._retry === 'function') container._retry();
     return true;
   }
-  function timeline(items) {
+  function timeline(items, userId) {
     if (!items.length) return U.empty('لا توجد أحداث مسجّلة');
     return '<ol class="tl">' + items.map(function (e) {
       return '<li class="tl-item"><span class="tl-dot ev-' + esc(e.eventName) + '"></span><div class="tl-body"><div class="tl-title">' + esc(U.eventLabel(e.eventName)) + '</div>' +
-        (evContext(e) ? '<div class="tl-meta">' + evContext(e) + '</div>' : '') + '</div><time class="tl-time" datetime="' + esc(e.occurredAt) + '">' + U.dateTime(e.occurredAt) + '</time></li>';
+        (evContext(e, userId) ? '<div class="tl-meta">' + evContext(e, userId) + '</div>' : '') + '</div><time class="tl-time" datetime="' + esc(e.occurredAt) + '">' + U.dateTime(e.occurredAt) + '</time></li>';
     }).join('') + '</ol>';
   }
 
@@ -210,15 +251,17 @@
   // Generic paged list view (server-side pagination, sort, filters).
   function listView(name, cfg) {
     return function () {
-      var s = vs[name] = vs[name] || { page: 1, pageSize: 15, sort: cfg.sort, f: JSON.parse(JSON.stringify(cfg.defaults)), req: 0 };
-      main.innerHTML = pageHead(cfg.title, cfg.sub) + toolbarHtml(cfg.fields, s) + '<div id="results"></div>';
+      var scope = name === 'logs' ? activityScope() : null;
+      var key = scope ? location.hash : name;
+      var s = vs[key] = vs[key] || { page: 1, pageSize: 15, sort: cfg.sort, f: JSON.parse(JSON.stringify(cfg.defaults)), req: 0 };
+      main.innerHTML = pageHead(cfg.title, cfg.sub) + (scope ? scope.header : toolbarHtml(cfg.fields, s)) + '<div id="results"></div>';
       var res = $('results');
       function load(silent) {
         var id = ++s.req;
         if (!silent) res.innerHTML = U.skeleton('table');
-        guard(res, cfg.fetch(cleanFilters(s.f, cfg.map), { page: s.page, pageSize: s.pageSize, sort: s.sort }), function (r) {
+        guard(res, cfg.fetch(scope ? scope.filters : cleanFilters(s.f, cfg.map), { page: s.page, pageSize: s.pageSize, sort: s.sort }), function (r) {
           if (id !== s.req) return;
-          if (!r || !r.items || !r.items.length) { res.innerHTML = U.empty(cfg.emptyMsg || 'لا توجد نتائج', 'جرّب تغيير الفلاتر أو الفترة الزمنية.'); return; }
+          if (!r || !r.items || !r.items.length) { res.innerHTML = U.empty(cfg.emptyMsg || 'لا توجد نتائج', 'جرّب تغيير الفلاتر أو الفترة الزمنية.') + (scope ? U.pager(r?.total || 0, s.page, s.pageSize) : ''); return; }
           res.innerHTML = '<div class="card flush">' + U.table(cfg.cols, r.items, { sort: s.sort, clickable: !!cfg.href, rowAttr: cfg.href ? function (x) { return 'data-href="' + esc(cfg.href(x)) + '" tabindex="0"'; } : null }) + U.pager(r.total, s.page, s.pageSize) + '</div>';
           qa('[data-sort]', res).forEach(function (b) { b.addEventListener('click', function () { var f = b.getAttribute('data-sort'); s.sort = { field: f, dir: s.sort.field === f && s.sort.dir === 'desc' ? 'asc' : 'desc' }; s.page = 1; load(); }); });
           qa('[data-page]', res).forEach(function (b) { b.addEventListener('click', function () { s.page = +b.getAttribute('data-page'); load(); }); });
@@ -357,7 +400,7 @@
       var el = $('u-tl');
       if (!el) return;
       var hasMore = s.tlItems.length < s.tlTotal;
-      el.innerHTML = timeline(s.tlItems) + (hasMore
+      el.innerHTML = timeline(s.tlItems, id) + (hasMore
         ? '<div id="u-tl-more-wrap"><button type="button" class="btn" id="u-tl-more">تحميل المزيد</button></div>'
         : '');
       var moreButton = $('u-tl-more');
@@ -445,21 +488,23 @@
     fetch: function (f, p) { return D.call('getSessions', f, p); }, href: function (x) { return '#/sessions/' + encodeURIComponent(x.id); }, cols: sessionCols(true)
   });
 
-  function sessionDetail(id) {
-    main.innerHTML = '<a class="back" href="#/sessions">' + U.icon('back') + ' كل الجلسات</a>' + U.skeleton('x');
+  function sessionDetail(id, back) {
+    var backHref = back && back.startsWith('#/logs?') ? back : '#/sessions';
+    var backLabel = backHref === '#/sessions' ? 'كل الجلسات' : 'الرجوع لسجل النشاط';
+    main.innerHTML = '<a class="back" href="' + esc(backHref) + '">' + U.icon('back') + ' ' + backLabel + '</a>' + U.skeleton('x');
     var timelineState = { page: 1, pageSize: 50, items: [], total: 0 };
 
     guard(main, D.call('getSessionDetails', id), function (r) {
       r = r || {};
       var s = r.session || {}, u = r.user || {};
       var kv = function (k, v) { return '<div class="kv"><span>' + k + '</span><strong>' + v + '</strong></div>'; };
-      main.innerHTML = '<a class="back" href="#/sessions">' + U.icon('back') + ' كل الجلسات</a>' +
+      main.innerHTML = '<a class="back" href="' + esc(backHref) + '">' + U.icon('back') + ' ' + backLabel + '</a>' +
         '<section class="card"><div class="page-head"><h2>جلسة <span class="mono">' + esc(String(s.id || '').slice(0, 8)) + '</span></h2>' + U.chip(U.SESSION_STATUS, s.status) + '</div><div class="kvs">' +
         kv('المستخدم', userLink(s.userId || u.id, s.userName || u.name)) + kv('بدء الجلسة', U.dateTime(s.startedAt)) + kv('نهاية الجلسة', U.dateTime(s.endedAt)) + kv('المدة', U.dur(s.activeSeconds)) +
         kv('صفحة الدخول', s.entryPath ? '<span class="mono" dir="ltr">' + esc(s.entryPath) + '</span>' : U.NA) + kv('آخر صفحة', s.lastPath ? '<span class="mono" dir="ltr">' + esc(s.lastPath) + '</span>' : U.NA) + kv('عدد الأحداث', U.num(s.eventCount)) + '</div></section>' +
         '<section class="card"><h3 class="card-t">الخط الزمني للجلسة</h3><div id="s-tl">' + U.skeleton('x') + '</div></section>';
       loadSessionEvents(true);
-    }, function () { sessionDetail(id); });
+    }, function () { sessionDetail(id, back); });
 
     function renderSessionEvents() {
       var el = $('s-tl');
@@ -530,7 +575,8 @@
   // ---------------- Courses ----------------
   function courses() {
     main.innerHTML = pageHead('تحليلات المواد') + U.skeleton('x') + U.skeleton('table');
-    guard(main, D.call('getCourseAnalytics', globalFilters()), function (r) {
+    var filters = globalFilters();
+    guard(main, D.call('getCourseAnalytics', filters), function (r) {
       var items = (r && r.items) || [];
       if (!items.length) { main.innerHTML = pageHead('تحليلات المواد') + U.empty('لا توجد بيانات للمواد'); return; }
       var sorted = items.slice().sort(function (a, b) { return (b.visits || 0) - (a.visits || 0); });
@@ -540,7 +586,7 @@
           return '<article class="card course"><header><span class="rank">#' + U.num(i + 1) + '</span><h3>' + esc(c.title) + '</h3></header>' +
             '<div class="mini"><div><span>الزيارات</span><strong>' + U.num(c.visits) + '</strong></div><div><span>مستخدمون فريدون</span><strong>' + U.num(c.uniqueUsers) + '</strong></div><div><span>ضغطات الموارد</span><strong>' + U.num(c.resourceClicks) + '</strong></div><div><span>متوسط التفاعل</span><strong>' + U.dur(c.avgEngagementSeconds) + '</strong></div></div>' +
             '<div class="spark-row"><span class="muted">اتجاه النشاط</span>' + (U.spark(c.trend) || U.NA) + '</div>' +
-            '<div class="muted small">أشهر الموارد</div>' + ((c.topResources || []).length ? '<ul class="plain">' + c.topResources.map(function (t) { return '<li><span>' + esc(t.title) + '</span><strong>' + U.num(t.clicks) + '</strong></li>'; }).join('') + '</ul>' : '<div>' + U.NA + '</div>') + '</article>';
+            '<div class="muted small">أشهر الموارد</div>' + ((c.topResources || []).length ? '<ul class="plain">' + c.topResources.map(function (t) { return '<li><span>' + resourceActivityLink(t.resourceId, t.title, Object.assign({}, filters, { courseId: c.courseId })) + '</span><strong>' + U.num(t.clicks) + '</strong></li>'; }).join('') + '</ul>' : '<div>' + U.NA + '</div>') + '</article>';
         }).join('') + '</div>';
     }, courses);
   }
@@ -552,7 +598,8 @@
     var res = $('results');
     function load() {
       res.innerHTML = U.skeleton('x') + U.skeleton('table');
-      guard(res, D.call('getResourceAnalytics', cleanFilters(s.f)), function (r) {
+      var filters = cleanFilters(s.f);
+      guard(res, D.call('getResourceAnalytics', filters), function (r) {
         var items = (r && r.items) || [];
         if (!items.length) { res.innerHTML = U.empty('لا توجد موارد مطابقة'); return; }
         var byClicks = items.slice().sort(function (a, b) { return (b.clicks || 0) - (a.clicks || 0); });
@@ -564,11 +611,11 @@
         var size = 15, pages = Math.ceil(sortedItems.length / size); if (s.page > pages) s.page = pages;
         var cols = [
           { label: 'الترتيب', render: function (x) { return U.num(rank[x.resourceId]); } },
-          { label: 'المورد', sort: 'title', render: function (x) { return esc(x.title); } }, { label: 'المادة', sort: 'courseTitle', render: function (x) { return esc(x.courseTitle || ''); } },
-          { label: 'النوع', sort: 'type', render: function (x) { return esc(U.typeLabel(x.type)); } }, { label: 'الضغطات', sort: 'clicks', render: function (x) { return U.num(x.clicks); } },
+          { label: 'المورد', sort: 'title', render: function (x) { return resourceActivityLink(x.resourceId, x.title, filters); } }, { label: 'المادة', sort: 'courseTitle', render: function (x) { return esc(x.courseTitle || ''); } },
+          { label: 'النوع', sort: 'type', render: function (x) { return esc(U.typeLabel(x.type)); } }, { label: 'الضغطات', sort: 'clicks', render: function (x) { return resourceActivityLink(x.resourceId, x.title, filters, U.num(x.clicks)); } },
           { label: 'مستخدمون فريدون', sort: 'uniqueUsers', render: function (x) { return U.num(x.uniqueUsers); } }, { label: 'آخر ضغطة', sort: 'lastClickedAt', render: function (x) { return U.dateTime(x.lastClickedAt); } }];
         res.innerHTML = '<div class="grid-2"><section class="card"><h3 class="card-t">الأكثر ضغطًا</h3>' + bars(byClicks.slice(0, 8)) + '</section><section class="card"><h3 class="card-t">الأقل ضغطًا</h3>' + bars(byClicks.slice(-8).reverse()) + '</section>' +
-          '<section class="card"><h3 class="card-t">الأشهر في كل مادة</h3><ul class="plain">' + Object.keys(top).map(function (k) { return '<li><span>' + esc(top[k].courseTitle) + ' — ' + esc(top[k].title) + '</span><strong>' + U.num(top[k].clicks) + '</strong></li>'; }).join('') + '</ul></section>' +
+          '<section class="card"><h3 class="card-t">الأشهر في كل مادة</h3><ul class="plain">' + Object.keys(top).map(function (k) { return '<li><span>' + esc(top[k].courseTitle) + ' — ' + resourceActivityLink(top[k].resourceId, top[k].title, filters) + '</span><strong>' + U.num(top[k].clicks) + '</strong></li>'; }).join('') + '</ul></section>' +
           '<section class="card"><h3 class="card-t">التفاعل مع الموارد عبر الزمن</h3>' + U.chart(r.series, { label: 'ضغطات الموارد' }) + '</section></div>' +
           '<div class="card flush">' + U.table(cols, sortedItems.slice((s.page - 1) * size, s.page * size), { sort: s.sort }) + U.pager(sortedItems.length, s.page, size) + '</div>';
         qa('[data-sort]', res).forEach(function (b) { b.addEventListener('click', function () { var k = b.getAttribute('data-sort'); s.sort = { field: k, dir: s.sort.field === k && s.sort.dir === 'desc' ? 'asc' : 'desc' }; load(); }); });
@@ -723,14 +770,18 @@
   function route() {
     routeVersion++;
     currentViewRefresh = null;
-    var parts = (location.hash.replace(/^#\/?/, '') || 'overview').split('/'), name = parts[0], arg = parts[1] && decodeURIComponent(parts[1]);
+    var fragment = (location.hash.replace(/^#\/?/, '') || 'overview').split('?');
+    var parts = fragment[0].split('/'), name = parts[0], arg;
+    try { arg = parts[1] && decodeURIComponent(parts[1]); } catch (_) { arg = null; }
+    var scope = name === 'logs' ? activityScope() : null;
     var nav = NAV.filter(function (n) { return n[0] === name; })[0] || NAV[0];
     qa('.nav a').forEach(function (a) { var on = a.getAttribute('data-nav') === nav[0]; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     $('page-title').textContent = (arg ? (nav[0] === 'users' ? 'ملف المستخدم' : 'تفاصيل الجلسة') : nav[1]) + (D.isMock() ? ' (تجريبي)' : '');
-    $('range-label').textContent = rangeLabel();
+    $('range-label').textContent = scope ? scope.period : rangeLabel();
+    ['preset', 'd-from', 'd-to'].forEach(function (id) { $(id).disabled = !!scope; });
     document.body.classList.toggle('admin-materials', ['materials', 'notifications'].includes(nav[0]));
     document.body.classList.remove('nav-open'); root.scrollTo(0, 0);
-    if (arg && nav[0] === 'users') userDetail(arg); else if (arg && nav[0] === 'sessions') sessionDetail(arg); else nav[3]();
+    if (arg && nav[0] === 'users') userDetail(arg); else if (arg && nav[0] === 'sessions') sessionDetail(arg, new URLSearchParams(fragment[1]).get('back')); else nav[3]();
     main.focus({ preventScroll: true });
   }
 

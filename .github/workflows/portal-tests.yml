@@ -58,6 +58,9 @@ jobs:
       - name: Run Admin Metrics Accuracy Tests
         run: node tests/test-task3-admin-metrics.js
 
+      - name: Run Admin Resource Drilldown Tests
+        run: node tests/test-admin-resource-drilldown.js
+
       - name: Run Admin Filter and Export Acceptance Tests
         run: node tests/test-task4-admin-filter-export.js
 
