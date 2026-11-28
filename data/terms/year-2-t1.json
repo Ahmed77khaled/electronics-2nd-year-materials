@@ -88,7 +88,7 @@
             {
               "id": "SUB_01_EMF_EXAMS",
               "name": "Exams",
-              "desc": "نماذج محلولة للميدترم والكويزات.",
+              "desc": "حل الميدترم وملفات الكويزات.",
               "url": "https://drive.google.com/drive/folders/18rInBwg3HI83y5wf_RTmvjb3Qtp9UrDk",
               "driveId": "18rInBwg3HI83y5wf_RTmvjb3Qtp9UrDk",
               "category": "exams",
@@ -113,7 +113,7 @@
               "display": {
                 "label": "Exams",
                 "icon": "examcheck",
-                "description": "نماذج محلولة للميدترم والكويزات.",
+                "description": "حل الميدترم وملفات الكويزات.",
                 "pill": "فتح الفولدر"
               },
               "chips": [
@@ -133,7 +133,7 @@
                   "driveId": "1nU7hNmvqFeLpB3TDHfaJFPR9b13sIBqp",
                   "category": "exams",
                   "type": "chip",
-                  "desc": "كويز 1 وكويز 2 لعام 2025-2026 بالحل."
+                  "desc": "حل كويز 1، وملف كويز 2 لعام 2025–2026."
                 }
               ]
             }
@@ -175,7 +175,7 @@
             {
               "id": "SUB_02_LOGIC_EXAMS",
               "name": "Exams",
-              "desc": "نماذج وحلول الميدترم والفاينل والكويزات.",
+              "desc": "نماذج إجابة للميدترم والفاينل والكويزات.",
               "url": "https://drive.google.com/drive/folders/1w329Ks7o8KRjkj9a-9eaRz8x60uqHE87",
               "driveId": "1w329Ks7o8KRjkj9a-9eaRz8x60uqHE87",
               "category": "exams",
@@ -183,25 +183,25 @@
                 {
                   "id": "SUB_02_LOGIC_EXAMS_MIDTERMS",
                   "name": "Midterms",
-                  "desc": "نماذج ميدترم من 2022 إلى 2026 بالحلول.",
+                  "desc": "أسئلة وحل ميدترم 2022–2023، ونماذج إجابة الميدترم من 2023–2024 إلى 2025–2026.",
                   "url": "https://drive.google.com/drive/folders/1PbWJOLufGkGppWVXomKt8XYq9lLW9Qjh",
                   "driveId": "1PbWJOLufGkGppWVXomKt8XYq9lLW9Qjh",
                   "type": "chip",
                   "display": {
                     "label": "Midterms",
-                    "description": "نماذج ميدترم من 2022 إلى 2026 بالحلول."
+                    "description": "أسئلة وحل ميدترم 2022–2023، ونماذج إجابة الميدترم من 2023–2024 إلى 2025–2026."
                   }
                 },
                 {
                   "id": "SUB_02_LOGIC_EXAMS_FINALS",
                   "name": "Finals",
-                  "desc": "نماذج فاينل 2023–2024 و2024–2025 بالحلول.",
+                  "desc": "نماذج إجابة الفاينل لعامَي 2023–2024 و2024–2025.",
                   "url": "https://drive.google.com/drive/folders/1BEPvTfDLsw4Rcu7YsvzFdDtTvPGJuSYy",
                   "driveId": "1BEPvTfDLsw4Rcu7YsvzFdDtTvPGJuSYy",
                   "type": "chip",
                   "display": {
                     "label": "Finals",
-                    "description": "نماذج فاينل 2023–2024 و2024–2025 بالحلول."
+                    "description": "نماذج إجابة الفاينل لعامَي 2023–2024 و2024–2025."
                   }
                 },
                 {
@@ -220,7 +220,7 @@
               "display": {
                 "label": "Exams",
                 "icon": "examcheck",
-                "description": "نماذج وحلول الميدترم والفاينل والكويزات.",
+                "description": "نماذج إجابة للميدترم والفاينل والكويزات.",
                 "pill": "فتح فولدر الامتحانات"
               }
             },
@@ -234,7 +234,7 @@
               "items": [
                 {
                   "id": "SUB_02_LOGIC_REV_SECTIONS",
-                  "title": "مراجعة السكاشن الشاملة (19 صفحة)",
+                  "title": "مذكرة مراجعة السكاشن",
                   "type": "item"
                 },
                 {
@@ -332,25 +332,25 @@
                 {
                   "id": "SUB_03_OOP_JAVA_MAT_LECTURE",
                   "name": "Lectures",
-                  "desc": "المحاضرات من 1 إلى 6 كاملة (Review, Objects, Constructors, GUI...)",
+                  "desc": "محاضرات من 1 إلى 6، من أساسيات Java لحد الواجهات الرسومية.",
                   "url": "https://drive.google.com/drive/folders/16_ugmx-nda6q-zw-EXY6dDuTuacJ0lTO",
                   "driveId": "16_ugmx-nda6q-zw-EXY6dDuTuacJ0lTO",
                   "type": "chip",
                   "display": {
                     "label": "Lectures",
-                    "description": "المحاضرات من 1 إلى 6 كاملة (Review, Objects, Constructors, GUI...)"
+                    "description": "محاضرات من 1 إلى 6، من أساسيات Java لحد الواجهات الرسومية."
                   }
                 },
                 {
                   "id": "SUB_03_OOP_JAVA_MAT_SECTIONS",
                   "name": "Sections",
-                  "desc": "سكاشن المادة الشاملة",
+                  "desc": "ملفات السكشن الأول والتاني للبرمجة الشيئية.",
                   "url": "https://drive.google.com/drive/folders/1M1KiYf1V-prG4Xj_98uLV_cWxW5oh7ah",
                   "driveId": "1M1KiYf1V-prG4Xj_98uLV_cWxW5oh7ah",
                   "type": "chip",
                   "display": {
                     "label": "Sections",
-                    "description": "سكاشن المادة الشاملة"
+                    "description": "ملفات السكشن الأول والتاني للبرمجة الشيئية."
                   }
                 },
                 {
@@ -368,13 +368,13 @@
                 {
                   "id": "SUB_03_OOP_JAVA_MAT_SHEETS",
                   "name": "Sheets",
-                  "desc": "شيتات 1 إلى 4 بالحلول",
+                  "desc": "مجلدان للشيتات والتكليفات.",
                   "url": "https://drive.google.com/drive/folders/1xnSk6agCcZ3nnJ0q-N8cH1necDFEt-LL",
                   "driveId": "1xnSk6agCcZ3nnJ0q-N8cH1necDFEt-LL",
                   "type": "chip",
                   "display": {
                     "label": "Sheets",
-                    "description": "شيتات 1 إلى 4 بالحلول"
+                    "description": "مجلدان للشيتات والتكليفات."
                   }
                 },
                 {
@@ -404,7 +404,7 @@
                   "driveId": "1_I7m_6gy8trRPpjWO4b0Nig8hGdd-ZK1",
                   "display": {
                     "label": "Exams",
-                    "description": "امتحانات H.I.E. مرتبة حسب النوع."
+                    "description": "ملفات الميدترم والفاينل والكويزات، ومعها نموذج إجابة إضافي."
                   },
                   "category": "exams",
                   "chips": [
@@ -436,7 +436,7 @@
                       "desc": "حلول كويز 1 وكويز 2."
                     }
                   ],
-                  "desc": "امتحانات H.I.E. مرتبة حسب النوع."
+                  "desc": "ملفات الميدترم والفاينل والكويزات، ومعها نموذج إجابة إضافي."
                 }
               ]
             },
@@ -476,25 +476,25 @@
                     {
                       "id": "SUB_03_OOP_JAVA_OTHER_FINALS",
                       "name": "Finals",
-                      "desc": "أرشيف امتحانات الفاينل السابقة مع الحلول",
+                      "desc": "ملفات فاينل سابقة، منها فاينل 2023–2024 ونموذج إجابة 2025.",
                       "url": "https://drive.google.com/drive/folders/11bdg5s8AF-6Lu5OeWf_psHLyM8mE1r5P",
                       "driveId": "11bdg5s8AF-6Lu5OeWf_psHLyM8mE1r5P",
                       "type": "chip",
                       "display": {
                         "label": "Finals",
-                        "description": "أرشيف امتحانات الفاينل السابقة مع الحلول"
+                        "description": "ملفات فاينل سابقة، منها فاينل 2023–2024 ونموذج إجابة 2025."
                       }
                     },
                     {
                       "id": "SUB_03_OOP_JAVA_OTHER_QUIZZES",
                       "name": "Quizzes",
-                      "desc": "كويزات 1 حتى 4 بنماذج الحل",
+                      "desc": "ملفات كويز 1 إلى 4، منها نماذج حلول.",
                       "url": "https://drive.google.com/drive/folders/1tOwNm4UHXRwMWokCzhkGMrIfiwXD0PV-",
                       "driveId": "1tOwNm4UHXRwMWokCzhkGMrIfiwXD0PV-",
                       "type": "chip",
                       "display": {
                         "label": "Quizzes",
-                        "description": "كويزات 1 حتى 4 بنماذج الحل"
+                        "description": "ملفات كويز 1 إلى 4، منها نماذج حلول."
                       }
                     }
                   ],
@@ -505,7 +505,7 @@
             {
               "id": "SUB_03_OOP_JAVA_YT_MAT",
               "name": "YouTube",
-              "desc": "ماتريال كورس Java للبشمهندس محمد الدسوقي على اليوتيوب",
+              "desc": "دليل فيديوهات كورس Java والبرمجة الشيئية للبشمهندس محمد الدسوقي.",
               "url": "https://drive.google.com/drive/folders/1uSTPgb9TuprJLaFqRtCxDIxK7BC1r5Op",
               "driveId": "1uSTPgb9TuprJLaFqRtCxDIxK7BC1r5Op",
               "category": "external",
@@ -536,7 +536,7 @@
               "display": {
                 "label": "YouTube",
                 "icon": "youtube",
-                "description": "ماتريال كورس Java للبشمهندس محمد الدسوقي على اليوتيوب",
+                "description": "دليل فيديوهات كورس Java والبرمجة الشيئية للبشمهندس محمد الدسوقي.",
                 "pill": "فتح الفولدر"
               }
             }
@@ -571,7 +571,7 @@
       "cards": [
         {
           "id": "SUB_04_CIRCUITS_MAIN",
-          "title": "Electric Circle Design (د. رمضان عبد العال)",
+          "title": "Electric Circuit Design (د. رمضان عبد العال)",
           "url": "https://drive.google.com/drive/folders/1s6QOcuNwfFiKIfHYpT2-llvKvNsEdSRz",
           "driveId": "1s6QOcuNwfFiKIfHYpT2-llvKvNsEdSRz",
           "subfolders": [
@@ -590,12 +590,12 @@
                 },
                 {
                   "id": "SUB_04_CIRCUITS_REV_NOTEBOOK",
-                  "title": "كشكول مسائل وتطبيقات التصميم المهمة (30 صفحة)",
+                  "title": "أمثلة ومسائل مراجعة في الدوائر الكهربية",
                   "type": "item"
                 },
                 {
                   "id": "SUB_04_CIRCUITS_REV_LAPLACE",
-                  "title": "مسائل وتطبيقات تحويلات لابلاس (10 صفحات)",
+                  "title": "مسائل على تحويل لابلاس في الدوائر",
                   "type": "item"
                 }
               ],
@@ -616,7 +616,7 @@
               "items": [
                 {
                   "id": "SUB_04_CIRCUITS_SHEETS_1_4",
-                  "title": "شيتات 1 إلى 4 كاملة بنماذج الحل",
+                  "title": "نماذج إجابة الشيتات 1 إلى 4، مع ملف أسئلة الشيت الرابع",
                   "type": "item"
                 }
               ],
@@ -650,13 +650,13 @@
                 {
                   "id": "SUB_04_CIRCUITS_EXAMS_FINALS",
                   "name": "Finals",
-                  "desc": "أسئلة وحل فاينل 2024-2025 (14 صفحة)",
+                  "desc": "أسئلة فاينل 2024–2025 ونموذج الإجابة.",
                   "url": "https://drive.google.com/drive/folders/1_Wi30o3KZCbhuc2O_8oRQQSSmSNq5yCf",
                   "driveId": "1_Wi30o3KZCbhuc2O_8oRQQSSmSNq5yCf",
                   "type": "chip",
                   "display": {
                     "label": "Finals",
-                    "description": "أسئلة وحل فاينل 2024-2025 (14 صفحة)"
+                    "description": "أسئلة فاينل 2024–2025 ونموذج الإجابة."
                   }
                 }
               ],
@@ -690,7 +690,7 @@
             }
           ],
           "display": {
-            "label": "Electric Circle Design (د. رمضان عبد العال)",
+            "label": "Electric Circuit Design (د. رمضان عبد العال)",
             "icon": "folder",
             "description": "مراجع ومراجعات في تصميم الدوائر، وشيتات ونماذج امتحانات بالحلول.",
             "pill": "فتح المجلد",
@@ -721,7 +721,7 @@
         {
           "id": "SUB_05_MATH5_MAIN",
           "title": "Math 5 (د. حموده ابو الدهب)",
-          "desc": "مذكرة المنهج، وحلول الامتحانات في قسم Exams.",
+          "desc": "مذكرة المنهج، وصورة مرفقة، وحلول الامتحانات في قسم Exams.",
           "url": "https://drive.google.com/drive/folders/12Pq4iel8ZXYSNp_5lTGY9YOoKPx-QMM6",
           "driveId": "12Pq4iel8ZXYSNp_5lTGY9YOoKPx-QMM6",
           "category": "lectures",
@@ -735,7 +735,7 @@
           "display": {
             "label": "Math 5 (د. حموده ابو الدهب)",
             "icon": "folder",
-            "description": "مذكرة المنهج، وحلول الامتحانات في قسم Exams.",
+            "description": "مذكرة المنهج، وصورة مرفقة، وحلول الامتحانات في قسم Exams.",
             "pill": "فتح المجلد",
             "keywords": "math 5 الماتريال كاملة د. حموده ابو الدهب مذكرة فاينل مسائل محلولة"
           },
@@ -809,7 +809,7 @@
               "items": [
                 {
                   "id": "SUB_06_HUMANITIES_BOOK_QUESTIONS",
-                  "title": "حل باب الأسئلة في الكتاب (PDF)",
+                  "title": "حل أسئلة الكتاب (PDF)",
                   "type": "item"
                 },
                 {
@@ -833,38 +833,38 @@
             {
               "id": "SUB_06_HUMANITIES_QUESTION_BANK",
               "name": "Question Bank",
-              "desc": "نماذج أسئلة حقوق الإنسان وأسئلة العروض ومناقشات المحاضرات.",
+              "desc": "أسئلة حقوق الإنسان وملف أسئلة العروض التقديمية.",
               "url": "https://drive.google.com/drive/folders/1ONn0eTxbqQI-qSR9qO0crfua2HadVdfK",
               "driveId": "1ONn0eTxbqQI-qSR9qO0crfua2HadVdfK",
               "category": "exams",
               "items": [
                 {
                   "id": "SUB_06_HUMANITIES_QB_WITH_ANSWERS",
-                  "title": "حق إنسان أسئلة مع الإجابات (PDF)",
+                  "title": "أسئلة حقوق الإنسان مع الإجابات (PDF)",
                   "type": "item"
                 },
                 {
                   "id": "SUB_06_HUMANITIES_QB_QUESTIONS_ONLY",
-                  "title": "حق إنسان (أسئلة فقط) (PDF)",
+                  "title": "أسئلة حقوق الإنسان (PDF)",
                   "type": "item"
                 },
                 {
                   "id": "SUB_06_HUMANITIES_QB_PRESENTATION_DISCUSSIONS",
-                  "title": "أسئلة البريزنتيشن ومناقشات المحاضرات (PDF)",
+                  "title": "أسئلة العروض التقديمية (PDF)",
                   "type": "item"
                 }
               ],
               "display": {
                 "label": "Question Bank",
                 "icon": "examcheck",
-                "description": "نماذج أسئلة حقوق الإنسان وأسئلة العروض ومناقشات المحاضرات.",
+                "description": "أسئلة حقوق الإنسان وملف أسئلة العروض التقديمية.",
                 "pill": "فتح الفولدر"
               }
             },
             {
               "id": "SUB_06_HUMANITIES_PRESENTATIONS",
               "name": "Presentations",
-              "desc": "تسعة عروض للمادة بصيغة PDF.",
+              "desc": "تسعة موضوعات بصيغة PDF، مع نسخة إضافية من عرض الهجرة.",
               "url": "https://drive.google.com/drive/folders/1-6L4lJpB2-s4Sde2RhIPjnZCE59uAfiG",
               "driveId": "1-6L4lJpB2-s4Sde2RhIPjnZCE59uAfiG",
               "category": "summaries",
@@ -888,7 +888,7 @@
               "display": {
                 "label": "Presentations",
                 "icon": "lecture",
-                "description": "تسعة عروض للمادة بصيغة PDF.",
+                "description": "تسعة موضوعات بصيغة PDF، مع نسخة إضافية من عرض الهجرة.",
                 "pill": "فتح الفولدر"
               }
             }
