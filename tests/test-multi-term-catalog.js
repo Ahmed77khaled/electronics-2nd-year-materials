@@ -72,7 +72,7 @@ if (require.main === module) {
     assert(page.includes(`data-portal-term="${termKey}"`));
     assert(page.includes(`data-resource-id="${subject.id}"`));
     assert.deepEqual(Array.from(page.matchAll(/class="(?:folder|folder-chip)"[^>]*><bdi>([^<]+)<\/bdi>/g), match => match[1]),
-      ['Example source', 'Lectures', 'Sheets', 'Exams', 'Midterms', 'Finals', 'Quizzes']);
+      ['Example source', 'Lectures', 'Sheets', 'Exams', 'Quizzes', 'Midterms', 'Finals']);
     assert(/src="\.\.\/\.\.\/js\/portal-terms\.js(?:\?v=\d+)?"/.test(page));
     assert(!expandedPages.get('index.html').includes(subject.id));
     assert.equal(expanded.resources[subject.id].termKey, termKey);

@@ -170,7 +170,27 @@
 .portal-notification-item .material-notice-link, #portal-notifications-more { margin-top: 8px; }
 button.material-notice-link { cursor: pointer; font-family: inherit; }
 
-#material-pdf-preview { margin-block-start: 12px; }
+.shared-material-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-block-start: 10px;
+}
+.shared-material-copy {
+  min-height: 44px;
+  padding-inline: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--navy);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+#material-pdf-preview { margin-block-start: 8px; text-align: start; }
+#material-pdf-preview > p { margin-block: 5px; }
+#material-pdf-preview > p:empty { display: none; }
 #material-pdf-preview iframe {
   display: block;
   width: 100%;
@@ -178,6 +198,7 @@ button.material-notice-link { cursor: pointer; font-family: inherit; }
   border: 1px solid var(--card-border);
   border-radius: 8px;
   background: white;
+  margin-block-start: 8px;
 }
 
 @media (max-width: 480px) {

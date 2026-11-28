@@ -32,15 +32,15 @@ function labelOf(resource) {
 }
 
 const folderOrder = [
-  ['lectures', 'lecture', 'lectures & revision', 'lectures & summaries', 'material'],
-  ['sections'],
-  ['labs'],
-  ['sheets', 'sheets & assignments'],
+  ['lectures', 'lecture', 'lectures & revision', 'lectures & summaries', 'material', 'محاضرات', 'المحاضرات'],
+  ['sections', 'سكاشن', 'السكاشن'],
+  ['labs', 'لابات', 'اللابات'],
+  ['sheets', 'sheets & assignments', 'شيتات', 'الشيتات'],
   ['book', 'books', 'references'],
   ['exams', 'all exams'],
-  ['midterms', 'midterm'],
-  ['finals', 'final exams'],
-  ['quizzes', 'quizes'],
+  ['quizzes', 'quizes', 'quiz', 'كويزات', 'الكويزات'],
+  ['midterms', 'midterm', 'midterms exams', 'ميدترم', 'الميدترم', 'ميد تيرم'],
+  ['finals', 'final', 'final exams', 'فاينل', 'الفاينل'],
   [], // Source-specific material goes before video links.
   ['youtube']
 ];
@@ -106,7 +106,7 @@ function renderSubject(subject, index) {
         ${display.subtitle || subject.doctor ? `<p class="branch-sub">${escapeHtml(display.subtitle || subject.doctor)}</p>` : ''}
       </div>
     </div>
-    <div class="branch-body"><div class="stack">${(subject.cards || []).map(card => renderFolder(card, 'card')).join('\n')}</div></div>
+    <div class="branch-body"><div class="stack">${orderedFolders(subject.cards).map(card => renderFolder(card, 'card')).join('\n')}</div></div>
   </section>`;
 }
 

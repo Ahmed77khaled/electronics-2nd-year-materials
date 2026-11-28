@@ -2,11 +2,22 @@
   'use strict';
 
   const catalog = root.MaterialCatalog;
-  const termKey = root.PortalTerms.current.key;
+  const term = root.PortalTerms.current;
+  const termKey = term.key;
   const folders = new Map(catalog.folders(termKey).map(folder => [folder.id, folder]));
   const folderAnchors = new Map();
   const folderLists = new Map();
   const previewPilotKey = 'SUB_04_CIRCUITS_SHEETS_FILE_1gGRpCDSC7ZkdwVnTfJi93gLxG9LqDSS2';
+  const fileTypes = [
+    /\blectures?\b|محاضر[ةات]/i,
+    /\bsections?\b|سكشن|سكاشن/i,
+    /\blabs?\b|لاب/i,
+    /\bsheets?\b|شيت/i,
+    /\bquizzes?\b|\bquiz\b|كويز/i,
+    /\bmid[\s_-]*terms?\b|ميد\s*ت[يى]?رم/i,
+    /\bfinals?\b|فاين[ا]?ل/i
+  ];
+  const fileTitles = new Intl.Collator(['ar', 'en'], { numeric: true, sensitivity: 'base' });
   let userId = null;
   let version = 0;
   let sharedPanel;
@@ -66,10 +77,10 @@
     return link;
   }
 
-  function addPreview(panel, file, url) {
+  function previewControls(file, url) {
     const toggle = document.createElement('button');
     toggle.type = 'button';
-    toggle.className = 'material-notice-link';
+    toggle.className = 'material-notice-link material-notice-primary';
     toggle.textContent = 'عاين الـPDF هنا';
     toggle.setAttribute('aria-expanded', 'false');
     toggle.setAttribute('aria-controls', 'material-pdf-preview');
@@ -77,23 +88,35 @@
     const preview = document.createElement('div');
     preview.id = 'material-pdf-preview';
     preview.hidden = true;
-    toggle.addEventListener('click', () => {
-      const opening = preview.hidden;
-      toggle.setAttribute('aria-expanded', String(opening));
-      toggle.textContent = opening ? 'اقفل المعاينة' : 'عاين الـPDF هنا';
-      if (opening) {
-        const frame = document.createElement('iframe');
-        const previewUrl = new URL(url);
-        previewUrl.pathname = previewUrl.pathname.replace(/\/view$/, '/preview');
-        frame.src = previewUrl.href;
-        frame.title = `معاينة PDF — ${file.title}`;
-        preview.append(frame);
-      } else {
-        preview.replaceChildren();
-      }
-      preview.hidden = !opening;
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'material-notice-link';
+    close.textContent = 'اقفل المعاينة';
+    close.addEventListener('click', () => {
+      preview.hidden = true;
+      preview.replaceChildren();
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.focus();
     });
-    panel.append(' ', toggle, preview);
+    toggle.addEventListener('click', () => {
+      if (!preview.hidden) {
+        close.focus();
+        return;
+      }
+      const status = document.createElement('p');
+      status.setAttribute('role', 'status');
+      status.textContent = 'المعاينة بتتحمّل…';
+      const frame = document.createElement('iframe');
+      const previewUrl = new URL(url);
+      previewUrl.pathname = previewUrl.pathname.replace(/\/view$/, '/preview');
+      frame.title = `معاينة PDF — ${file.title}`;
+      frame.addEventListener('load', () => { status.textContent = ''; }, { once: true });
+      frame.src = previewUrl.href;
+      preview.append(close, status, frame);
+      preview.hidden = false;
+      toggle.setAttribute('aria-expanded', 'true');
+    });
+    return { toggle, preview };
   }
 
   function showSharedFile(file, url, message, retry) {
@@ -108,27 +131,36 @@
     title.id = 'shared-material-title';
     title.textContent = file ? file.title : 'رابط الملف';
     const status = document.createElement('p');
-    status.setAttribute('role', 'status');
+    if (!file) status.setAttribute('role', 'status');
     status.textContent = message;
     sharedPanel.replaceChildren(title, status);
     if (file && url) {
       const open = materialLink(file, url);
       open.querySelector('bdi').textContent = 'افتح الملف على Drive';
+      open.className = 'material-notice-link';
+      const actions = document.createElement('div');
+      actions.className = 'shared-material-actions';
       const copy = document.createElement('button');
       copy.type = 'button';
-      copy.className = 'material-notice-link';
+      copy.className = 'shared-material-copy';
       copy.textContent = 'انسخ رابط الملف';
+      const copyStatus = document.createElement('span');
+      copyStatus.setAttribute('role', 'status');
       copy.addEventListener('click', async () => {
         const link = root.PortalTerms.sharedMaterialUrl(file.resource_key);
         try {
           await root.navigator.clipboard.writeText(link);
-          status.textContent = 'اتنسخ رابط الملف.';
+          copyStatus.textContent = 'اتنسخ رابط الملف.';
         } catch (_) {
-          status.textContent = 'انسخ رابط الملف من شريط العنوان.';
+          copyStatus.textContent = 'انسخ رابط الملف من شريط العنوان.';
         }
       });
-      sharedPanel.append(open, ' ', copy);
-      if (file.resource_key === previewPilotKey) addPreview(sharedPanel, file, url);
+      const controls = file.resource_key === previewPilotKey ? previewControls(file, url) : null;
+      if (controls) actions.append(controls.toggle);
+      else open.classList.add('material-notice-primary');
+      actions.append(open);
+      sharedPanel.append(actions, copy, ' ', copyStatus);
+      if (controls) sharedPanel.append(controls.preview);
     } else if (retry) {
       const button = document.createElement('button');
       button.type = 'button';
@@ -186,12 +218,23 @@
         const url = file && catalog.driveFileUrl(file.url);
         const folder = file && folders.get(file.parent_key);
         const subject = folder?.subject;
-        const context = [subject?.name || subject?.title, folder?.label].filter(Boolean).join(' · ');
+        const level = root.ResourceRegistry.getLevels().find(entry => entry.key === term.levelKey);
+        const termLabel = [level?.shortName || level?.name, term.name].filter(Boolean).join(' ');
+        const context = [subject?.name || subject?.title, subject?.doctor, termLabel].filter(Boolean).join(' · ');
         if (url) showSharedFile(file, url, context);
         else showSharedFile(null, null, 'الملف مش متاح دلوقتي.');
       }
 
-      files.sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at)).forEach(file => {
+      const orderedFiles = files.map(file => {
+        const title = file.title.replace(/[_-]/g, ' ').replace(/[٠-٩۰-۹]/g, digit =>
+          String((digit.charCodeAt(0) - (digit <= '٩' ? 0x660 : 0x6f0))));
+        const kind = fileTypes.findIndex(pattern => pattern.test(title));
+        const number = title.match(/\d+/)?.[0];
+        return { file, rank: kind < 0 ? fileTypes.length : kind, number: number ? Number(number) : Infinity };
+      });
+      orderedFiles.sort((a, b) => a.rank - b.rank || a.number - b.number ||
+        fileTitles.compare(a.file.title, b.file.title) || fileTitles.compare(a.file.resource_key, b.file.resource_key));
+      orderedFiles.forEach(({ file }) => {
         const folder = folders.get(file.parent_key);
         const url = catalog.driveFileUrl(file.url);
         if (!folder || !url) return;
