@@ -6,7 +6,7 @@
   const current = registry.getTerm(settings.portalTerm) || registry.getTerm(registry.metadata.defaultTermKey);
   const base = new URL(settings.portalBase || './', root.location.href);
   const returnKey = 'portal.oauth-term-return';
-  const pilotMaterialKey = 'SUB_04_CIRCUITS_SHEETS_FILE_1gGRpCDSC7ZkdwVnTfJi93gLxG9LqDSS2';
+  const materialKeyPattern = /^[A-Za-z0-9_-]{1,150}$/;
   const preferenceKey = 'portal_preferred_term';
   let picker;
   let accountId;
@@ -27,12 +27,12 @@
 
   function sharedMaterialKey() {
     const key = new URL(root.location.href).searchParams.get('material');
-    return !current.route && key === pilotMaterialKey ? key : null;
+    return key && materialKeyPattern.test(key) ? key : null;
   }
 
-  function sharedMaterialUrl(key) {
-    if (key !== pilotMaterialKey) return null;
-    const url = new URL(pathUrl());
+  function sharedMaterialUrl(key, term = current) {
+    if (typeof key !== 'string' || !materialKeyPattern.test(key)) return null;
+    const url = new URL(pathUrl(term.route));
     url.searchParams.set('material', key);
     return url.href;
   }
@@ -123,12 +123,13 @@
       const pending = JSON.parse(root.sessionStorage.getItem(returnKey));
       root.sessionStorage.removeItem(returnKey);
       if (!pending || !Number.isFinite(pending.time) || Date.now() - pending.time > 15 * 60 * 1000) return false;
-      const materialUrl = sharedMaterialUrl(pending.material);
+      const term = registry.getTerm(pending.key);
+      if (!term) return false;
+      const materialUrl = sharedMaterialUrl(pending.material, term);
       if (materialUrl && !sharedMaterialKey()) {
         root.location.replace(materialUrl);
         return true;
       }
-      const term = pending && registry.getTerm(pending.key);
       if (!term?.route) return false;
       root.location.replace(pathUrl(term.route));
       return true;

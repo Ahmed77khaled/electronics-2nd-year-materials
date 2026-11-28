@@ -75,25 +75,25 @@
     }
     const title = document.createElement('h2');
     title.id = 'shared-material-title';
-    title.textContent = file ? file.title : 'رابط الشيت';
+    title.textContent = file ? file.title : 'رابط الملف';
     const status = document.createElement('p');
     status.setAttribute('role', 'status');
     status.textContent = message;
     sharedPanel.replaceChildren(title, status);
     if (file && url) {
       const open = materialLink(file, url);
-      open.querySelector('bdi').textContent = 'افتح الشيت على Drive';
+      open.querySelector('bdi').textContent = 'افتح الملف على Drive';
       const copy = document.createElement('button');
       copy.type = 'button';
       copy.className = 'material-notice-link';
-      copy.textContent = 'انسخ رابط الشيت';
+      copy.textContent = 'انسخ رابط الملف';
       copy.addEventListener('click', async () => {
         const link = root.PortalTerms.sharedMaterialUrl(file.resource_key);
         try {
           await root.navigator.clipboard.writeText(link);
-          status.textContent = 'اتنسخ رابط الشيت.';
+          status.textContent = 'اتنسخ رابط الملف.';
         } catch (_) {
-          status.textContent = 'انسخ رابط الشيت من شريط العنوان.';
+          status.textContent = 'انسخ رابط الملف من شريط العنوان.';
         }
       });
       sharedPanel.append(open, ' ', copy);
@@ -141,7 +141,7 @@
     }
     const sharedKey = root.PortalTerms.sharedMaterialKey();
     if (!sharedKey && !folderAnchors.size) return;
-    if (sharedKey) showSharedFile(null, null, 'بنتأكد إن الشيت متاح…');
+    if (sharedKey) showSharedFile(null, null, 'بنتأكد إن الملف متاح…');
 
     const client = root.SupabaseBridge.getClient();
     try {
@@ -152,8 +152,11 @@
       if (sharedKey) {
         const file = files.find(item => item.resource_key === sharedKey);
         const url = file && catalog.driveFileUrl(file.url);
-        if (url) showSharedFile(file, url, 'حل شيت الدوائر الكهربية، تانية ترم أول.');
-        else showSharedFile(null, null, 'الشيت مش متاح دلوقتي.');
+        const folder = file && folders.get(file.parent_key);
+        const subject = folder?.subject;
+        const context = [subject?.name || subject?.title, folder?.label].filter(Boolean).join(' · ');
+        if (url) showSharedFile(file, url, context);
+        else showSharedFile(null, null, 'الملف مش متاح دلوقتي.');
       }
 
       files.sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at)).forEach(file => {
@@ -170,7 +173,7 @@
       if (folderLists.size) notifySearch();
     } catch (error) {
       if (requestedVersion === version && sharedKey) {
-        showSharedFile(null, null, 'مقدرناش نحمّل الشيت. جرّب تاني.', () => userChanged(event, true));
+        showSharedFile(null, null, 'مقدرناش نحمّل الملف. جرّب تاني.', () => userChanged(event, true));
       }
       if (root.APP_CONFIG && root.APP_CONFIG.analytics && root.APP_CONFIG.analytics.debug) {
         console.warn('[MaterialUpdates] Could not load published files:', error);
