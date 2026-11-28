@@ -73,7 +73,8 @@
 
   function cleanUrl() {
     if (root.history && root.history.replaceState && root.location) {
-      root.history.replaceState(root.history.state, '', root.location.pathname);
+      var sharedKey = root.PortalTerms && root.PortalTerms.sharedMaterialKey();
+      root.history.replaceState(root.history.state, '', sharedKey ? root.PortalTerms.sharedMaterialUrl(sharedKey) : root.location.pathname);
     }
   }
 

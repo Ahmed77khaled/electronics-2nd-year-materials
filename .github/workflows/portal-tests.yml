@@ -51,6 +51,7 @@ jobs:
         run: |
           node scripts/build-portal.js --check
           node tests/test-multi-term-catalog.js
+          node tests/test-shareable-sheet-pilot.js
 
       - name: Run Admin Dashboard Acceptance Tests
         run: node tests/test-task1-admin-loading.js

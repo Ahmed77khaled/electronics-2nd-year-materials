@@ -6,6 +6,7 @@
   const current = registry.getTerm(settings.portalTerm) || registry.getTerm(registry.metadata.defaultTermKey);
   const base = new URL(settings.portalBase || './', root.location.href);
   const returnKey = 'portal.oauth-term-return';
+  const pilotMaterialKey = 'SUB_04_CIRCUITS_SHEETS_FILE_1gGRpCDSC7ZkdwVnTfJi93gLxG9LqDSS2';
   const preferenceKey = 'portal_preferred_term';
   let picker;
   let accountId;
@@ -22,6 +23,18 @@
 
   function pathUrl(route = '') {
     return new URL(route, base).href;
+  }
+
+  function sharedMaterialKey() {
+    const key = new URL(root.location.href).searchParams.get('material');
+    return !current.route && key === pilotMaterialKey ? key : null;
+  }
+
+  function sharedMaterialUrl(key) {
+    if (key !== pilotMaterialKey) return null;
+    const url = new URL(pathUrl());
+    url.searchParams.set('material', key);
+    return url.href;
   }
 
   function buildPicker() {
@@ -94,10 +107,12 @@
   }
 
   function rememberOAuthTerm() {
+    const material = sharedMaterialKey();
     try {
-      if (current.route) root.sessionStorage.setItem(returnKey, JSON.stringify({ key: current.key, time: Date.now() }));
+      if (current.route || material) root.sessionStorage.setItem(returnKey, JSON.stringify({ key: current.key, material, time: Date.now() }));
       else root.sessionStorage.removeItem(returnKey);
     } catch (_) {
+      if (material) throw new Error('Cannot preserve the shared file during sign-in');
       // The root sign-in page still works if tab storage is unavailable.
     }
   }
@@ -107,8 +122,14 @@
     try {
       const pending = JSON.parse(root.sessionStorage.getItem(returnKey));
       root.sessionStorage.removeItem(returnKey);
+      if (!pending || !Number.isFinite(pending.time) || Date.now() - pending.time > 15 * 60 * 1000) return false;
+      const materialUrl = sharedMaterialUrl(pending.material);
+      if (materialUrl && !sharedMaterialKey()) {
+        root.location.replace(materialUrl);
+        return true;
+      }
       const term = pending && registry.getTerm(pending.key);
-      if (!term?.route || Date.now() - pending.time > 15 * 60 * 1000) return false;
+      if (!term?.route) return false;
       root.location.replace(pathUrl(term.route));
       return true;
     } catch (_) {
@@ -157,6 +178,7 @@
       navigating = true;
       return true;
     }
+    if (sharedMaterialKey()) return false;
     const key = user.user_metadata?.[preferenceKey];
     const term = typeof key === 'string' ? registry.getTerm(key) : null;
     if (term && !current.route && term.route) {
@@ -176,5 +198,5 @@
     if (picker?.open) picker.close();
   }
 
-  root.PortalTerms = { current, pathUrl, createControl, rememberOAuthTerm, routeAccount, resetAccount };
+  root.PortalTerms = { current, pathUrl, createControl, rememberOAuthTerm, routeAccount, resetAccount, sharedMaterialKey, sharedMaterialUrl };
 })(window);
