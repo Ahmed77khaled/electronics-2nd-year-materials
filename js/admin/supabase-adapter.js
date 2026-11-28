@@ -90,12 +90,16 @@
 
   function buildEventQuery(client, filters, constraints, withCount) {
     var f = filters || {};
-    var query = client.from('activity_events').select('*', withCount ? { count: 'exact' } : {});
+    var options = withCount ? { count: 'exact' } : {};
+    var query = f.resourceId
+      ? client.rpc('admin_activity_for_resource', { p_resource_id: f.resourceId }, options)
+      : client.from('activity_events').select('*', options);
     query = addDateRange(query, f, 'occurred_at');
     if (f.userId) query = query.eq('user_id', f.userId);
     if (f.sessionId) query = query.eq('session_id', f.sessionId);
     if (f.courseId) query = query.eq('course_id', f.courseId);
     if (f.eventName) query = query.eq('event_name', f.eventName);
+    if (f.resourceId) query = query.in('event_name', RESOURCE_CLICK_EVENTS);
     if (constraints && constraints.userIds !== null) query = query.in('user_id', constraints.userIds);
     if (constraints && constraints.resourceIds !== null) query = query.in('resource_id', constraints.resourceIds);
     return query;
@@ -167,8 +171,10 @@
     }).join('\r\n');
   }
 
+  var RESOURCE_CLICK_EVENTS = ['resource_click', 'youtube_click', 'folder_link_clicked'];
+
   function isResourceClick(eventName) {
-    return ['resource_click', 'youtube_click', 'folder_link_clicked'].indexOf(eventName) !== -1;
+    return RESOURCE_CLICK_EVENTS.indexOf(eventName) !== -1;
   }
 
   function isCourseInteraction(eventName) {
@@ -781,6 +787,7 @@
     var sort = p.sort || { field: 'occurredAt', dir: 'desc' };
     var query = buildEventQuery(client, f, constraints, true)
       .order('occurred_at', { ascending: sort.dir === 'asc' })
+      .order('id', { ascending: sort.dir === 'asc' })
       .range((page - 1) * pageSize, page * pageSize - 1);
 
     var result = await query;
@@ -866,7 +873,7 @@
         return { date: date, value: value.days[date] };
       });
       var topResources = Object.keys(value.resources).map(function (resourceId) {
-        return { title: resourceMap[resourceId] || 'مورد غير معروف', clicks: value.resources[resourceId] };
+        return { resourceId: resourceMap[resourceId] ? resourceId : null, title: resourceMap[resourceId] || 'مورد غير معروف', clicks: value.resources[resourceId] };
       }).sort(function (a, b) { return b.clicks - a.clicks; }).slice(0, 5);
       return {
         courseId: id,

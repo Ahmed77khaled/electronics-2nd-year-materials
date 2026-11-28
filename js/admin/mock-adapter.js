@@ -192,7 +192,8 @@
     getActivityEvents: function (f, p) {
       f = f || {};
       var list = events.filter(function (x) {
-        if (!inRange(x.occurredAt, f) && !f.userId && !f.sessionId) return false;
+        if (!inRange(x.occurredAt, f)) return false;
+        if (f.resourceId && (x.resourceId !== f.resourceId || !clickEv(x))) return false;
         if (f.userId && x.userId !== f.userId) return false;
         if (f.sessionId && x.sessionId !== f.sessionId) return false;
         if (f.eventName && x.eventName !== f.eventName) return false;
@@ -207,11 +208,11 @@
       var ev = events.filter(function (x) { return inRange(x.occurredAt, f); });
       return { items: courses.map(function (c) {
         var ce = ev.filter(function (x) { return x.courseId === c.id; }), uq = {}; ce.forEach(function (x) { uq[x.userId] = 1; });
-        var rc = {}; ce.filter(clickEv).forEach(function (x) { rc[x.resourceId] = (rc[x.resourceId] || 0) + 1; });
+        var rc = {}; ce.filter(function (x) { return x.resourceId && clickEv(x); }).forEach(function (x) { rc[x.resourceId] = (rc[x.resourceId] || 0) + 1; });
         return { courseId: c.id, title: c.title, visits: ce.filter(function (x) { return x.eventName === 'course_click'; }).length, uniqueUsers: Object.keys(uq).length,
           resourceClicks: ce.filter(clickEv).length, avgEngagementSeconds: null, lastInteractionAt: ce.length ? ce[0].occurredAt && iso(ce[0].occurredAt) : null,
           trend: daily(ce, 'occurredAt', f),
-          topResources: Object.keys(rc).map(function (k) { return { title: byId(resources, k).title, clicks: rc[k] }; }).sort(function (a, b) { return b.clicks - a.clicks; }).slice(0, 3) };
+          topResources: Object.keys(rc).map(function (k) { return { resourceId: k, title: byId(resources, k).title, clicks: rc[k] }; }).sort(function (a, b) { return b.clicks - a.clicks; }).slice(0, 3) };
       }) };
     },
     getResourceAnalytics: function (f) {

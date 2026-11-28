@@ -8,7 +8,7 @@
  * Every method returns a Promise (or a plain value). Any field may be null/undefined when the backend cannot
  * measure it; the UI then shows "غير متاح". Full shapes are documented in ADMIN_DASHBOARD.md.
  *
- *   filters    : { preset, from, to (ISO strings), search, userId, courseId, resourceType, eventName, status,
+ *   filters    : { preset, from, to (ISO strings), search, userId, courseId, resourceId, resourceType, eventName, status,
  *                  sessionStatus, minSeconds, maxSeconds, registeredFrom, registeredTo, sessionId }
  *   pagination : { page (1-based), pageSize, sort: { field, dir: 'asc'|'desc' } }
  *   paged result: { items: [...], total: <number> }
