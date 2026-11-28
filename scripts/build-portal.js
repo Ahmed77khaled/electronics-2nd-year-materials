@@ -56,7 +56,11 @@ function orderedFolders(folders = []) {
 
 function renderFolderContents(folder) {
   const description = folder.display?.description ?? folder.desc;
-  const entries = (folder.items || []).map(item => `<li>${escapeHtml(item.title)}</li>`);
+  const linkedFolders = new Set([...(folder.chips || []), ...(folder.subfolders || [])]
+    .filter(child => child.url).map(child => child.id));
+  const entries = (folder.items || [])
+    .filter(item => !linkedFolders.has(item.display?.replacedBy))
+    .map(item => `<li>${escapeHtml(item.title)}</li>`);
   const exams = [];
   for (const chip of orderedFolders(folder.chips)) {
     const label = labelOf(chip);

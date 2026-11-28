@@ -96,12 +96,18 @@
                 {
                   "id": "SUB_01_EMF_EXAMS_MIDTERM",
                   "title": "حل امتحان الميدترم",
-                  "type": "item"
+                  "type": "item",
+                  "display": {
+                    "replacedBy": "SUB_01_EMF_MIDTERMS_FOLDER"
+                  }
                 },
                 {
                   "id": "SUB_01_EMF_EXAMS_QUIZZES",
                   "title": "كويز 1 وكويز 2 لعام 2025-2026 بالحل",
-                  "type": "item"
+                  "type": "item",
+                  "display": {
+                    "replacedBy": "SUB_01_EMF_QUIZZES_FOLDER"
+                  }
                 }
               ],
               "display": {
@@ -127,7 +133,7 @@
                   "driveId": "1nU7hNmvqFeLpB3TDHfaJFPR9b13sIBqp",
                   "category": "exams",
                   "type": "chip",
-                  "desc": "كويز 1 وكويز 2 بالحلول."
+                  "desc": "كويز 1 وكويز 2 لعام 2025-2026 بالحل."
                 }
               ]
             }

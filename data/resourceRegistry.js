@@ -166,7 +166,7 @@
     "id": "SUB_01_EMF_QUIZZES_FOLDER",
     "type": "chip",
     "name": "Quizzes",
-    "desc": "كويز 1 وكويز 2 بالحلول.",
+    "desc": "كويز 1 وكويز 2 لعام 2025-2026 بالحل.",
     "url": "https://drive.google.com/drive/folders/1nU7hNmvqFeLpB3TDHfaJFPR9b13sIBqp",
     "driveId": "1nU7hNmvqFeLpB3TDHfaJFPR9b13sIBqp",
     "category": "exams",
