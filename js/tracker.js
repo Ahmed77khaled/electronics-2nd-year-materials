@@ -706,7 +706,7 @@
       var eventName = 'resource_click';
       var sourceTag = 'resource_chip';
       if (resourceType === 'subject' ||
-          (!publishedFile && resourceId.indexOf('SUB_') === 0 && resourceId.indexOf('_MAIN') === -1 &&
+          (resourceType === 'unknown' && resourceId.indexOf('SUB_') === 0 && resourceId.indexOf('_MAIN') === -1 &&
            resourceId.indexOf('_MAT') === -1)) {
         eventName = 'course_click';
         sourceTag = 'course_header';
