@@ -43,7 +43,7 @@
     if (e.resourceTitle) b.push('<span class="tl-chip tl-chip-res">' + esc(e.resourceTitle) + (e.resourceType ? ' (' + esc(U.typeLabel(e.resourceType)) + ')' : '') + '</span>');
     if (!e.courseTitle && !e.resourceTitle) {
       if (e.eventName === 'session_started') b.push('بدء جلسة تصفح في المنصة');
-      else if (e.eventName === 'session_ended') b.push('انتهاء الجلسة وتسجيل الخروج');
+      else if (e.eventName === 'session_ended') b.push('انتهاء جلسة التصفح');
       else if (e.pagePath && e.pagePath !== '/' && e.pagePath !== '/index.html') b.push('<span class="mono" dir="ltr">' + esc(e.pagePath) + '</span>');
       else b.push('الصفحة الرئيسية');
     } else if (e.pagePath && e.pagePath !== '/' && e.pagePath !== '/index.html') {
@@ -171,7 +171,7 @@
     if (!items.length) return U.empty('لا توجد أحداث مسجّلة');
     return '<ol class="tl">' + items.map(function (e) {
       return '<li class="tl-item"><span class="tl-dot ev-' + esc(e.eventName) + '"></span><div class="tl-body"><div class="tl-title">' + esc(U.eventLabel(e.eventName)) + '</div>' +
-        (evContext(e) ? '<div class="tl-meta">' + evContext(e) + '</div>' : '') + '</div><time class="tl-time" datetime="' + esc(e.occurredAt) + '">' + U.dateTime(e.occurredAt) + '</time></li>';
+        (evContext(e) ? '<div class="tl-meta">' + evContext(e) + '</div>' : '') + (e.properties && Object.keys(e.properties).length ? propChips(e.properties) : '') + '</div><time class="tl-time" datetime="' + esc(e.occurredAt) + '">' + U.dateTime(e.occurredAt) + '</time></li>';
     }).join('') + '</ol>';
   }
 
@@ -518,7 +518,7 @@
     fetch: function (f, p) { return D.call('getActivityEvents', f, p); },
     cols: [
       { label: 'الوقت', sort: 'occurredAt', render: function (e) { return U.dateTime(e.occurredAt); } },
-      { label: 'المستخدم', render: function (e) { return userLink(e.userId, e.userName); } },
+      { label: 'المستخدم', render: function (e) { return userLink(e.userId, e.userName) + (e.userEmail ? '<div dir="ltr">' + esc(e.userEmail) + '</div>' : ''); } },
       { label: 'الحدث', render: function (e) { return esc(U.eventLabel(e.eventName)) + '<div class="tl-meta mono" dir="ltr">' + esc(e.eventName) + '</div>'; } },
       { label: 'المادة', render: function (e) { return e.courseTitle ? esc(e.courseTitle) : U.NA; } },
       { label: 'المورد', render: function (e) { return e.resourceTitle ? esc(e.resourceTitle) + '<div class="tl-meta">' + esc(U.typeLabel(e.resourceType)) + '</div>' : U.NA; } },
